@@ -14,12 +14,15 @@ python manage.py runserver
 ```
 
 On macOS or Linux, activate with `source .venv/bin/activate` instead. Then open
-<http://127.0.0.1:8000/>. If port 8000 is already taken on your machine, pick another one:
-`python manage.py runserver 8123`.
+<http://127.0.0.1:8000/>. The root redirects to your language (`/en/` or `/fa/`), and the header has
+a switcher between English and Persian (right-to-left). If port 8000 is already taken on your
+machine, pick another one: `python manage.py runserver 8123`.
 
 ## What is on the page
 
 - **Header** with anchors to the three real sections, a light/dark switch, and a mobile menu.
+- **Bilingual English / Persian** with full RTL layout and self-hosted Persian fonts (Vazirmatn and
+  Lalezar).
 - **Hero** with the GhostDino artwork, layered parallax, and entrance choreography.
 - **What is GhostDino?** (`#idea`), including a sample practice session (`#how`) and a warm-up
   prompt booth (`#practice`).
@@ -27,17 +30,19 @@ On macOS or Linux, activate with `source .venv/bin/activate` instead. Then open
 - **Light and dark themes** that follow the operating system on first visit, then remember the
   visitor's choice in `localStorage`.
 - **Warm-up prompt booth**: pressing *Deal me another* fetches a fresh prompt through HTMX from
-  `GET /prompt/?not=<current id>`, with loading, error, and no-immediate-repeat handling.
+  `GET /<lang>/prompt/?not=<current id>`, with loading, error, and no-immediate-repeat handling.
 
 ## Project map
 
 ```
 ghostdino/                  Django project settings and root URLs
+locale/
+  fa/LC_MESSAGES/           Persian translation catalogs (django.po source, django.mo compiled)
 home/
-  views.py                  Home page and the /prompt/ HTMX fragment
+  views.py                  Home page, language-root redirect, and the /<lang>/prompt/ HTMX fragment
   prompts.py                Speaking prompts and "Dino's nudges"
-  urls.py                   App routes
-  tests.py                  Small view + prompt data checks
+  urls.py                   App routes (mounted under /en/ and /fa/)
+  tests.py                  View, prompt data, redirect, and Persian checks
   templates/home/
     index.html              The whole page
     partials/
@@ -48,7 +53,8 @@ home/
     css/site.css            Compiled stylesheet (generated)
     js/app.js               Theme state, mobile menu, scroll reveal, parallax, HTMX feedback
     js/vendor/              Self-hosted htmx and Alpine.js
-    fonts/                  Self-hosted Bricolage Grotesque, DM Sans, Instrument Serif
+    fonts/                  Self-hosted Bricolage Grotesque, DM Sans, Instrument Serif,
+                            Vazirmatn, Lalezar
     img/                    Generated GhostDino artwork, emblem, optimised WebP variants, favicons
 ```
 
@@ -82,5 +88,8 @@ blocks of that file.
 - For deployment, set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, and `DJANGO_ALLOWED_HOSTS`, then run
   `python manage.py collectstatic`.
 - Artwork was generated with the image model and saved in `home/static/home/img`.
-- The three font families are self-hosted under the SIL Open Font License; their license texts
-  live in `home/static/home/fonts/licenses/`.
+- The font families are self-hosted under the SIL Open Font License; their license texts live in
+  `home/static/home/fonts/licenses/`.
+- Translations live in `locale/fa/LC_MESSAGES/django.po` (compiled to `django.mo`). English is the
+  source language, so there is no `locale/en/`. Recompile with `python manage.py compilemessages`
+  once gettext is available, or with `polib` (see `locale/why.md`).

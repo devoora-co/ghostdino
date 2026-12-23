@@ -47,6 +47,7 @@ document.addEventListener("alpine:init", () => {
 (() => {
   const promptError = document.getElementById("prompt-error");
   const promptStatus = document.getElementById("prompt-status");
+  const dealingMessage = document.body.dataset.msgDealing || "";
 
   if (promptError) {
     const isPromptButton = (event) => event.target && event.target.id === "prompt-deal";
@@ -58,7 +59,7 @@ document.addEventListener("alpine:init", () => {
     document.body.addEventListener("htmx:beforeRequest", (event) => {
       if (!isPromptButton(event)) return;
       promptError.hidden = true;
-      if (promptStatus) promptStatus.textContent = "Dealing a new prompt.";
+      if (promptStatus) promptStatus.textContent = dealingMessage;
     });
 
     ["htmx:responseError", "htmx:sendError", "htmx:timeout"].forEach((name) => {

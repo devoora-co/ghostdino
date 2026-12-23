@@ -7,7 +7,7 @@ Namespace folder for GhostDino's static assets, referenced from templates as
 | --- | --- |
 | `css/` | Tailwind source `input.css` and compiled `site.css`. |
 | `js/` | `app.js` (site behaviour) and `vendor/` (self-hosted HTMX + Alpine). |
-| `fonts/` | Self-hosted Latin woff2 fonts + OFL licenses. |
+| `fonts/` | Self-hosted woff2 fonts (Latin + Persian: Bricolage Grotesque, DM Sans, Instrument Serif, Vazirmatn, Lalezar) + OFL licenses. |
 | `img/` | Optimised GhostDino artwork, emblem, tea illustration, favicons. |
 
 Rebuild styles with `npm run css:build` after changing templates or `input.css`. Never hand-edit

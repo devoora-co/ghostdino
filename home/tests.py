@@ -21,7 +21,26 @@ class HomePageTests(SimpleTestCase):
         self.assertTemplateUsed(response, "home/partials/prompt_card.html")
         self.assertContains(response, 'id="prompt-card"')
         self.assertContains(response, "Say it out loud.")
-        self.assertContains(response, 'hx-get="/prompt/"')
+        self.assertContains(response, 'hx-get="/en/prompt/"')
+
+    def test_root_redirects_by_language(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response["Location"], "/en/")
+
+    def test_persian_home_renders_rtl_translated_page(self):
+        response = self.client.get("/fa/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '<html lang="fa" dir="rtl">')
+        self.assertContains(response, "بلند بگو.")
+        self.assertContains(response, 'hx-get="/fa/prompt/"')
+        self.assertContains(response, "در حال دادن تمرین تازه.")
+
+    def test_persian_prompt_fragment_excludes_current_prompt(self):
+        response = self.client.get("/fa/prompt/", {"not": 1})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "تمرین")
+        self.assertNotContains(response, 'data-prompt-id="1"')
 
     def test_prompt_fragment_excludes_the_current_prompt(self):
         for current in PROMPTS:

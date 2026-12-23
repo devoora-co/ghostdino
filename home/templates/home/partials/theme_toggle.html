@@ -1,11 +1,14 @@
+{% load i18n %}
 <button
   type="button"
   class="theme-btn {{ classes }}"
   @click="toggleTheme()"
-  aria-label="Toggle color theme"
-  title="Toggle color theme"
-  :aria-label="dark ? 'Switch to light mode' : 'Switch to dark mode'"
-  :title="dark ? 'Switch to light mode' : 'Switch to dark mode'"
+  data-light-label="{% translate 'Switch to light mode' %}"
+  data-dark-label="{% translate 'Switch to dark mode' %}"
+  aria-label="{% translate 'Toggle color theme' %}"
+  title="{% translate 'Toggle color theme' %}"
+  :aria-label="dark ? $el.dataset.lightLabel : $el.dataset.darkLabel"
+  :title="dark ? $el.dataset.lightLabel : $el.dataset.darkLabel"
 >
   <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
     <circle cx="12" cy="12" r="3.6" />

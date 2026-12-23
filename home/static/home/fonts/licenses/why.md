@@ -7,4 +7,6 @@ License texts shipped alongside the self-hosted fonts. Keep them in sync if a fo
 | `OFL-BricolageGrotesque.txt` | SIL Open Font License for Bricolage Grotesque. |
 | `OFL-DMSans.txt` | SIL Open Font License for DM Sans. |
 | `OFL-InstrumentSerif.txt` | SIL Open Font License for Instrument Serif. |
+| `OFL-Vazirmatn.txt` | SIL Open Font License for Vazirmatn. |
+| `OFL-Lalezar.txt` | SIL Open Font License for Lalezar. |
 | `why.md` | This file. |

@@ -1,0 +1,390 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: GhostDino\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 18:00+0330\n"
+"PO-Revision-Date: 2026-12-23 18:00+0330\n"
+"Last-Translator: GhostDino\n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Close"
+msgstr "بستن"
+
+msgid "Menu"
+msgstr "منو"
+
+msgid "GhostDino: Say it out loud. Dino’s got you."
+msgstr "GhostDino: بلند بگو. دینو کنارت است."
+
+msgid ""
+"Dino is a ghost dinosaur with 66 million years of patience and one job: "
+"getting you talking in English. Rehearse, chat, stumble, and get gently "
+"better."
+msgstr ""
+"دینو یک دایناسور روحی با ۶۶ میلیون سال حوصله است و فقط یک کار دارد: اینکه تو"
+" را به حرف زدن به انگلیسی وادارد. تمرین کن، گپ بزن، لنگ بزن و آرام‌آرام بهتر"
+" شو."
+
+msgid "GhostDino: Your AI English speaking partner"
+msgstr "GhostDino: هم‌صحبت هوش مصنوعی تو برای انگلیسی گفتن"
+
+msgid ""
+"Say it out loud. Dino’s got you. An AI English teacher with 66 million years"
+" of patience."
+msgstr ""
+"بلند بگو. دینو کنارت است. معلم انگلیسی هوش مصنوعی با ۶۶ میلیون سال حوصله."
+
+msgid "Skip to content"
+msgstr "رفتن به محتوا"
+
+msgid "The idea"
+msgstr "ایده"
+
+msgid "How it works"
+msgstr "چطور کار می‌کند"
+
+msgid "Try a prompt"
+msgstr "یک تمرین امتحان کن"
+
+msgid "Try a warm-up"
+msgstr "یک گرم‌کردن امتحان کن"
+
+msgid "Where to?"
+msgstr "کجا برویم؟"
+
+msgid "“Say it out loud. Dino’s got you.”"
+msgstr "«بلند بگو. دینو کنارت است.»"
+
+msgid "Meet Dino, your AI English teacher."
+msgstr "با دینو آشنا شو، معلم انگلیسی هوش مصنوعی‌ات."
+
+msgid "Say it out loud."
+msgstr "بلند بگو."
+
+msgid "Dino’s"
+msgstr "دینو"
+
+msgid "got you."
+msgstr "کنارت است."
+
+msgid "Start with a warm-up"
+msgstr "با یک گرم‌کردن شروع کن"
+
+msgid "What is GhostDino?"
+msgstr "GhostDino چیست؟"
+
+msgid "No red pen"
+msgstr "بدون خودکار قرمز"
+
+msgid "Zero awkward silences"
+msgstr "بدون سکوت‌های خجالت‌آور"
+
+msgid "Here whenever you are"
+msgstr "هر وقت که باشی، اینجاست"
+
+msgid ""
+"Dino, a glowing ghost dinosaur with chartreuse back spikes, waving hello "
+"beneath a full moon in a misty prehistoric valley."
+msgstr ""
+"دینو، یک دایناسور روحی درخشان با خارهای پشتی سبز متمایل به زرد، زیر ماه کامل"
+" در دره‌ای مه‌آلود از دوران پیش از تاریخ دست تکان می‌دهد."
+
+msgid "Take your time."
+msgstr "عجله نکن."
+
+msgid "Nice one!"
+msgstr "چه خوب!"
+
+msgid "Psst, scroll for the story"
+msgstr "هیس، برای شنیدن داستان اسکرول کن"
+
+msgid "Say it out loud"
+msgstr "بلند بگو"
+
+msgid "Stumble gracefully"
+msgstr "قشنگ لنگ بزن"
+
+msgid "Laugh it off"
+msgstr "به آن بخند"
+
+msgid "Say it again"
+msgstr "دوباره بگو"
+
+msgid ""
+"There’s no lesson plan, no red pen, and no waiting for class to start. Just "
+"you, talking, and getting a little braver every time."
+msgstr ""
+"هیچ برنامه درسی، خودکار قرمز یا انتظاری برای شروع کلاس در کار نیست. فقط تو و"
+" حرف زدن، و هر بار کمی شجاع‌تر شدن."
+
+msgid "“Say it wrong. Say it again. Dino will wait.”"
+msgstr "«اشتباه بگو. دوباره بگو. دینو منتظر می‌ماند.»"
+
+msgid ""
+"One practice session, more or less. No lesson plan, no timer, and no red "
+"pen."
+msgstr ""
+"کم‌وبیش یک جلسه تمرین. بدون برنامه درسی، بدون تایمر و بدون خودکار قرمز."
+
+msgid "practicing with you"
+msgstr "با تو تمرین می‌کند"
+
+msgid "a sample session"
+msgstr "یک جلسه نمونه"
+
+msgid "You steer. Dino follows."
+msgstr "تو هدایت می‌کنی. دینو همراه می‌شود."
+
+msgid ""
+"Your day, a film, a bad date, a big pitch. Pick a scene or go freestyle, and"
+" Dino follows wherever the conversation goes."
+msgstr ""
+"روزت، یک فیلم، یک قرار بد، یک ارائه بزرگ. یک صحنه انتخاب کن یا آزاد حرف بزن؛"
+" دینو هر جا که گفتگو برود همراهت می‌آید."
+
+msgid "Small talk"
+msgstr "گپ کوتاه"
+
+msgid "Big pitch"
+msgstr "ارائه بزرگ"
+
+msgid "Bad date"
+msgstr "قرار بد"
+
+msgid "Tuesday"
+msgstr "سه‌شنبه"
+
+msgid "Dino recasts. Never corrects."
+msgstr "دینو بازگو می‌کند. هرگز تصحیح نمی‌کند."
+
+msgid ""
+"When a sentence trips, Dino slips the better phrase into its reply, the way "
+"a friend would, then asks a question that keeps you talking."
+msgstr ""
+"وقتی جمله‌ای لنگ می‌زند، دینو مثل یک دوست عبارت بهتر را در جوابش می‌گنجاند و"
+" بعد سؤالی می‌پرسد که گفتگو را ادامه دهد."
+
+msgid "and the chat keeps going"
+msgstr "و گفتگو ادامه پیدا می‌کند"
+
+msgid ""
+"“No scores to chase, no streak to protect. Just a little more ease each time"
+" you press talk.”"
+msgstr ""
+"«نه امتیازی برای دنبال کردن، نه زنجیره‌ای برای حفظ کردن. فقط هر بار که دکمه "
+"حرف زدن را می‌زنی، کمی راحت‌تر.»"
+
+msgid "Why a ghost dinosaur?"
+msgstr "چرا دایناسور روحی؟"
+
+msgid "A tiny warm-up"
+msgstr "یک گرم‌کردن کوچک"
+
+msgid "Deal me another"
+msgstr "یکی دیگر بده"
+
+msgid "Say it out loud. Then once more,"
+msgstr "بلند بگو. بعد یک بار دیگر،"
+
+msgid "a little louder."
+msgstr "کمی بلندتر."
+
+msgid ""
+"Dino tripped over a fern. The prompt did not load, so give the button "
+"another go."
+msgstr "دینو به یک سرخس گیر کرد. تمرین بارگذاری نشد، دوباره دکمه را بزن."
+
+msgid "Enough reading about it"
+msgstr "به اندازه کافی درباره‌اش خواندی"
+
+msgid "Got something to say?"
+msgstr "حرفی برای گفتن داری؟"
+
+msgid "Say it to Dino."
+msgstr "به دینو بگو."
+
+msgid "No microphone needed to look around."
+msgstr "برای گشتن اینجا به میکروفون نیاز نیست."
+
+msgid "Dino is just happy you came by."
+msgstr "دینو فقط خوشحال است که سر زدی."
+
+msgid ""
+"An AI English teacher with 66 million years of patience. Built for the shy, "
+"the stuck, and the secretly fluent."
+msgstr ""
+"معلم انگلیسی هوش مصنوعی با ۶۶ میلیون سال حوصله. ساخته‌شده برای خجالتی‌ها، "
+"زمین‌گیرشده‌ها و آن‌هایی که پنهانی روان حرف می‌زنند."
+
+msgid "Explore"
+msgstr "کاوش"
+
+msgid "Back to the top"
+msgstr "بازگشت به بالا"
+
+msgid "House rules"
+msgstr "قوانین خانه"
+
+msgid "No red pen. Ever."
+msgstr "هیچ‌وقت خودکار قرمز."
+
+msgid "Mistakes are just drafts."
+msgstr "اشتباه‌ها فقط پیش‌نویس‌اند."
+
+msgid "Ghosts don’t do streaks."
+msgstr "روح‌ها زنجیره روزانه نگه نمی‌دارند."
+
+msgid "Back to top"
+msgstr "به بالا"
+
+msgid "Dealing a new prompt."
+msgstr "در حال دادن تمرین تازه."
+
+msgid "GhostDino, back to top"
+msgstr "GhostDino، بازگشت به بالا"
+
+msgid "Primary"
+msgstr "اصلی"
+
+msgid "Switch to English"
+msgstr "تغییر زبان به انگلیسی"
+
+msgid "Switch to Persian"
+msgstr "تغییر زبان به فارسی"
+
+msgid "Mobile"
+msgstr "موبایل"
+
+msgid "Example topics"
+msgstr "نمونه موضوع‌ها"
+
+msgid "Example gentle correction"
+msgstr "نمونه تصحیح ملایم"
+
+msgid ""
+"Dino is a ghost dinosaur with 66 million years of patience and one job: "
+"getting you talking. Rehearse an interview, chat about your day, or fumble a"
+" sentence. Dino listens like a friend and nudges your English until it "
+"sounds like you."
+msgstr ""
+"دینو یک دایناسور روحی با ۶۶ میلیون سال حوصله است و یک کار دارد: به حرف آوردن"
+" تو. یک مصاحبه را تمرین کن، از روزت بگو یا جمله‌ای را به هم بریز. دینو مثل "
+"یک دوست گوش می‌دهد و انگلیسی‌ات را آرام‌آرام به حال خودت نزدیک می‌کند."
+
+msgid ""
+"You already know more English than you <em class=\"font-serif font-normal "
+"italic tracking-[-0.01em]\">dare to say.</em>"
+msgstr ""
+"انگلیسی‌ات بیشتر از آن است که <em class=\"font-serif font-normal italic "
+"tracking-[-0.01em]\">جرئت بگویی.</em>"
+
+msgid ""
+"Meet Dino, the ghost dinosaur behind GhostDino: 66 million years old, and a "
+"very patient English teacher. Dino talks with you, not at you, about "
+"whatever is on your mind, and slips in the gentle nudges that help you sound"
+" more like yourself."
+msgstr ""
+"با دینو آشنا شو، دایناسور روحی پشت GhostDino: ۶۶ میلیون ساله و معلم "
+"انگلیسی‌ای بسیار باحوصله. دینو درباره هر چیزی که در ذهنت است با تو حرف "
+"می‌زند، نه به تو، و اشاره‌های ملایمی می‌گنجاند که کمکت می‌کند بیشتر شبیه "
+"خودت حرف بزنی."
+
+msgid ""
+"You bring the topic. <span class=\"font-serif font-normal italic\">Dino "
+"brings the patience.</span>"
+msgstr ""
+"موضوع را تو می‌آوری. <span class=\"font-serif font-normal italic\">حوصله را "
+"دینو.</span>"
+
+msgid ""
+"One conversation. Two gentle recasts. Zero red pen. <span class=\"text-"
+"ink\">That’s the whole method.</span>"
+msgstr ""
+"یک گفتگو. دو بازگویی ملایم. صفر خودکار قرمز. <span class=\"text-ink\">کل روش"
+" همین است.</span>"
+
+msgid ""
+"Old enough to have seen every mistake. <em class=\"font-serif font-normal "
+"italic tracking-[-0.01em]\">And every comeback.</em>"
+msgstr ""
+"آن‌قدر پیر که هر اشتباهی را دیده باشد. <em class=\"font-serif font-normal "
+"italic tracking-[-0.01em]\">و هر بازگشتی را.</em>"
+
+msgid ""
+"Dinosaurs have been around long enough to know that everyone sounds silly at"
+" first. And ghosts? Ghosts never sigh, never check the clock, never make you"
+" feel like you’re wasting their time. Dino is 66 million years old, give or "
+"take, and still thinks your pronunciation is coming along nicely."
+msgstr ""
+"دایناسورها آن‌قدر عمر کرده‌اند که بدانند همه اول کار مسخره به نظر می‌رسند. و"
+" روح‌ها؟ روح‌ها هرگز آه نمی‌کشند، به ساعت نگاه نمی‌کنند و باعث نمی‌شوند حس "
+"کنی وقتشان را تلف می‌کنی. دینو ۶۶ میلیون سالش است، کم‌وبیش، و هنوز فکر "
+"می‌کند تلفظت دارد خوب جلو می‌رود."
+
+msgid ""
+"Give yourself <em class=\"font-serif font-normal italic text-"
+"lime\">something to say.</em>"
+msgstr ""
+"به خودت <em class=\"font-serif font-normal italic text-lime\">دلیلی برای حرف"
+" زدن بده.</em>"
+
+msgid ""
+"Press the button and Dino will deal you a prompt. Read it out loud to your "
+"mirror, your cat, or the void. No microphone, no sign-up, nobody grading. "
+"The full practice room is still hatching; this prompt booth is open in the "
+"meantime."
+msgstr ""
+"دکمه را بزن تا دینو یک تمرین به تو بدهد. آن را بلند برای آینه، گربه‌ات یا "
+"خلا بخوان. بدون میکروفون، بدون ثبت‌نام و بدون نمره‌دهنده. اتاق تمرین کامل "
+"هنوز در حال بیرون آمدن از تخم است؛ این غرفه تمرین فعلاً باز است."
+
+msgid "© %(year)s GhostDino. Made for people with something to say."
+msgstr "© %(year)s GhostDino. ساخته‌شده برای کسانی که حرفی برای گفتن دارند."
+
+msgid "Dino’s nudge"
+msgstr "اشاره دینو"
+
+msgid "Prompt %(id)s of %(total)s"
+msgstr "تمرین %(id)s از %(total)s"
+
+msgid "Switch to light mode"
+msgstr "رفتن به حالت روشن"
+
+msgid "Switch to dark mode"
+msgstr "رفتن به حالت تیره"
+
+msgid "Toggle color theme"
+msgstr "تغییر پوسته رنگ"
+
+msgid "Warm-up"
+msgstr "گرم‌کردن"
+
+msgid "Everyday"
+msgstr "روزمره"
+
+msgid "Opinion"
+msgstr "نظر"
+
+msgid "Interview"
+msgstr "مصاحبه"
+
+msgid "Storytelling"
+msgstr "قصه‌گویی"
+
+msgid "Hot take"
+msgstr "نظر جنجالی"
+
+msgid "Explain it"
+msgstr "توضیحش بده"
+
+msgid "Big idea"
+msgstr "ایده بزرگ"
+
+msgid "Memory"
+msgstr "خاطره"

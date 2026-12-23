@@ -1,6 +1,8 @@
 import secrets
 
-from django.shortcuts import render
+from django.conf import settings
+from django.shortcuts import redirect, render
+from django.utils.translation import get_language_from_request
 from django.views.decorators.http import require_GET
 
 from .prompts import PROMPTS
@@ -9,6 +11,13 @@ from .prompts import PROMPTS
 def _pick_prompt(exclude: str = "") -> dict:
     choices = [p for p in PROMPTS if str(p["id"]) != exclude] or PROMPTS
     return secrets.choice(choices)
+
+
+def root(request):
+    language = get_language_from_request(request)
+    if language not in dict(settings.LANGUAGES):
+        language = settings.LANGUAGE_CODE
+    return redirect(f"/{language}/")
 
 
 def home(request):

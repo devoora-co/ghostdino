@@ -15,6 +15,6 @@ Node dependencies, and Git; the code lives in `ghostdino/` (Django project) and 
 | `package-lock.json` | Lockfile for the Tailwind 4 CLI dev dependencies. Do not edit by hand. |
 | `.gitignore` | Ignores `.venv/`, `__pycache__/`, `*.py[cod]`, `node_modules/`, `staticfiles/`, `dsh-image-gen/`, `.antislop-pixel/` (capture debug artifacts), `.DS_Store`, `.env`, `*.sqlite3`. |
 
-Folders: `ghostdino/` (project), `home/` (app), `preview/` (screenshots), plus generated/ignored
-`.venv/`, `node_modules/`, `dsh-image-gen/` (original generated artwork, not committed),
-`.antislop-pixel/` (capture debug files).
+Folders: `ghostdino/` (project), `home/` (app), `locale/` (Persian translation catalogs),
+`preview/` (screenshots), plus generated/ignored `.venv/`, `node_modules/`, `dsh-image-gen/`
+(original generated artwork, not committed), `.antislop-pixel/` (capture debug files).

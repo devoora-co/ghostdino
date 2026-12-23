@@ -59,6 +59,13 @@ Self-hosted woff2 only (`home/static/home/fonts/`, OFL license files alongside):
 | Display / headings / buttons / nav | Bricolage Grotesque | 400–800 | normal |
 | Body | DM Sans | 400–700 | normal |
 | Kicker / editorial accent | Instrument Serif | 400 | italic (regular also loaded) |
+| Persian body / UI (`:lang(fa)`) | Vazirmatn | 100–900 | normal |
+| Persian display / headings (`:lang(fa)`) | Lalezar | 400 | normal |
+
+Persian (`/fa/`, `dir="rtl"`) swaps `--font-sans` to Vazirmatn and `--font-display` / `--font-serif`
+to Lalezar + Vazirmatn, zeroes letter-spacing (`:lang(fa) :where(body *)`), keeps the serif roles at
+weight 600, and raises heading line-height to `1.35` (up from ~0.9–0.95). Route under
+`LocaleMiddleware`; `/` redirects to `/en/` or `/fa/`, and the header switches between them.
 
 Measured scale (desktop → 390px):
 
@@ -80,6 +87,7 @@ Line-height ratios: headings ~0.9–0.95, body ~1.55–1.7. Letter-spacing is ne
 ## Layout
 
 - Container `.wrap`: `max-width: 1248px`, horizontal padding `40px` (20px below 640px, 32px from 640px), centered.
+- Direction: every layout property uses logical sides (`start`/`end`, `inset-inline`, `margin-inline`, `padding-inline`, `border-end-*`), so the whole page mirrors under `dir="rtl"`. `[dir="rtl"]` flips the nav underline origin, the marker-swipe origin, and the `.arrow-slide` offset/scale. Intentionally English content (prompt text, tips, sample chat, stamp, wordmark) is pinned with `lang="en" dir="ltr"`.
 - Header: flex, `justify-content: space-between`, height `84px` desktop / `76px` at 390px; fixed, transparent at top, then `bg-bg/95` with backdrop blur and a bottom border once scrolled or the menu is open.
 - Horizontal overflow: 0px at 320, 360, 390, 640, 768, 1024, 1280, 1920.
 - Tap targets: every visible `a`/`button` ≥ 44×44 at 390px (measured; none below).
@@ -158,3 +166,5 @@ All animations run once, no infinite loops. Reduced motion collapses durations t
 - Prompt rail: `aria-live="polite"` status ("Dealing a new prompt."), focus retained on the deal button across HTMX swaps, error has a working retry.
 - All interactive states have visible non-color indicators (underline, press transform, icon swap, text status).
 - Contrast verified with `contrast-check.py`; both light and dark themes checked.
+- Language switcher is a real `<a>` in the header with `hreflang`, `lang`, and a translated `aria-label`; the other language's page is a full navigation.
+- Persian text uses the same token contrast pairs; `:lang(fa)` typography changes only family, tracking, and heading line-height. No horizontal overflow at 320–1920 in either language.

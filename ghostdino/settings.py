@@ -21,6 +21,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
 ]
 
 ROOT_URLCONF = "ghostdino.urls"
@@ -43,9 +44,14 @@ WSGI_APPLICATION = "ghostdino.wsgi.application"
 # No database yet: the home page and its warm-up prompt demo are stateless.
 # Add DATABASES plus contrib.auth / sessions / admin when accounts arrive.
 
-LANGUAGE_CODE = "en-us"
+LANGUAGE_CODE = "en"
+LANGUAGES = [
+    ("en", "English"),
+    ("fa", "Persian"),
+]
+LOCALE_PATHS = [BASE_DIR / "locale"]
 TIME_ZONE = "UTC"
-USE_I18N = False
+USE_I18N = True
 USE_TZ = False
 
 STATIC_URL = "static/"

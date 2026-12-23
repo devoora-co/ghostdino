@@ -4,6 +4,6 @@ Reusable template fragments with no page chrome. Included or swapped into `index
 
 | File | What / why |
 | --- | --- |
-| `prompt_card.html` | Rendered by `views.prompt` for `GET /prompt/?not=<id>` and included by `index.html` for the first prompt. Root `.prompt-enter[data-prompt-id]` animates in after HTMX swaps it. Shows kind badge (`#dino-track` icon), "Prompt {id} of {count}", prompt text and "Dino's nudge" tip. All colours assume the `.on-night` prompt panel. |
-| `theme_toggle.html` | Shared light/dark button used in three places; the caller passes `classes`. Alpine toggles the theme; accessible name is bound in JS because it depends on current state. |
+| `prompt_card.html` | Loads `i18n`. Rendered by `views.prompt` for `GET /<lang>/prompt/?not=<id>` and included by `index.html` for the first prompt. Root `.prompt-enter[data-prompt-id]` animates in after HTMX swaps it. Shows translated kind badge (`#dino-track` icon), translated "Prompt {id} of {total}", and placeholders are passed through `{% blocktranslate with id=prompt.id total=prompt_count %}`. Prompt text and tip are `lang="en" dir="ltr"` and stay English; "Dino’s nudge" pill is translated. All colours assume the `.on-night` prompt panel. |
+| `theme_toggle.html` | Loads `i18n`. Shared light/dark button used in three places; the caller passes `classes`. Alpine toggles the theme; static translated `aria-label`/`title` fallback works without JS, and `data-light-label`/`data-dark-label` (translated) feed the dynamic `:aria-label`/`:title` bindings. |
 | `why.md` | This file. |

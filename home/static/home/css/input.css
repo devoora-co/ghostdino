@@ -56,6 +56,22 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/vazirmatn-arabic-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lalezar";
+  src: url("../fonts/lalezar-arabic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Palette from the artwork: midnight ink, warm cream, chartreuse accent, coral counterpoint. */
 
 :root {
@@ -271,7 +287,7 @@ body::before {
   .skip-link {
     position: fixed;
     top: 0.9rem;
-    left: 0.9rem;
+    inset-inline-start: 0.9rem;
     z-index: 100;
     translate: 0 -200%;
     border-radius: 999px;
@@ -369,12 +385,12 @@ body::before {
 
   .bubble-coral {
     background: var(--brand-coral);
-    border-bottom-left-radius: 0.3rem;
+    border-end-start-radius: 0.3rem;
   }
 
   .bubble-cream {
     background: var(--brand-cream);
-    border-bottom-right-radius: 0.3rem;
+    border-end-end-radius: 0.3rem;
   }
 
   .bubble-pop {
@@ -393,13 +409,13 @@ body::before {
 
   .promise-list li {
     position: relative;
-    padding-left: 0.95rem;
+    padding-inline-start: 0.95rem;
   }
 
   .promise-list li::before {
     content: "";
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 50%;
     width: 4px;
     height: 4px;
@@ -508,8 +524,7 @@ body::before {
   .nav-link::after {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
+    inset-inline: 0;
     bottom: 0.3rem;
     height: 2px;
     border-radius: 2px;
@@ -537,7 +552,7 @@ body::before {
 
   .menu-lines span {
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     height: 2px;
     width: 100%;
     border-radius: 2px;
@@ -581,13 +596,13 @@ body::before {
     letter-spacing: -0.035em;
     color: var(--ink);
     transition:
-      padding-left 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      padding-inline-start 0.25s cubic-bezier(0.22, 1, 0.36, 1),
       color 0.2s ease;
   }
 
   .menu-link:hover,
   .menu-link:active {
-    padding-left: 0.75rem;
+    padding-inline-start: 0.75rem;
     color: var(--coral-ink);
   }
 
@@ -745,6 +760,7 @@ body::before {
   .footer-link {
     display: inline-flex;
     min-height: 2.75rem;
+    min-width: 2.75rem;
     align-items: center;
     transition: color 0.2s ease;
   }
@@ -799,6 +815,62 @@ body::before {
   [data-parallax-rel] {
     will-change: transform;
   }
+}
+
+[dir="rtl"] .nav-link::after {
+  transform-origin: right;
+}
+
+[dir="rtl"] .marker-swipe path {
+  transform-origin: right center;
+}
+
+.arrow-slide {
+  transition: translate 0.3s ease;
+}
+
+.group:hover .arrow-slide {
+  translate: 0.25rem 0;
+}
+
+[dir="rtl"] .arrow-slide {
+  scale: -1 1;
+}
+
+[dir="rtl"] .group:hover .arrow-slide {
+  translate: -0.25rem 0;
+}
+
+:lang(fa) {
+  --font-sans: "Vazirmatn", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lalezar", "Vazirmatn", "DM Sans", sans-serif;
+  --font-serif: "Vazirmatn", "DM Sans", sans-serif;
+}
+
+:lang(fa) body,
+:lang(fa) .font-sans {
+  font-family: "Vazirmatn", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:lang(fa) .font-display {
+  font-family: "Lalezar", "Vazirmatn", "DM Sans", sans-serif;
+}
+
+:lang(fa) .font-serif,
+:lang(fa) .kicker {
+  font-family: "Vazirmatn", "DM Sans", sans-serif;
+  font-style: normal;
+  font-weight: 600;
+}
+
+:lang(fa) :where(body *) {
+  letter-spacing: 0 !important;
+}
+
+:lang(fa) h1,
+:lang(fa) h2,
+:lang(fa) h3 {
+  line-height: 1.35;
 }
 
 @media (prefers-reduced-motion: reduce) {

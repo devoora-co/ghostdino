@@ -20,7 +20,10 @@ and scroll state. Tailwind CSS v4 compiles `home/static/home/css/input.css` to t
   Never load Google Fonts.
 - No database, sessions, auth or admin yet (`INSTALLED_APPS` = staticfiles + home). Do not add them
   unless the task requires them.
-- All page copy is English and hardcoded today. i18n is planned but not wired (`USE_I18N=False`).
+- The site is bilingual: English (`/en/`) and Persian (`/fa/`, RTL). Templates use `{% translate %}` /
+  `{% blocktranslate %}`, `LocaleMiddleware` picks the language from the URL prefix, and `/` redirects
+  to the visitor's language. Persian catalogs live in `locale/fa/LC_MESSAGES/` (`.po` source + compiled
+  `.mo`). Prompt text/tips and the sample chat stay English on purpose and carry `lang="en" dir="ltr"`.
 - The visual identity is storybook-print: cream/indigo, chartreuse `#c7d93f` and coral `#ff8667`
   accents, serif italic kickers, footprint symbol `#dino-track`, hard offset shadows, grain overlay,
   light/dark themes plus permanent night islands (`.on-night`). Do not uppercase-track eyebrows,
@@ -75,4 +78,5 @@ map. Key entry points:
 - `home/templates/home/index.html`: the whole page.
 - `home/static/home/css/input.css`: design tokens, components and keyframes (source of truth for styling).
 - `home/static/home/js/app.js`: Alpine `site` component, prompt HTMX feedback, reveals, parallax.
+- `locale/fa/LC_MESSAGES/`: Persian translation catalog (`.po` + `.mo`); `locale/` has its own `why.md`.
 - `design.md`: measured design system spec (tokens, contrast pairs, type, motion) from `antislop-pixel`.
