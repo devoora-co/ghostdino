@@ -35,7 +35,7 @@ On macOS or Linux, activate with `source .venv/bin/activate` instead. Then open
 ghostdino/                  Django project settings and root URLs
 home/
   views.py                  Home page and the /prompt/ HTMX fragment
-  prompts.py                Speaking prompts and "Boo's nudges"
+  prompts.py                Speaking prompts and "Dino's nudges"
   urls.py                   App routes
   tests.py                  Small view + prompt data checks
   templates/home/
