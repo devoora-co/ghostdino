@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GhostDino — Say it out loud. Dino’s got you.</title>
+  <title>GhostDino: Say it out loud. Dino’s got you.</title>
   <meta name="description" content="Dino is a ghost dinosaur with 66 million years of patience and one job: getting you talking in English. Rehearse, chat, stumble, and get gently better.">
   <meta name="theme-color" content="#f4eedf">
-  <meta property="og:title" content="GhostDino — Your AI English speaking partner">
+  <meta property="og:title" content="GhostDino: Your AI English speaking partner">
   <meta property="og:description" content="Say it out loud. Dino’s got you. An AI English teacher with 66 million years of patience.">
   <meta property="og:type" content="website">
 
@@ -45,7 +45,6 @@
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ============ Header ============ -->
   <header
     class="fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300"
     :class="scrolled || menuOpen ? 'border-line bg-bg/95 shadow-[0_18px_40px_-30px_rgba(20,17,44,0.45)] backdrop-blur-md' : 'border-transparent bg-transparent'"
@@ -86,7 +85,6 @@
     </div>
   </header>
 
-  <!-- ============ Mobile menu ============ -->
   <div id="mobile-menu" x-cloak x-show="menuOpen" x-transition.opacity.duration.200ms class="fixed inset-0 z-40 overflow-hidden bg-bg lg:hidden">
     <div class="pointer-events-none absolute inset-0" aria-hidden="true">
       <div class="hero-disc absolute -bottom-28 -right-24 size-80 rounded-full opacity-70"></div>
@@ -123,7 +121,6 @@
   </div>
 
   <main id="main" x-effect="$el.inert = menuOpen">
-    <!-- ============ Hero ============ -->
     <section id="top" class="relative overflow-hidden bg-bg" data-parallax-scope>
       <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div class="absolute left-[3.5%] top-[25%] hidden xl:block" data-parallax="0.2">
@@ -249,7 +246,6 @@
       </div>
     </section>
 
-    <!-- ============ What is GhostDino? ============ -->
     <section id="idea" class="relative bg-surface">
       <div class="relative z-30 -mt-7 overflow-x-clip">
         <div class="-ml-[2%] w-[104%] -rotate-[1.2deg] border-y-2 border-ink bg-lime py-3 text-night">
@@ -275,7 +271,6 @@
       </div>
 
       <div class="wrap relative pb-24 pt-24 sm:pb-28 sm:pt-28 lg:pb-32 lg:pt-32">
-        <!-- What it is -->
         <div class="relative grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-8">
           <div class="lg:col-span-7" data-reveal>
             <p class="kicker">What is GhostDino?</p>
@@ -294,7 +289,6 @@
           </div>
         </div>
 
-        <!-- How it works -->
         <div id="how" class="relative mt-20 sm:mt-24 lg:mt-28">
           <div class="flex flex-col gap-4 border-b-2 border-ink pb-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
             <div>
@@ -377,7 +371,6 @@
           </div>
         </div>
 
-        <!-- Why a ghost dinosaur + warm-up prompt -->
         <div class="relative mt-20 grid gap-6 sm:mt-24 lg:mt-28 lg:grid-cols-12 lg:items-stretch lg:gap-7">
           <article class="why-card flex flex-col lg:col-span-5" data-reveal>
             <div class="relative">
@@ -465,7 +458,6 @@
     </section>
   </main>
 
-  <!-- ============ Footer ============ -->
   <footer class="on-night relative overflow-hidden bg-night text-ink" x-effect="$el.inert = menuOpen">
     <div class="pointer-events-none absolute inset-0" aria-hidden="true">
       <div class="absolute -right-24 -top-24 size-[22rem] rounded-full border border-lime/20"></div>

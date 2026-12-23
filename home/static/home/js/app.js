@@ -45,7 +45,6 @@ document.addEventListener("alpine:init", () => {
 });
 
 (() => {
-  /* ---------- Warm-up prompt: loading + error feedback ---------- */
   const promptError = document.getElementById("prompt-error");
   const promptStatus = document.getElementById("prompt-status");
 
@@ -86,7 +85,6 @@ document.addEventListener("alpine:init", () => {
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* ---------- Scroll reveals ---------- */
   const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
 
   if (revealEls.length) {
@@ -113,10 +111,8 @@ document.addEventListener("alpine:init", () => {
     }
   }
 
-  /* ---------- Parallax ----------
-   * [data-parallax]     -> scrolls with the page (hero layers, speed relative to scrollY)
-   * [data-parallax-rel] -> drifts relative to the nearest [data-parallax-scope] midpoint
-   */
+  // [data-parallax] scrolls with the page; [data-parallax-rel] drifts relative to
+  // the nearest [data-parallax-scope] midpoint.
   const pageEls = Array.from(document.querySelectorAll("[data-parallax]"));
   const relEls = Array.from(document.querySelectorAll("[data-parallax-rel]"));
 

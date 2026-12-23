@@ -9,4 +9,4 @@ Client-side behaviour. Everything is vanilla JS + Alpine.js; HTMX handles the pr
 | `vendor/alpine.min.js` | Upstream Alpine.js 3.15.0, self-hosted minified. Must load before Alpine initialises but after `app.js` registers the `alpine:init` listener (all scripts are `defer`, order preserved). Do not edit. |
 | `why.md` | This file. |
 
-Folder: `vendor/` — third-party libraries.
+Folder: `vendor/` (third-party libraries).

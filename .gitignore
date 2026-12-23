@@ -4,6 +4,7 @@ __pycache__/
 node_modules/
 staticfiles/
 dsh-image-gen/
+.antislop-pixel/
 .DS_Store
 .env
 *.sqlite3

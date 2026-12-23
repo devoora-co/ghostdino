@@ -1,4 +1,4 @@
-# assistant.md — GhostDino working guide for AI agents
+# assistant.md: GhostDino working guide for AI agents
 
 Read this file, then the `why.md` in the folder you are touching, before changing anything.
 
@@ -42,7 +42,7 @@ Restart the dev server after template edits when template caching is on.
 
 1. **Read before writing.** Read `assistant.md`, the nearest `why.md`, and every file you will touch.
 2. **Keep this repo documented with `why.md` files.**
-   - Every folder in the project must contain a `why.md` — root, `ghostdino/`, `home/`, each
+   - Every folder in the project must contain a `why.md`: root, `ghostdino/`, `home/`, each
      `home/` subfolder, template folders, static asset folders, and any new folder you create.
    - `why.md` explains the folder's purpose and lists **every file** in it: what the file is, why it
      exists, how it works, and anything an agent must not break. For asset folders, describe groups
@@ -70,8 +70,9 @@ Restart the dev server after template edits when template caching is on.
 See `README.md` for the human overview and the `why.md` in each folder for the detailed file-by-file
 map. Key entry points:
 
-- `ghostdino/settings.py` — settings, middleware, template config, env-driven debug/hosts.
-- `home/urls.py`, `home/views.py`, `home/prompts.py` — routes, page + HTMX fragment, prompt data.
-- `home/templates/home/index.html` — the whole page.
-- `home/static/home/css/input.css` — design tokens, components and keyframes (source of truth for styling).
-- `home/static/home/js/app.js` — Alpine `site` component, prompt HTMX feedback, reveals, parallax.
+- `ghostdino/settings.py`: settings, middleware, template config, env-driven debug/hosts.
+- `home/urls.py`, `home/views.py`, `home/prompts.py`: routes, page + HTMX fragment, prompt data.
+- `home/templates/home/index.html`: the whole page.
+- `home/static/home/css/input.css`: design tokens, components and keyframes (source of truth for styling).
+- `home/static/home/js/app.js`: Alpine `site` component, prompt HTMX feedback, reveals, parallax.
+- `design.md`: measured design system spec (tokens, contrast pairs, type, motion) from `antislop-pixel`.

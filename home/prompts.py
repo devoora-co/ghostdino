@@ -16,7 +16,7 @@ PROMPTS = [
     {
         "id": 3,
         "kind": "Opinion",
-        "text": "Tell a friend why they should watch your favorite film — without spoilers.",
+        "text": "Tell a friend why they should watch your favorite film, without spoilers.",
         "tip": "Use “It’s the kind of film that…” when the perfect word won’t come.",
     },
     {
@@ -46,7 +46,7 @@ PROMPTS = [
     {
         "id": 8,
         "kind": "Everyday",
-        "text": "Leave a voicemail for a friend cancelling plans — kindly.",
+        "text": "Leave a voicemail for a friend cancelling plans, kindly.",
         "tip": "Soften the blow with “I feel awful, but…” and offer a new plan.",
     },
     {
