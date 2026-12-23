@@ -847,29 +847,35 @@ body::before {
   --font-serif: "Vazirmatn", "DM Sans", sans-serif;
 }
 
-:lang(fa) body,
-:lang(fa) .font-sans {
+:lang(en) {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+
+body:lang(fa),
+.font-sans:lang(fa) {
   font-family: "Vazirmatn", "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
-:lang(fa) .font-display {
+.font-display:lang(fa) {
   font-family: "Lalezar", "Vazirmatn", "DM Sans", sans-serif;
 }
 
-:lang(fa) .font-serif,
-:lang(fa) .kicker {
+.font-serif:lang(fa),
+.kicker:lang(fa) {
   font-family: "Vazirmatn", "DM Sans", sans-serif;
   font-style: normal;
   font-weight: 600;
 }
 
-:lang(fa) :where(body *) {
+:where(body *):lang(fa) {
   letter-spacing: 0 !important;
 }
 
-:lang(fa) h1,
-:lang(fa) h2,
-:lang(fa) h3 {
+h1:lang(fa),
+h2:lang(fa),
+h3:lang(fa) {
   line-height: 1.35;
 }
 

@@ -63,8 +63,9 @@ Self-hosted woff2 only (`home/static/home/fonts/`, OFL license files alongside):
 | Persian display / headings (`:lang(fa)`) | Lalezar | 400 | normal |
 
 Persian (`/fa/`, `dir="rtl"`) swaps `--font-sans` to Vazirmatn and `--font-display` / `--font-serif`
-to Lalezar + Vazirmatn, zeroes letter-spacing (`:lang(fa) :where(body *)`), keeps the serif roles at
-weight 600, and raises heading line-height to `1.35` (up from ~0.9–0.95). Route under
+to Lalezar + Vazirmatn, zeroes letter-spacing (`:where(body *):lang(fa)`), keeps the serif roles at
+weight 600, and raises heading line-height to `1.35` (up from ~0.9–0.95). The `:lang(fa)` rules are
+element-scoped, so English islands (`lang="en"`) inside the Persian page keep Bricolage / DM Sans. Route under
 `LocaleMiddleware`; `/` redirects to `/en/` or `/fa/`, and the header switches between them.
 
 Measured scale (desktop → 390px):

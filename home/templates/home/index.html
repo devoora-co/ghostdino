@@ -340,18 +340,18 @@
                     <span class="mb-1 hidden size-7 shrink-0 overflow-hidden rounded-full border border-ink sm:block">
                       <img src="{% static 'home/img/emblem-128.webp' %}" width="128" height="128" alt="" loading="lazy" class="h-full w-full scale-[1.06] object-cover">
                     </span>
-                    <p lang="en" dir="ltr" class="max-w-[86%] rounded-[1.25rem] rounded-ee-md border border-line bg-surface px-4 py-3 text-[0.95rem] leading-relaxed text-ink">Rough day? Tell me one thing that happened. Big or small.</p>
+                    <p lang="en" dir="ltr" class="max-w-[86%] rounded-[1.25rem] rounded-ee-md border border-line bg-surface px-4 py-3 font-sans text-[0.95rem] leading-relaxed text-ink">Rough day? Tell me one thing that happened. Big or small.</p>
                   </div>
 
                   <div class="flex justify-end" data-bubble style="--bubble-delay: 380ms">
-                    <p lang="en" dir="ltr" class="max-w-[86%] rounded-[1.25rem] rounded-es-md border-2 border-ink bg-lime px-4 py-3 text-[0.95rem] font-medium leading-relaxed text-night">I goed to a new café and I order a very strange drink.</p>
+                    <p lang="en" dir="ltr" class="max-w-[86%] rounded-[1.25rem] rounded-es-md border-2 border-ink bg-lime px-4 py-3 font-sans text-[0.95rem] font-medium leading-relaxed text-night">I goed to a new café and I order a very strange drink.</p>
                   </div>
 
                   <div class="flex items-end gap-2.5" data-bubble style="--bubble-delay: 700ms">
                     <span class="mb-1 hidden size-7 shrink-0 overflow-hidden rounded-full border border-ink sm:block">
                       <img src="{% static 'home/img/emblem-128.webp' %}" width="128" height="128" alt="" loading="lazy" class="h-full w-full scale-[1.06] object-cover">
                     </span>
-                    <p lang="en" dir="ltr" class="max-w-[86%] rounded-[1.25rem] rounded-ee-md border border-line bg-surface px-4 py-3 text-[0.95rem] leading-relaxed text-ink">You <span class="font-semibold text-ink underline decoration-coral decoration-[2.5px] underline-offset-[3px]">went</span> to a new café, and you <span class="font-semibold text-ink underline decoration-coral decoration-[2.5px] underline-offset-[3px]">ordered</span> something strange? Now I need details. What was in it?</p>
+                    <p lang="en" dir="ltr" class="max-w-[86%] rounded-[1.25rem] rounded-ee-md border border-line bg-surface px-4 py-3 font-sans text-[0.95rem] leading-relaxed text-ink">You <span class="font-semibold text-ink underline decoration-coral decoration-[2.5px] underline-offset-[3px]">went</span> to a new café, and you <span class="font-semibold text-ink underline decoration-coral decoration-[2.5px] underline-offset-[3px]">ordered</span> something strange? Now I need details. What was in it?</p>
                   </div>
                 </div>
 
@@ -376,7 +376,7 @@
                 <h4 class="font-display text-[1.35rem] font-bold tracking-[-0.02em] sm:text-[1.45rem]">{% translate "Dino recasts. Never corrects." %}</h4>
                 <p class="mt-2.5 max-w-md text-[1.02rem] leading-[1.7] text-ink-2">{% translate "When a sentence trips, Dino slips the better phrase into its reply, the way a friend would, then asks a question that keeps you talking." %}</p>
                 <ul class="mt-5 flex flex-wrap items-center gap-2" aria-label="{% translate 'Example gentle correction' %}">
-                  <li class="micro-tag border-coral/70 text-ink">
+                  <li class="micro-tag border-coral/70 text-ink" dir="ltr">
                     <span lang="en" dir="ltr">“I goed to Lisbon.”</span>
                     <span class="text-coral-ink" aria-hidden="true">→</span>
                     <span lang="en" dir="ltr">“You went to Lisbon!”</span>
@@ -423,8 +423,6 @@
             <div class="pointer-events-none absolute inset-0" aria-hidden="true">
               <div class="absolute -end-20 -top-20 size-64 rounded-full border border-lime/25"></div>
               <div class="absolute -end-5 -top-5 size-40 rounded-full border border-dashed border-cream/20"></div>
-              <span class="absolute end-24 top-24 size-2 rounded-full bg-lime"></span>
-              <span class="absolute start-10 bottom-16 size-1.5 rounded-full bg-coral"></span>
             </div>
 
             <div class="relative flex flex-1 flex-col">

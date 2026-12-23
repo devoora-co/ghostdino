@@ -14,7 +14,8 @@ no CDN.
 | `licenses/` | Required license texts (see its own `why.md`). |
 | `why.md` | This file. |
 
-Wiring: `input.css` declares all six `@font-face` rules and switches the `--font-sans` /
-`--font-display` / `--font-serif` stacks (plus body/heading letter-spacing and line-height) under
-`:lang(fa)`. The Latin faces stay loaded for the intentionally-English bits (prompt text, sample chat,
-stamp, wordmark).
+Wiring: `input.css` declares all six `@font-face` rules and sets the `--font-sans` /
+`--font-display` / `--font-serif` custom properties on `:lang(fa)` and `:lang(en)` elements. Because
+the overrides are element-scoped, English islands marked `lang="en"` inside the Persian page keep
+the Latin faces (prompt text, sample chat, stamp, wordmark). `:where(body *):lang(fa)` zeroes
+letter-spacing and `h1:lang(fa)`–`h3:lang(fa)` raise heading line-height.
