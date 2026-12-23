@@ -1,0 +1,15 @@
+{
+  "name": "ghostdino",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GhostDino home page built with Django, HTMX, Alpine.js and Tailwind CSS.",
+  "scripts": {
+    "css:build": "tailwindcss -i ./home/static/home/css/input.css -o ./home/static/home/css/site.css --minify",
+    "css:watch": "tailwindcss -i ./home/static/home/css/input.css -o ./home/static/home/css/site.css --watch"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

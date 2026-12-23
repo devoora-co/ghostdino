@@ -1,0 +1,558 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GhostDino — Say it out loud. Boo’s got you.</title>
+  <meta name="description" content="GhostDino is Boo: a ghost dinosaur with 66 million years of patience and one job, getting you talking in English. Rehearse, chat, stumble, and get gently better.">
+  <meta name="theme-color" content="#f4eedf">
+  <meta property="og:title" content="GhostDino — Your AI English speaking partner">
+  <meta property="og:description" content="Say it out loud. Boo’s got you. An AI English teacher with 66 million years of patience.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="{% static 'home/img/favicon.ico' %}" sizes="any">
+  <link rel="icon" type="image/png" href="{% static 'home/img/favicon-64.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'home/img/apple-touch-icon.png' %}">
+
+  <link rel="preload" href="{% static 'home/fonts/bricolage-grotesque-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'home/fonts/dm-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var stored = localStorage.getItem("ghostdino-theme");
+        if (stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (error) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="{% static 'home/css/site.css' %}">
+</head>
+
+<body x-data="site" @keydown.escape.window="menuOpen = false" class="bg-bg font-sans text-ink antialiased">
+  <svg class="absolute size-0 overflow-hidden" aria-hidden="true" focusable="false">
+    <symbol id="dino-track" viewBox="0 0 24 24">
+      <ellipse cx="5.4" cy="8.2" rx="2" ry="3.2" transform="rotate(-27 5.4 8.2)"/>
+      <ellipse cx="12" cy="5.2" rx="2" ry="3.5"/>
+      <ellipse cx="18.6" cy="8.2" rx="2" ry="3.2" transform="rotate(27 18.6 8.2)"/>
+      <path d="M12 11.6c3.7 0 6.4 2.7 6.4 5.8 0 2.8-2.8 4.4-6.4 4.4s-6.4-1.6-6.4-4.4c0-3.1 2.7-5.8 6.4-5.8Z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Header ============ -->
+  <header
+    class="fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300"
+    :class="scrolled || menuOpen ? 'border-line bg-bg/95 shadow-[0_18px_40px_-30px_rgba(20,17,44,0.45)] backdrop-blur-md' : 'border-transparent bg-transparent'"
+  >
+    <div class="wrap flex h-[4.75rem] items-center justify-between gap-2 sm:gap-3 lg:h-[5.25rem]">
+      <a href="#top" @click="menuOpen = false" class="group flex min-h-11 items-center gap-2 sm:gap-2.5" aria-label="GhostDino, back to top">
+        <span class="block size-10 shrink-0 overflow-hidden rounded-full border-2 border-ink shadow-[2px_2px_0_var(--ink)] transition-transform duration-300 group-hover:-rotate-6 sm:size-11">
+          <img
+            src="{% static 'home/img/emblem-128.webp' %}"
+            srcset="{% static 'home/img/emblem-128.webp' %} 128w, {% static 'home/img/emblem-256.webp' %} 256w"
+            sizes="44px" width="128" height="128" alt=""
+            class="h-full w-full scale-[1.06] object-cover"
+          >
+        </span>
+        <span class="hidden font-display text-[1.2rem] font-extrabold tracking-[-0.045em] min-[360px]:inline sm:text-[1.5rem]">GhostDino</span>
+      </a>
+
+      <nav class="hidden items-center gap-8 lg:flex" aria-label="Primary">
+        <a href="#idea" class="nav-link">The idea</a>
+        <a href="#how" class="nav-link">How it works</a>
+        <a href="#practice" class="nav-link">Try a prompt</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        {% include "home/partials/theme_toggle.html" with classes="size-11 rounded-full border border-line bg-card/70 text-ink hover:border-ink hover:bg-lime hover:text-night" %}
+        <a href="#practice" class="btn btn-primary btn-sm hidden md:inline-flex">Try a warm-up</a>
+        <button
+          type="button"
+          class="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-card/70 px-3 font-display text-[0.8rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night lg:hidden"
+          @click="menuOpen = !menuOpen"
+          :aria-expanded="menuOpen"
+          aria-controls="mobile-menu"
+        >
+          <span x-text="menuOpen ? 'Close' : 'Menu'">Menu</span>
+          <span class="menu-lines" :class="{ 'is-open': menuOpen }" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ Mobile menu ============ -->
+  <div id="mobile-menu" x-cloak x-show="menuOpen" x-transition.opacity.duration.200ms class="fixed inset-0 z-40 overflow-hidden bg-bg lg:hidden">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="hero-disc absolute -bottom-28 -right-24 size-80 rounded-full opacity-70"></div>
+      <svg class="absolute bottom-[34%] left-[14%] size-8 -rotate-[24deg] text-coral/45" viewBox="0 0 24 24" fill="currentColor"><use href="#dino-track"/></svg>
+      <svg class="absolute bottom-[41%] left-[28%] size-8 rotate-[2deg] text-coral/50" viewBox="0 0 24 24" fill="currentColor"><use href="#dino-track"/></svg>
+      <svg class="absolute bottom-[48%] left-[43%] size-8 rotate-[30deg] text-coral/55" viewBox="0 0 24 24" fill="currentColor"><use href="#dino-track"/></svg>
+    </div>
+    <div class="wrap relative z-10 flex h-[100svh] flex-col justify-between overflow-y-auto pb-8 pt-28">
+      <nav aria-label="Mobile">
+        <p class="kicker text-ink-2">Where to?</p>
+        <ul class="mt-4 divide-y divide-line border-y border-line">
+          <li>
+            <a href="#idea" @click="menuOpen = false" class="menu-link">
+              <span class="menu-index">01</span>The idea
+            </a>
+          </li>
+          <li>
+            <a href="#how" @click="menuOpen = false" class="menu-link">
+              <span class="menu-index">02</span>How it works
+            </a>
+          </li>
+          <li>
+            <a href="#practice" @click="menuOpen = false" class="menu-link">
+              <span class="menu-index">03</span>Try a prompt
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div class="mt-10">
+        <a href="#practice" @click="menuOpen = false" class="btn btn-primary w-full">Try a warm-up</a>
+        <p class="mt-4 text-center font-serif text-lg italic text-ink-2">“Say it out loud. Boo’s got you.”</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" x-effect="$el.inert = menuOpen">
+    <!-- ============ Hero ============ -->
+    <section id="top" class="relative overflow-hidden bg-bg" data-parallax-scope>
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute left-[3.5%] top-[25%] hidden xl:block" data-parallax="0.2">
+          <span class="block size-2 rounded-full bg-coral"></span>
+        </div>
+        <div class="absolute left-[46%] top-[14%] hidden lg:block" data-parallax="0.3">
+          <span class="block size-2.5 rounded-full bg-lime ring-1 ring-ink/20"></span>
+        </div>
+        <div class="absolute right-[3.5%] top-[23%] hidden lg:block" data-parallax="0.18">
+          <span class="block size-1.5 rounded-full bg-coral-ink"></span>
+        </div>
+        <div class="absolute bottom-[17%] left-[42%] hidden xl:block" data-parallax="0.26">
+          <span class="block size-2 rounded-full bg-lime ring-1 ring-ink/20"></span>
+        </div>
+      </div>
+
+      <div class="wrap relative flex min-h-[100svh] flex-col justify-center pb-36 pt-32 lg:pb-40 lg:pt-36">
+        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-6">
+          <div class="relative z-10 lg:col-span-7">
+            <p class="hero-rise hero-rise-1 kicker text-[1.35rem] text-coral-ink">Meet Boo, your AI English teacher.</p>
+
+            <h1 class="mt-5 font-display text-[clamp(2.25rem,11.2vw,3.4rem)] font-extrabold leading-[0.9] tracking-[-0.045em] lg:text-[clamp(3.55rem,6.2vw,5.35rem)]">
+              <span class="block overflow-hidden pb-[0.07em] -mb-[0.07em]">
+                <span class="hero-line block whitespace-nowrap">Say it out loud.</span>
+              </span>
+              <span class="block overflow-hidden pb-[0.16em] -mb-[0.08em]">
+                <span class="hero-line hero-line-delay block whitespace-nowrap">
+                  Boo’s
+                  <span class="relative inline-block font-serif font-normal italic tracking-[-0.015em] text-coral-ink">
+                    <svg class="marker-swipe pointer-events-none absolute -bottom-[0.09em] left-[-2%] h-[0.24em] w-[104%] overflow-visible" viewBox="0 0 300 32" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                      <path d="M5 22C64 9 168 6 296 14" stroke="var(--brand-lime)" stroke-width="18" stroke-linecap="round"/>
+                    </svg>
+                    <span class="relative">got you.</span>
+                  </span>
+                </span>
+              </span>
+            </h1>
+
+            <p class="hero-rise hero-rise-2 mt-7 max-w-[35rem] text-[1.05rem] leading-[1.72] text-ink-2 sm:text-[1.15rem]">
+              Boo is a ghost dinosaur with 66 million years of patience and one job: getting you talking. Rehearse an interview, chat about your day, or fumble a sentence. Boo listens like a friend and nudges your English until it sounds like you.
+            </p>
+
+            <div class="hero-rise hero-rise-3 mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
+              <a href="#practice" class="btn btn-primary group">
+                Start with a warm-up
+                <svg class="size-[1.1rem] transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a href="#idea" class="text-link group">
+                What is GhostDino?
+                <svg class="size-[1.05rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+              </a>
+            </div>
+
+            <ul class="promise-list hero-rise hero-rise-4 mt-6 text-[0.84rem] font-medium text-ink-2">
+              <li>No red pen</li>
+              <li>Zero awkward silences</li>
+              <li>Here whenever you are</li>
+            </ul>
+          </div>
+
+          <div class="relative lg:col-span-5">
+            <div class="hero-art relative mx-auto w-[min(86vw,20.5rem)] sm:w-[23.5rem] lg:w-full lg:max-w-[26.5rem]">
+              <div class="pointer-events-none absolute left-1/2 top-1/2" data-parallax="0.16" aria-hidden="true">
+                <div class="hero-disc aspect-square w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full sm:w-[28rem] lg:w-[32rem]"></div>
+              </div>
+              <div class="hero-orbit pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[132%] -translate-x-1/2 -translate-y-1/2 rounded-full" aria-hidden="true"></div>
+
+              <div class="relative z-10" data-parallax="0.085">
+                <div class="hero-arch-frame relative rounded-t-[999px] rounded-b-[2.5rem] border-2 border-ink bg-lime p-2 shadow-[0_36px_70px_-34px_rgba(20,17,44,0.6)] sm:p-2.5">
+                  <div class="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-night">
+                    <img
+                      src="{% static 'home/img/hero-ghostdino-960.webp' %}"
+                      srcset="{% static 'home/img/hero-ghostdino-640.webp' %} 640w, {% static 'home/img/hero-ghostdino-960.webp' %} 960w"
+                      sizes="(min-width: 1024px) 420px, (min-width: 640px) 380px, 84vw"
+                      width="960" height="1440" fetchpriority="high" decoding="async"
+                      alt="Boo, a glowing ghost dinosaur with chartreuse back spikes, waving hello beneath a full moon in a misty prehistoric valley."
+                      class="h-full w-full object-cover object-center"
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="absolute -left-3 top-[6%] z-20 sm:-left-7 lg:-left-9" data-parallax="-0.035" aria-hidden="true">
+                <div class="bubble-pop size-[5.8rem] sm:size-[6.6rem]" style="--pop-delay: 0.45s">
+                  <svg viewBox="0 0 120 120" class="h-full w-full drop-shadow-[3px_4px_0_rgba(20,17,44,0.9)]">
+                    <defs>
+                      <path id="stamp-arc" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/>
+                    </defs>
+                    <circle cx="60" cy="60" r="57" fill="#c7d93f" stroke="#14112c" stroke-width="2.5"/>
+                    <circle cx="60" cy="60" r="33" fill="none" stroke="#14112c" stroke-width="1" stroke-dasharray="2 4" opacity="0.4"/>
+                    <text fill="#14112c" font-family="Bricolage Grotesque, DM Sans, sans-serif" font-size="8.4" font-weight="700" letter-spacing="1.1">
+                      <textPath href="#stamp-arc" startOffset="0">66 MILLION YEARS OF PATIENCE • GHOSTDINO • </textPath>
+                    </text>
+                    <use href="#dino-track" x="43" y="42" width="34" height="34" fill="#14112c"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="absolute -right-2 top-[17%] z-20 sm:-right-4 lg:-right-6" data-parallax="-0.07" aria-hidden="true">
+                <div class="bubble bubble-coral bubble-pop -rotate-3" style="--pop-delay: 0.8s">Take your time.</div>
+              </div>
+
+              <div class="absolute -left-2 bottom-[13%] z-20 sm:-left-5 lg:-left-7" data-parallax="-0.11" aria-hidden="true">
+                <div class="bubble bubble-cream bubble-pop rotate-2" style="--pop-delay: 1s">
+                  Nice one!
+                  <svg class="size-3.5 text-coral-ink" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
+                </div>
+              </div>
+
+              <div class="absolute -right-2 bottom-[9%] z-20 hidden sm:block" data-parallax="0.05" aria-hidden="true">
+                <span class="block size-2.5 rounded-full bg-lime ring-1 ring-ink/20"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pointer-events-none absolute inset-x-0 bottom-11 hidden justify-center md:flex" aria-hidden="true">
+        <div class="flex items-center gap-3 font-serif text-[1.1rem] italic text-ink-2">
+          Psst, scroll for the story
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ What is GhostDino? ============ -->
+    <section id="idea" class="relative bg-surface">
+      <div class="relative z-30 -mt-7 overflow-x-clip">
+        <div class="-ml-[2%] w-[104%] -rotate-[1.2deg] border-y-2 border-ink bg-lime py-3 text-night">
+          <ul class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-5 font-display text-[0.82rem] font-bold tracking-[-0.01em] sm:gap-x-6 sm:px-8 sm:text-[0.98rem]">
+            <li class="inline-flex items-center gap-3 sm:gap-5">
+              Say it out loud
+              <svg class="size-3.5 shrink-0 text-night" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
+            </li>
+            <li class="inline-flex items-center gap-3 sm:gap-5">
+              Stumble gracefully
+              <svg class="size-3.5 shrink-0 text-night" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
+            </li>
+            <li class="inline-flex items-center gap-3 sm:gap-5">
+              Laugh it off
+              <svg class="size-3.5 shrink-0 text-night" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
+            </li>
+            <li class="inline-flex items-center gap-3 sm:gap-5">
+              Say it again
+              <svg class="size-3.5 shrink-0 text-night" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="wrap relative pb-24 pt-24 sm:pb-28 sm:pt-28 lg:pb-32 lg:pt-32">
+        <!-- What it is -->
+        <div class="relative grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-8">
+          <div class="lg:col-span-7" data-reveal>
+            <p class="kicker">What is GhostDino?</p>
+            <h2 class="mt-4 font-display text-[clamp(2.5rem,5vw,4.65rem)] font-bold leading-[0.95] tracking-[-0.04em]">
+              You already know more English than you <em class="font-serif font-normal italic tracking-[-0.01em]">dare to say.</em>
+            </h2>
+          </div>
+          <div class="lg:col-span-5 lg:pt-2" data-reveal style="--reveal-delay: 140ms">
+            <p class="text-[1.05rem] leading-[1.75] text-ink-2">
+              <strong class="font-semibold text-ink">GhostDino is Boo</strong>: a 66-million-year-old ghost dinosaur who happens to be a very patient English teacher. Boo talks with you, not at you, about whatever is on your mind, and slips in the gentle nudges that help you sound more like yourself.
+            </p>
+            <p class="mt-4 text-[1.05rem] leading-[1.75] text-ink-2">
+              There’s no lesson plan, no red pen, and no waiting for class to start. Just you, talking, and getting a little braver every time.
+            </p>
+            <p class="mt-6 font-serif text-[1.35rem] italic leading-snug text-ink">“Say it wrong. Say it again. Boo will wait.”</p>
+          </div>
+        </div>
+
+        <!-- How it works -->
+        <div id="how" class="relative mt-20 sm:mt-24 lg:mt-28">
+          <div class="flex flex-col gap-4 border-b-2 border-ink pb-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+            <div>
+              <p class="kicker">How it works</p>
+              <h3 class="mt-4 font-display text-[clamp(1.9rem,3.2vw,2.8rem)] font-bold leading-[1] tracking-[-0.03em]">
+                You bring the topic. <span class="font-serif font-normal italic">Boo brings the patience.</span>
+              </h3>
+            </div>
+            <p class="max-w-xs text-[0.95rem] leading-relaxed text-ink-2 sm:text-right">One practice session, more or less. No lesson plan, no timer, and no red pen.</p>
+          </div>
+
+          <div class="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-12 lg:items-start lg:gap-10 xl:gap-14">
+            <aside class="chat-card relative lg:col-span-7" data-reveal>
+              <span class="absolute -right-3 -top-4 z-10 hidden rotate-[7deg] rounded-full border-2 border-ink bg-coral px-3.5 py-1.5 font-display text-[0.72rem] font-bold text-night shadow-[3px_3px_0_var(--ink)] sm:inline-flex" aria-hidden="true">No red pen</span>
+              <div class="overflow-hidden rounded-[1.75rem] border-2 border-ink bg-card shadow-[8px_8px_0_var(--brand-lime)]">
+                <div class="flex items-center gap-3 border-b border-line px-5 py-4 sm:px-6">
+                  <span class="block size-10 shrink-0 overflow-hidden rounded-full border-2 border-ink">
+                    <img src="{% static 'home/img/emblem-128.webp' %}" width="128" height="128" alt="" loading="lazy" class="h-full w-full scale-[1.06] object-cover">
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-display text-[0.98rem] font-bold leading-none">Boo</p>
+                    <p class="mt-1.5 whitespace-nowrap text-xs text-ink-2">practicing with you</p>
+                  </div>
+                  <span class="ml-auto hidden whitespace-nowrap font-serif text-[0.98rem] italic text-ink-2 min-[380px]:inline">a sample session</span>
+                </div>
+
+                <div class="space-y-4 px-5 py-6 sm:px-6">
+                  <div class="flex items-end gap-2.5" data-bubble style="--bubble-delay: 80ms">
+                    <span class="mb-1 hidden size-7 shrink-0 overflow-hidden rounded-full border border-ink sm:block">
+                      <img src="{% static 'home/img/emblem-128.webp' %}" width="128" height="128" alt="" loading="lazy" class="h-full w-full scale-[1.06] object-cover">
+                    </span>
+                    <p class="max-w-[86%] rounded-[1.25rem] rounded-bl-md border border-line bg-surface px-4 py-3 text-[0.95rem] leading-relaxed text-ink">Rough day? Tell me one thing that happened. Big or small.</p>
+                  </div>
+
+                  <div class="flex justify-end" data-bubble style="--bubble-delay: 380ms">
+                    <p class="max-w-[86%] rounded-[1.25rem] rounded-br-md border-2 border-ink bg-lime px-4 py-3 text-[0.95rem] font-medium leading-relaxed text-night">I goed to a new café and I order a very strange drink.</p>
+                  </div>
+
+                  <div class="flex items-end gap-2.5" data-bubble style="--bubble-delay: 700ms">
+                    <span class="mb-1 hidden size-7 shrink-0 overflow-hidden rounded-full border border-ink sm:block">
+                      <img src="{% static 'home/img/emblem-128.webp' %}" width="128" height="128" alt="" loading="lazy" class="h-full w-full scale-[1.06] object-cover">
+                    </span>
+                    <p class="max-w-[86%] rounded-[1.25rem] rounded-bl-md border border-line bg-surface px-4 py-3 text-[0.95rem] leading-relaxed text-ink">You <span class="font-semibold text-ink underline decoration-coral decoration-[2.5px] underline-offset-[3px]">went</span> to a new café, and you <span class="font-semibold text-ink underline decoration-coral decoration-[2.5px] underline-offset-[3px]">ordered</span> something strange? Now I need details. What was in it?</p>
+                  </div>
+                </div>
+
+                <div class="border-t border-line bg-surface/70 px-5 py-4 text-[0.86rem] leading-relaxed text-ink-2 sm:px-6">
+                  <p>One conversation. Two gentle recasts. Zero red pen. <span class="text-ink">That’s the whole method.</span></p>
+                </div>
+              </div>
+            </aside>
+
+            <div class="lg:col-span-5 lg:pt-1" data-reveal style="--reveal-delay: 140ms">
+              <div class="border-b border-line pb-7">
+                <h4 class="font-display text-[1.35rem] font-bold tracking-[-0.02em] sm:text-[1.45rem]">You steer. Boo follows.</h4>
+                <p class="mt-2.5 max-w-md text-[1.02rem] leading-[1.7] text-ink-2">Your day, a film, a bad date, a big pitch. Pick a scene or go freestyle, and Boo follows wherever the conversation goes.</p>
+                <ul class="mt-5 flex flex-wrap gap-2" aria-label="Example topics">
+                  <li class="micro-tag">Small talk</li>
+                  <li class="micro-tag">Big pitch</li>
+                  <li class="micro-tag">Bad date</li>
+                  <li class="micro-tag">Tuesday</li>
+                </ul>
+              </div>
+              <div class="border-b border-line py-7">
+                <h4 class="font-display text-[1.35rem] font-bold tracking-[-0.02em] sm:text-[1.45rem]">Boo recasts. Never corrects.</h4>
+                <p class="mt-2.5 max-w-md text-[1.02rem] leading-[1.7] text-ink-2">When a sentence trips, Boo slips the better phrase into its reply, the way a friend would, then asks a question that keeps you talking.</p>
+                <ul class="mt-5 flex flex-wrap items-center gap-2" aria-label="Example gentle correction">
+                  <li class="micro-tag border-coral/70 text-ink">
+                    “I goed to Lisbon.”
+                    <span class="text-coral-ink" aria-hidden="true">→</span>
+                    “You went to Lisbon!”
+                  </li>
+                  <li class="micro-tag">and the chat keeps going</li>
+                </ul>
+              </div>
+              <div class="pt-7">
+                <p class="max-w-md font-serif text-[1.5rem] italic leading-[1.25] text-ink">“No scores to chase, no streak to protect. Just a little more ease each time you press talk.”</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why a ghost dinosaur + warm-up prompt -->
+        <div class="relative mt-20 grid gap-6 sm:mt-24 lg:mt-28 lg:grid-cols-12 lg:items-stretch lg:gap-7">
+          <article class="why-card flex flex-col lg:col-span-5" data-reveal>
+            <div class="relative">
+              <div class="relative overflow-hidden rounded-[1.75rem] border-2 border-ink bg-cream shadow-[8px_8px_0_var(--ink)]">
+                <div class="aspect-[5/4] overflow-hidden">
+                  <img
+                    src="{% static 'home/img/ghostdino-tea-800.webp' %}"
+                    srcset="{% static 'home/img/ghostdino-tea-480.webp' %} 480w, {% static 'home/img/ghostdino-tea-800.webp' %} 800w"
+                    sizes="(min-width: 1024px) 440px, 92vw"
+                    width="800" height="800" loading="lazy" decoding="async"
+                    alt="Boo the ghost dinosaur floating with a warm mug of tea in a cozy room full of plants and books."
+                    class="h-full w-full scale-[1.03] object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.07]"
+                  >
+                </div>
+              </div>
+              <span class="tape" aria-hidden="true"></span>
+            </div>
+            <div class="px-1 pt-7">
+              <p class="kicker">Why a ghost dinosaur?</p>
+              <h3 class="mt-3 font-display text-[clamp(1.6rem,2.4vw,2.05rem)] font-bold leading-[1.08] tracking-[-0.03em]">
+                Old enough to have seen every mistake. <em class="font-serif font-normal italic tracking-[-0.01em]">And every comeback.</em>
+              </h3>
+              <p class="mt-4 text-[1rem] leading-[1.75] text-ink-2">
+                Dinosaurs have been around long enough to know that everyone sounds silly at first. And ghosts? Ghosts never sigh, never check the clock, never make you feel like you’re wasting their time. Boo is 66 million years old, give or take, and still thinks your pronunciation is coming along nicely.
+              </p>
+            </div>
+          </article>
+
+          <div id="practice" class="prompt-panel on-night relative flex flex-col overflow-hidden rounded-[2rem] border-2 border-ink bg-night p-6 text-ink shadow-[8px_8px_0_var(--brand-coral)] sm:p-9 lg:col-span-7 lg:p-10 xl:p-12" data-reveal style="--reveal-delay: 140ms">
+            <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+              <div class="absolute -right-20 -top-20 size-64 rounded-full border border-lime/25"></div>
+              <div class="absolute -right-5 -top-5 size-40 rounded-full border border-dashed border-cream/20"></div>
+              <span class="absolute right-24 top-24 size-2 rounded-full bg-lime"></span>
+              <span class="absolute left-10 bottom-16 size-1.5 rounded-full bg-coral"></span>
+            </div>
+
+            <div class="relative flex flex-1 flex-col">
+              <div class="flex items-center gap-3">
+                <span class="block size-11 shrink-0 overflow-hidden rounded-full border-2 border-cream/80 bg-lime shadow-[3px_3px_0_var(--brand-coral)]">
+                  <img src="{% static 'home/img/emblem-128.webp' %}" width="128" height="128" alt="" loading="lazy" class="h-full w-full scale-[1.06] object-cover">
+                </span>
+                <p class="kicker text-lime">A tiny warm-up</p>
+              </div>
+
+              <h3 class="mt-5 max-w-[30rem] font-display text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[0.98] tracking-[-0.035em] text-cream">
+                Give yourself <em class="font-serif font-normal italic text-lime">something to say.</em>
+              </h3>
+              <p class="mt-4 max-w-[32rem] text-[1.02rem] leading-[1.7] text-ink-2">
+                Press the button and Boo will deal you a prompt. Read it out loud to your mirror, your cat, or the void. No microphone, no sign-up, nobody grading. The full practice room is still hatching; this prompt booth is open in the meantime.
+              </p>
+
+              <div class="mt-8 flex flex-1 flex-col">
+                <div id="prompt-card" aria-live="polite" class="rounded-[1.4rem] bg-cream p-6 text-night shadow-[6px_6px_0_var(--brand-lime)] sm:p-8">
+                  {% include "home/partials/prompt_card.html" %}
+                </div>
+
+                <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <button
+                    type="button"
+                    id="prompt-deal"
+                    class="btn btn-primary group"
+                    hx-get="{% url 'home:prompt' %}"
+                    hx-target="#prompt-card"
+                    hx-swap="innerHTML swap:180ms"
+                    hx-indicator="#prompt-card"
+                    hx-disabled-elt="this"
+                    hx-vals='js:{not: document.querySelector("#prompt-card [data-prompt-id]")?.dataset.promptId || ""}'
+                  >
+                    <span id="prompt-spinner" class="prompt-spinner" aria-hidden="true"></span>
+                    Deal me another
+                    <svg class="prompt-refresh size-[1.05rem] transition-transform duration-500 group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 11a8 8 0 0 0-14.8-2.8M4 4v4.2h4.2"/>
+                      <path d="M4 13a8 8 0 0 0 14.8 2.8M20 20v-4.2h-4.2"/>
+                    </svg>
+                  </button>
+                  <p class="text-sm leading-snug text-ink-2">Say it out loud. Then once more,<br class="hidden sm:block"> a little louder.</p>
+                </div>
+                <p id="prompt-error" role="alert" hidden class="mt-4 text-sm font-medium text-coral">Boo tripped over a fern. The prompt did not load, so give the button another go.</p>
+                <span id="prompt-status" class="sr-only" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="on-night relative overflow-hidden bg-night text-ink" x-effect="$el.inert = menuOpen">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="absolute -right-24 -top-24 size-[22rem] rounded-full border border-lime/20"></div>
+      <div class="absolute -right-8 top-10 size-[12rem] rounded-full border border-dashed border-lime/25"></div>
+      <span class="absolute right-[18%] top-16 hidden size-2 rounded-full bg-lime md:block"></span>
+      <span class="absolute left-[5%] top-[44%] hidden size-1.5 rounded-full bg-coral md:block"></span>
+    </div>
+
+    <div class="wrap relative z-10 pt-20 sm:pt-24 lg:pt-28">
+      <div class="grid items-end gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-8" data-reveal>
+          <p class="kicker text-lime">Enough reading about it</p>
+          <h2 class="mt-5 font-display text-[clamp(2.6rem,5.2vw,4.9rem)] font-bold leading-[0.93] tracking-[-0.04em] text-cream">
+            Got something to say?<br>
+            <em class="font-serif font-normal italic text-coral">Say it to Boo.</em>
+          </h2>
+        </div>
+        <div class="lg:col-span-4 lg:flex lg:flex-col lg:items-end lg:pb-1" data-reveal style="--reveal-delay: 140ms">
+          <a href="#practice" class="btn btn-primary">Try a warm-up</a>
+          <p class="mt-4 text-sm leading-relaxed text-ink-2 lg:text-right">No microphone needed to look around.<br>Boo is just happy you came by.</p>
+        </div>
+      </div>
+
+      <div class="mt-14 grid gap-10 border-t border-ink/15 pt-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-12 lg:gap-8">
+        <div class="sm:col-span-2 lg:col-span-5">
+          <a href="#top" class="group inline-flex min-h-11 items-center gap-2.5" aria-label="GhostDino, back to top">
+            <span class="block size-11 shrink-0 overflow-hidden rounded-full border-2 border-cream/90 shadow-[2px_2px_0_var(--brand-lime)] transition-transform duration-300 group-hover:-rotate-6">
+              <img
+                src="{% static 'home/img/emblem-128.webp' %}"
+                srcset="{% static 'home/img/emblem-128.webp' %} 128w, {% static 'home/img/emblem-256.webp' %} 256w"
+                sizes="44px" width="128" height="128" alt="" loading="lazy"
+                class="h-full w-full scale-[1.06] object-cover"
+              >
+            </span>
+            <span class="font-display text-[1.45rem] font-extrabold tracking-[-0.045em] text-cream">GhostDino</span>
+          </a>
+          <p class="mt-4 max-w-sm text-[1.02rem] leading-[1.7] text-ink-2">
+            An AI English teacher with 66 million years of patience. Built for the shy, the stuck, and the secretly fluent.
+          </p>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="kicker text-lime">Explore</h3>
+          <ul class="mt-3 font-display text-[0.98rem] font-semibold text-cream/90">
+            <li><a href="#idea" class="footer-link">The idea</a></li>
+            <li><a href="#how" class="footer-link">How it works</a></li>
+            <li><a href="#practice" class="footer-link">Try a prompt</a></li>
+            <li><a href="#top" class="footer-link">Back to the top</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4">
+          <h3 class="kicker text-lime">House rules</h3>
+          <ul class="mt-4 space-y-2.5 text-[0.95rem] text-ink-2">
+            <li class="flex items-start gap-2.5">
+              <svg class="mt-1 size-3.5 shrink-0 text-coral" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
+              No red pen. Ever.
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="mt-1 size-3.5 shrink-0 text-coral" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
+              Mistakes are just drafts.
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="mt-1 size-3.5 shrink-0 text-coral" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
+              Ghosts don’t do streaks.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="relative z-10 mt-12 flex flex-col gap-3 border-t border-ink/15 py-5 text-[0.84rem] text-ink-2 sm:flex-row sm:items-center sm:justify-between">
+        <p>© {% now "Y" %} GhostDino. Made for people with something to say.</p>
+        <div class="flex items-center gap-2">
+          {% include "home/partials/theme_toggle.html" with classes="size-11 rounded-full border border-ink/25 bg-ink/5 text-ink hover:border-lime hover:bg-lime hover:text-night" %}
+          <a href="#top" class="footer-link gap-1.5 font-display text-[0.85rem] font-semibold text-ink">
+            Back to top
+            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-wordmark relative z-10" aria-hidden="true">GhostDino<span class="text-coral">.</span></p>
+  </footer>
+
+  <script src="{% static 'home/js/app.js' %}" defer></script>
+  <script src="{% static 'home/js/vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'home/js/vendor/alpine.min.js' %}" defer></script>
+</body>
+</html>
