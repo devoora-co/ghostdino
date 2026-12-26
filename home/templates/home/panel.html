@@ -1,0 +1,178 @@
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+{% now "Y" as current_year %}
+{% translate "No email on file" as no_email %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'fa' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% translate "Your panel" %} · GhostDino</title>
+  <meta name="description" content="{% translate "Your GhostDino corner: your account details and a peek at the practice room we are still building." %}">
+  <meta name="theme-color" content="#f4eedf">
+
+  <link rel="icon" href="{% static 'home/img/favicon.ico' %}" sizes="any">
+  <link rel="icon" type="image/png" href="{% static 'home/img/favicon-64.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'home/img/apple-touch-icon.png' %}">
+
+  {% if LANGUAGE_CODE == "fa" %}
+  <link rel="preload" href="{% static 'home/fonts/vazirmatn-arabic-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'home/fonts/lalezar-arabic.woff2' %}" as="font" type="font/woff2" crossorigin>
+  {% else %}
+  <link rel="preload" href="{% static 'home/fonts/bricolage-grotesque-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'home/fonts/dm-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  {% endif %}
+
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var stored = localStorage.getItem("ghostdino-theme");
+        if (stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (error) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="{% static 'home/css/site.css' %}">
+</head>
+
+<body class="bg-bg font-sans text-ink antialiased" x-data="site">
+  <svg class="absolute size-0 overflow-hidden" aria-hidden="true" focusable="false">
+    <symbol id="dino-track" viewBox="0 0 24 24">
+      <ellipse cx="5.4" cy="8.2" rx="2" ry="3.2" transform="rotate(-27 5.4 8.2)"/>
+      <ellipse cx="12" cy="5.2" rx="2" ry="3.5"/>
+      <ellipse cx="18.6" cy="8.2" rx="2" ry="3.2" transform="rotate(27 18.6 8.2)"/>
+      <path d="M12 11.6c3.7 0 6.4 2.7 6.4 5.8 0 2.8-2.8 4.4-6.4 4.4s-6.4-1.6-6.4-4.4c0-3.1 2.7-5.8 6.4-5.8Z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
+
+  <header class="relative z-40 border-b border-line">
+    <div class="wrap flex min-h-[4.75rem] flex-wrap items-center justify-between gap-2 py-2 sm:gap-3 lg:min-h-[5.25rem]">
+      <a href="{% url 'home:home' %}" class="group flex min-h-11 items-center gap-2 sm:gap-2.5" aria-label="{% translate 'GhostDino, back to the home page' %}">
+        <span class="block size-10 shrink-0 overflow-hidden rounded-full border-2 border-ink shadow-[2px_2px_0_var(--ink)] transition-transform duration-300 group-hover:-rotate-6 sm:size-11">
+          <img
+            src="{% static 'home/img/emblem-128.webp' %}"
+            srcset="{% static 'home/img/emblem-128.webp' %} 128w, {% static 'home/img/emblem-256.webp' %} 256w"
+            sizes="44px" width="128" height="128" alt=""
+            class="h-full w-full scale-[1.06] object-cover"
+          >
+        </span>
+        <span lang="en" dir="ltr" class="brand-wordmark hidden font-display text-[1.2rem] font-extrabold tracking-[-0.045em] min-[360px]:inline sm:text-[1.5rem]">GhostDino</span>
+      </a>
+
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        {% if LANGUAGE_CODE == "fa" %}
+        <a href="{% language 'en' %}{% url 'home:panel' %}{% endlanguage %}" lang="en" hreflang="en" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-display text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to English' %}">EN</a>
+        {% else %}
+        <a href="{% language 'fa' %}{% url 'home:panel' %}{% endlanguage %}" lang="fa" hreflang="fa" dir="rtl" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-display text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to Persian' %}">فا</a>
+        {% endif %}
+        {% include "home/partials/theme_toggle.html" with classes="size-11 rounded-full border border-line bg-card/70 text-ink hover:border-ink hover:bg-lime hover:text-night" %}
+        <form method="post" action="{% url 'home:logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-primary btn-sm">{% translate "Sign out" %}</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="hero-disc absolute -end-40 -top-24 size-[28rem] rounded-full opacity-60 sm:size-[36rem]"></div>
+      <svg class="absolute start-[6%] top-[9%] hidden size-7 -rotate-[24deg] text-coral/45 lg:block" viewBox="0 0 24 24" fill="currentColor"><use href="#dino-track"/></svg>
+      <svg class="absolute start-[15%] top-[6%] hidden size-6 rotate-[6deg] text-coral/40 lg:block" viewBox="0 0 24 24" fill="currentColor"><use href="#dino-track"/></svg>
+      <span class="absolute end-[8%] top-[14%] hidden size-2 rounded-full bg-coral md:block"></span>
+      <span class="absolute bottom-[7%] start-[48%] hidden size-2.5 rounded-full bg-lime ring-1 ring-ink/20 xl:block"></span>
+    </div>
+
+    <div class="wrap relative py-10 sm:py-14 lg:py-16">
+      <div class="grid gap-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-10">
+        <div class="lg:col-span-6 lg:col-start-1 lg:row-start-1">
+          <p class="kicker">{% translate "Your corner" %}</p>
+          <h1 class="login-title mt-4 font-display text-[clamp(2.3rem,9vw,3.2rem)] font-extrabold tracking-[-0.04em] lg:text-[clamp(2.9rem,4.6vw,4.2rem)]">
+            {% blocktranslate %}Make yourself at <em>home</em>.{% endblocktranslate %}
+          </h1>
+          <p class="mt-5 max-w-[31rem] text-[1.02rem] leading-[1.72] text-ink-2 sm:text-[1.08rem]">
+            {% blocktranslate %}This is your corner of GhostDino. Your account is here, and the practice room is still hatching; until it opens, the warm-up booth is open to everyone.{% endblocktranslate %}
+          </p>
+        </div>
+
+        <div class="order-2 lg:order-none lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:self-center">
+          <div class="relative mx-auto w-full max-w-[30rem] lg:mx-0">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="rounded-[1.75rem] border-2 border-ink bg-card p-6 shadow-[8px_8px_0_var(--brand-lime)] sm:p-9">
+              <h2 class="font-display text-[2rem] font-bold leading-none tracking-[-0.03em]">{% translate "Your account" %}</h2>
+
+              <dl class="mt-5 divide-y divide-line border-y border-line">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3.5">
+                  <dt class="text-[0.88rem] font-medium text-ink-2">{% translate "Username" %}</dt>
+                  <dd class="break-all font-display text-[1.08rem] font-bold tracking-[-0.01em]">{{ user.username }}</dd>
+                </div>
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3.5">
+                  <dt class="text-[0.88rem] font-medium text-ink-2">{% translate "Email" %}</dt>
+                  <dd class="break-all font-display text-[1.08rem] font-bold tracking-[-0.01em]">{{ user.email|default:no_email }}</dd>
+                </div>
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3.5">
+                  <dt class="text-[0.88rem] font-medium text-ink-2">{% translate "Member since" %}</dt>
+                  <dd class="font-display text-[1.08rem] font-bold tracking-[-0.01em]">{{ user.date_joined|date }}</dd>
+                </div>
+              </dl>
+
+              <form method="post" action="{% url 'home:logout' %}" class="mt-6">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary w-full">{% translate "Sign out" %}</button>
+              </form>
+
+              <div class="mt-7 border-t border-line pt-6">
+                <a href="{% url 'home:home' %}" class="text-link text-[0.95rem]">
+                  {% translate "Back to the home page" %}
+                  <svg class="size-[1.05rem] rtl:-scale-x-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-3 lg:order-none lg:col-span-6 lg:col-start-1 lg:row-start-2">
+          <div class="relative mx-auto w-[min(70vw,16.5rem)] sm:w-[19rem] lg:mx-0 lg:w-full lg:max-w-[22rem]">
+            <div class="hero-arch-frame relative rounded-t-[999px] rounded-b-[2.5rem] border-2 border-ink bg-lime p-2 shadow-[0_30px_60px_-34px_rgba(20,17,44,0.6)] sm:p-2.5">
+              <div class="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-night">
+                <img
+                  src="{% static 'home/img/panel-practice-960.webp' %}"
+                  srcset="{% static 'home/img/panel-practice-640.webp' %} 640w, {% static 'home/img/panel-practice-960.webp' %} 960w"
+                  sizes="(min-width: 1024px) 350px, (min-width: 640px) 300px, 70vw"
+                  width="960" height="1440" decoding="async"
+                  alt="{% translate "Dino, a glowing ghost dinosaur, paints a half-built practice room at night beside a step ladder, paint cans and a warm work lamp." %}"
+                  class="h-full w-full object-cover object-center"
+                >
+              </div>
+            </div>
+            <div class="absolute -bottom-4 -start-2 z-20 max-w-[calc(100%+0.5rem)] sm:-start-5">
+              <div class="bubble bubble-cream bubble-pop -rotate-2 whitespace-normal">{% translate "Still hatching." %}</div>
+            </div>
+          </div>
+          <p class="mt-7 max-w-[22rem] text-center text-[0.9rem] leading-relaxed text-ink-2 lg:text-start">
+            {% blocktranslate %}Placeholder for the practice room we're still building.{% endblocktranslate %}
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="on-night bg-night text-ink">
+    <div class="wrap flex flex-col gap-2 border-t border-ink/15 py-5 text-[0.84rem] text-ink-2 sm:flex-row sm:items-center sm:justify-between">
+      <p>{% blocktranslate with year=current_year %}© {{ year }} GhostDino. Made for people with something to say.{% endblocktranslate %}</p>
+      <a href="{% url 'home:home' %}" class="footer-link gap-1.5 font-display text-[0.85rem] font-semibold text-ink">
+        {% translate "Back to the home page" %}
+        <svg class="arrow-slide size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="{% static 'home/js/app.js' %}" defer></script>
+  <script src="{% static 'home/js/vendor/alpine.min.js' %}" defer></script>
+</body>
+</html>

@@ -166,3 +166,22 @@ document.addEventListener("alpine:init", () => {
     }
   });
 })();
+
+// Password visibility toggle
+(() => {
+  document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+    const input = document.getElementById(button.dataset.passwordToggle);
+    if (!input) return;
+
+    button.hidden = false;
+
+    button.addEventListener("click", () => {
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      button.textContent = show ? button.dataset.hideLabel : button.dataset.showLabel;
+      button.setAttribute("aria-label", show ? button.dataset.hideAria : button.dataset.showAria);
+      button.setAttribute("aria-pressed", String(show));
+      input.focus();
+    });
+  });
+})();

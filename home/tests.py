@@ -1,5 +1,7 @@
-from django.test import SimpleTestCase
+from django.contrib.auth import get_user_model
+from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
+from django.utils import translation
 
 from .prompts import PROMPTS
 
@@ -23,6 +25,11 @@ class HomePageTests(SimpleTestCase):
         self.assertContains(response, "Say it out loud.")
         self.assertContains(response, 'hx-get="/en/prompt/"')
 
+    def test_home_header_cta_links_to_login(self):
+        response = self.client.get(reverse("home:home"))
+        self.assertContains(response, f'href="{reverse("home:login")}"')
+        self.assertContains(response, "Try a warm-up")
+
     def test_root_redirects_by_language(self):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 302)
@@ -34,7 +41,7 @@ class HomePageTests(SimpleTestCase):
         self.assertContains(response, '<html lang="fa" dir="rtl">')
         self.assertContains(response, "بلند بگو.")
         self.assertContains(response, 'hx-get="/fa/prompt/"')
-        self.assertContains(response, "در حال دادن تمرین تازه.")
+        self.assertContains(response, "دارم یک تمرین تازه برات پیدا می‌کنم.")
 
     def test_persian_prompt_fragment_excludes_current_prompt(self):
         response = self.client.get("/fa/prompt/", {"not": 1})
@@ -59,3 +66,165 @@ class HomePageTests(SimpleTestCase):
     def test_prompt_endpoint_only_accepts_get(self):
         response = self.client.post(reverse("home:prompt"))
         self.assertEqual(response.status_code, 405)
+
+
+class LoginPageTests(TestCase):
+    password = "warm-seat-123"
+
+    def setUp(self):
+        # The test client keeps the language activated by the last request,
+        # so reset it before each test and clean up afterwards.
+        translation.activate("en")
+        self.addCleanup(translation.deactivate_all)
+        self.user = get_user_model().objects.create_user(
+            username="dino-fan",
+            email="Dino.Fan@Example.com",
+            password=self.password,
+        )
+
+    def test_login_page_renders_form_with_csrf(self):
+        response = self.client.get("/en/login/")
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "home/login.html")
+        self.assertContains(response, 'action="/en/login/"')
+        self.assertContains(response, 'name="username"')
+        self.assertContains(response, 'name="password"')
+        self.assertContains(response, "csrfmiddlewaretoken")
+        self.assertContains(response, "Sign in")
+        self.assertContains(response, "Dino kept your seat")
+
+    def test_login_page_renders_persian_rtl(self):
+        response = self.client.get("/fa/login/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '<html lang="fa" dir="rtl">')
+        self.assertContains(response, "خوش برگشتی")
+        self.assertContains(response, 'action="/fa/login/"')
+        self.assertContains(response, "نام کاربری یا ایمیل")
+        self.assertNotContains(response, "Welcome back")
+
+    def test_valid_username_logs_in_and_redirects_home(self):
+        response = self.client.post(
+            reverse("home:login"), {"username": "dino-fan", "password": self.password}
+        )
+        self.assertRedirects(response, "/en/", fetch_redirect_response=False)
+        self.assertEqual(int(self.client.session["_auth_user_id"]), self.user.pk)
+
+    def test_email_login_is_case_insensitive(self):
+        response = self.client.post(
+            reverse("home:login"), {"username": "dino.fan@example.com", "password": self.password}
+        )
+        self.assertRedirects(response, "/en/", fetch_redirect_response=False)
+        self.assertEqual(int(self.client.session["_auth_user_id"]), self.user.pk)
+
+    def test_wrong_password_shows_error_and_marks_field(self):
+        response = self.client.post(
+            reverse("home:login"), {"username": "dino-fan", "password": "not-the-password"}
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "That username or password did not match. Try again.")
+        self.assertContains(response, 'aria-invalid="true"')
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_inactive_account_cannot_log_in(self):
+        self.user.is_active = False
+        self.user.save(update_fields=["is_active"])
+        response = self.client.post(
+            reverse("home:login"), {"username": "dino-fan", "password": self.password}
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "That username or password did not match. Try again.")
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_next_parameter_is_honoured(self):
+        response = self.client.post(
+            reverse("home:login") + "?next=/fa/",
+            {"username": "dino-fan", "password": self.password, "next": "/fa/"},
+        )
+        self.assertRedirects(response, "/fa/", fetch_redirect_response=False)
+
+    def test_logged_in_user_is_redirected_away_from_login(self):
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("home:login"))
+        self.assertRedirects(response, "/en/", fetch_redirect_response=False)
+
+    def test_logout_only_accepts_post(self):
+        response = self.client.get(reverse("home:logout"))
+        self.assertEqual(response.status_code, 405)
+
+    def test_logout_signs_user_out(self):
+        self.client.force_login(self.user)
+        response = self.client.post(reverse("home:logout"))
+        self.assertRedirects(response, "/en/", fetch_redirect_response=False)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_home_header_cta_switches_between_login_and_panel(self):
+        home = reverse("home:home")
+        response = self.client.get(home)
+        self.assertContains(response, f'href="{reverse("home:login")}"')
+        self.assertNotContains(response, f'href="{reverse("home:panel")}"')
+        self.client.force_login(self.user)
+        response = self.client.get(home)
+        self.assertContains(response, f'href="{reverse("home:panel")}"')
+        self.assertContains(response, "My panel")
+        self.assertNotContains(response, f'href="{reverse("home:login")}"')
+
+
+class PanelTests(TestCase):
+    password = "warm-seat-123"
+
+    def setUp(self):
+        translation.activate("en")
+        self.addCleanup(translation.deactivate_all)
+        self.user = get_user_model().objects.create_user(
+            username="panel-dino",
+            email="panel@example.com",
+            password=self.password,
+        )
+
+    def test_anonymous_visitor_is_sent_to_login(self):
+        response = self.client.get("/en/panel/")
+        self.assertRedirects(
+            response, "/en/login/?next=/en/panel/", fetch_redirect_response=False
+        )
+
+    def test_panel_shows_account_details_and_placeholder(self):
+        self.client.force_login(self.user)
+        response = self.client.get("/en/panel/")
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "home/panel.html")
+        self.assertContains(response, "panel-dino")
+        self.assertContains(response, "panel@example.com")
+        self.assertContains(response, "panel-practice-960.webp")
+        self.assertContains(response, f'action="{reverse("home:logout")}"')
+        self.assertContains(response, "Sign out")
+
+    def test_panel_handles_missing_email(self):
+        self.user.email = ""
+        self.user.save(update_fields=["email"])
+        self.client.force_login(self.user)
+        response = self.client.get("/en/panel/")
+        self.assertContains(response, "No email on file")
+
+    def test_panel_renders_persian_rtl(self):
+        self.client.force_login(self.user)
+        response = self.client.get("/fa/panel/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '<html lang="fa" dir="rtl">')
+        self.assertContains(response, "پنل تو")
+        self.assertContains(response, "نام کاربری")
+        self.assertNotContains(response, "Your account")
+
+
+class AdminAccessTests(TestCase):
+    def test_admin_login_page_renders(self):
+        response = self.client.get("/admin/login/")
+        self.assertEqual(response.status_code, 200)
+
+    def test_superuser_can_open_admin_index(self):
+        admin_user = get_user_model().objects.create_superuser(
+            username="admin-test", email="admin@example.com", password="admin-test-pass"
+        )
+        self.client.force_login(admin_user)
+        response = self.client.get("/admin/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "GhostDino")

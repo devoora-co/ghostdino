@@ -89,7 +89,11 @@
         <a href="{% language 'fa' %}{% url 'home:home' %}{% endlanguage %}" lang="fa" hreflang="fa" dir="rtl" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-display text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to Persian' %}">فا</a>
         {% endif %}
         {% include "home/partials/theme_toggle.html" with classes="size-11 rounded-full border border-line bg-card/70 text-ink hover:border-ink hover:bg-lime hover:text-night" %}
-        <a href="#practice" class="btn btn-primary btn-sm hidden md:inline-flex">{% translate "Try a warm-up" %}</a>
+        {% if user.is_authenticated %}
+        <a href="{% url 'home:panel' %}" class="btn btn-primary btn-sm hidden md:inline-flex">{% translate "My panel" %}</a>
+        {% else %}
+        <a href="{% url 'home:login' %}" class="btn btn-primary btn-sm hidden md:inline-flex">{% translate "Try a warm-up" %}</a>
+        {% endif %}
         <button
           type="button"
           class="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-card/70 px-3 font-display text-[0.8rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night lg:hidden"
@@ -134,7 +138,11 @@
         </ul>
       </nav>
       <div class="mt-10">
-        <a href="#practice" @click="menuOpen = false" class="btn btn-primary w-full">{% translate "Try a warm-up" %}</a>
+        {% if user.is_authenticated %}
+        <a href="{% url 'home:panel' %}" class="btn btn-primary w-full">{% translate "My panel" %}</a>
+        {% else %}
+        <a href="{% url 'home:login' %}" class="btn btn-primary w-full">{% translate "Try a warm-up" %}</a>
+        {% endif %}
         <p class="mt-4 text-center font-serif text-lg italic text-ink-2">{% translate "“Say it out loud. Dino’s got you.”" %}</p>
       </div>
     </div>

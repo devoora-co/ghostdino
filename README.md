@@ -1,8 +1,9 @@
 # GhostDino
 
-Home page for **GhostDino**, an AI English speaking teacher with 66 million years of patience.
-Built with Django, HTMX, Alpine.js, and Tailwind CSS. No build step is required to run it: the
-compiled stylesheet, fonts, and vendor scripts are all committed.
+Home page, sign-in page and user panel for **GhostDino**, an AI English speaking teacher with 66
+million years of patience. Built with Django, HTMX, Alpine.js, and Tailwind CSS, with the admin area
+themed by django-unfold. No build step is required to run it: the compiled stylesheet, fonts, and
+vendor scripts are all committed.
 
 ## Run it
 
@@ -10,6 +11,7 @@ compiled stylesheet, fonts, and vendor scripts are all committed.
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+python manage.py migrate
 python manage.py runserver
 ```
 
@@ -31,6 +33,16 @@ machine, pick another one: `python manage.py runserver 8123`.
   visitor's choice in `localStorage`.
 - **Warm-up prompt booth**: pressing *Deal me another* fetches a fresh prompt through HTMX from
   `GET /<lang>/prompt/?not=<current id>`, with loading, error, and no-immediate-repeat handling.
+- **Sign-in page** (`/en/login/`, `/fa/login/`): split storybook layout with a Dino illustration,
+  username-or-email login, show/hide password, both themes, and Persian RTL. Logout is POST-only at
+  `/<lang>/logout/`.
+- **User panel** (`/en/panel/`, `/fa/panel/`): login required; shows the signed-in account's
+  username, email and join date, a POST-only sign out button, and the generated placeholder
+  illustration of the practice room ("Still hatching."). The header CTA becomes "My panel" when
+  logged in.
+- **Admin** (`/admin/`): Django admin themed with django-unfold: GhostDino header, logo and
+  favicon, warm cream/ink and lime palette, sidebar shortcuts to Users, Groups and the home page,
+  and the login illustration. Staff/superuser accounts only.
 
 ## Project map
 
@@ -39,12 +51,15 @@ ghostdino/                  Django project settings and root URLs
 locale/
   fa/LC_MESSAGES/           Persian translation catalogs (django.po source, django.mo compiled)
 home/
-  views.py                  Home page, language-root redirect, and the /<lang>/prompt/ HTMX fragment
+  views.py                  Home page, user panel, language-root redirect, and the /<lang>/prompt/ HTMX fragment
   prompts.py                Speaking prompts and "Dino's nudges"
+  forms.py                  LoginForm (username or email) for the sign-in page
   urls.py                   App routes (mounted under /en/ and /fa/)
-  tests.py                  View, prompt data, redirect, and Persian checks
+  tests.py                  View, prompt data, redirect, Persian, and login checks
   templates/home/
     index.html              The whole page
+    login.html              Sign-in page
+    panel.html              User panel (login required)
     partials/
       prompt_card.html      HTMX-swapped prompt ticket
       theme_toggle.html     Shared sun/moon button
@@ -55,7 +70,7 @@ home/
     js/vendor/              Self-hosted htmx and Alpine.js
     fonts/                  Self-hosted Bricolage Grotesque, DM Sans, Instrument Serif,
                             Vazirmatn, Lalezar
-    img/                    Generated GhostDino artwork, emblem, optimised WebP variants, favicons
+    img/                    Generated GhostDino artwork, emblem, tea/login/panel illustrations, WebP variants, favicons
 ```
 
 ## Editing styles
@@ -81,8 +96,11 @@ blocks of that file.
 
 ## Notes for later
 
-- There is no database yet; the home page and prompt booth are stateless. When accounts arrive,
-  add `DATABASES` plus the auth/sessions/admin apps in `ghostdino/settings.py`.
+- Accounts use Django's built-in auth with SQLite (`db.sqlite3`, gitignored). Run
+  `python manage.py migrate` once, then create an account with `python manage.py createsuperuser`
+  (or `python manage.py shell`). Django admin is at `/admin/`; signup and password reset are not
+  wired up yet. The admin is themed with `django-unfold` (configured in the `UNFOLD` block of
+  `ghostdino/settings.py`).
 - The prompt booth is the only live interaction on the page. The sample chat is illustrative, and
   the copy in the prompt panel says the full practice room is still hatching.
 - For deployment, set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, and `DJANGO_ALLOWED_HOSTS`, then run

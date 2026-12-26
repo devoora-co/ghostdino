@@ -4,22 +4,35 @@ Read this file, then the `why.md` in the folder you are touching, before changin
 
 ## Project in one breath
 
-GhostDino is the landing page for an AI English speaking teacher named **Dino** (formerly Boo).
-Django 6.1 renders one page plus an HTMX prompt fragment. Alpine.js handles theme, mobile menu
-and scroll state. Tailwind CSS v4 compiles `home/static/home/css/input.css` to the committed
-`site.css`. There is no database, no JS framework, no bundler for JS.
+GhostDino is the landing page, sign-in page and user panel for an AI English speaking teacher named
+**Dino** (formerly Boo). Django 6.1 renders the home page, the login page, the user panel, the themed
+admin, and an HTMX prompt fragment. Alpine.js handles theme, mobile menu and scroll state. Tailwind CSS v4 compiles
+`home/static/home/css/input.css` to the committed `site.css`. A small SQLite database stores Django
+accounts and sessions; there is no app model, no JS framework, and no bundler for JS.
 
 ## Stack and hard constraints
 
-- Python 3.14 in `.venv`; only dependency is `Django==6.1.4` (`requirements.txt`).
+- Python 3.14 in `.venv`; dependencies are `Django==6.1.4` and `django-unfold==0.113.0` (admin theme)
+  in `requirements.txt`.
 - HTMX 2.0.7 and Alpine.js 3.15.0 are self-hosted minified files in `home/static/home/js/vendor/`.
   Do not switch to a CDN and do not add npm runtime dependencies.
 - Tailwind 4.3.5 CLI via `package.json` devDependencies. After any template/class change run
   `npm run css:build` (or `cmd /c "npm run css:build"` on Windows) so `site.css` stays in sync.
 - Fonts are self-hosted woff2 in `home/static/home/fonts/` with OFL license files in `licenses/`.
   Never load Google Fonts.
-- No database, sessions, auth or admin yet (`INSTALLED_APPS` = staticfiles + home). Do not add them
-  unless the task requires them.
+- Accounts use Django's built-in auth, sessions and SQLite (`db.sqlite3`, gitignored; run
+  `manage.py migrate` first). Login is `home/templates/home/login.html` + `home/forms.py::LoginForm`
+  (username or email) wired through `LoginView`/`LogoutView` in `home/urls.py` under
+  `/en/login/` and `/fa/login/`. The user panel is `/en/panel/` and `/fa/panel/`
+  (`views.panel`, `@login_required`, `home/templates/home/panel.html`): account details, placeholder
+  practice-room illustration, and POST-only sign out. The home header's CTA links to the login page
+  ("Try a warm-up") when anonymous or to the panel ("My panel") when logged in (`user` from the auth
+  context processor). Sign out lives on the panel header and card. There is no signup or password
+  reset yet; create accounts with `manage.py createsuperuser` or the shell.
+- Django admin (`/admin/`, staff/superuser only) is themed with `django-unfold`: `"unfold"` must
+  stay first in `INSTALLED_APPS`; branding, colors, sidebar and login image live in the `UNFOLD`
+  dict at the bottom of `ghostdino/settings.py` (sidebar links are plain paths, Home has
+  `active: False`). Don't add new auth apps unless the task requires them.
 - The site is bilingual: English (`/en/`) and Persian (`/fa/`, RTL). Templates use `{% translate %}` /
   `{% blocktranslate %}`, `LocaleMiddleware` picks the language from the URL prefix, and `/` redirects
   to the visitor's language. Persian catalogs live in `locale/fa/LC_MESSAGES/` (`.po` source + compiled
@@ -73,9 +86,12 @@ Restart the dev server after template edits when template caching is on.
 See `README.md` for the human overview and the `why.md` in each folder for the detailed file-by-file
 map. Key entry points:
 
-- `ghostdino/settings.py`: settings, middleware, template config, env-driven debug/hosts.
-- `home/urls.py`, `home/views.py`, `home/prompts.py`: routes, page + HTMX fragment, prompt data.
-- `home/templates/home/index.html`: the whole page.
+- `ghostdino/settings.py`: settings, middleware, template config, env-driven debug/hosts, and the
+  `UNFOLD` admin theme config.
+- `home/urls.py`, `home/views.py`, `home/prompts.py`, `home/forms.py`: routes, page + HTMX fragment,
+  prompt data, login form.
+- `home/templates/home/index.html`, `home/templates/home/login.html`,
+  `home/templates/home/panel.html`: the home page, sign-in page and user panel.
 - `home/static/home/css/input.css`: design tokens, components and keyframes (source of truth for styling).
 - `home/static/home/js/app.js`: Alpine `site` component, prompt HTMX feedback, reveals, parallax.
 - `locale/fa/LC_MESSAGES/`: Persian translation catalog (`.po` + `.mo`); `locale/` has its own `why.md`.

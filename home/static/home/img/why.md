@@ -8,6 +8,8 @@ after visible artwork changes.
 | --- | --- |
 | `hero-ghostdino-640.webp`, `hero-ghostdino-960.webp` | Hero illustration of Dino (ghost dinosaur) at two widths; referenced with `srcset`/`sizes` in the hero so phones download 640 and larger screens 960. |
 | `ghostdino-tea-480.webp`, `ghostdino-tea-800.webp` | Dino holding tea, two widths; used in the story/why section with `srcset`. |
+| `login-dino-640.webp`, `login-dino-960.webp` | Login-page illustration: Dino waiting by a warm doorway at night beside a lantern, a mug of tea, and an open book. Two widths referenced with `srcset`/`sizes` in the login art column (eager, `fetchpriority="high"`). Generated with the image model from the hero artwork; original in the ignored `dsh-image-gen/`. |
+| `panel-practice-640.webp`, `panel-practice-960.webp` | User-panel placeholder illustration: Dino painting a half-built practice room at night (step ladder, paint cans, work lamp, tea, notebook, moonlit window, cat). Two widths referenced with `srcset`/`sizes` in the panel art column. Generated with the image model; original in the ignored `dsh-image-gen/`. |
 | `emblem-128.webp`, `emblem-256.webp` | Square GhostDino emblem, used as avatar/logo marks. |
 | `favicon.ico`, `favicon-64.png` | Browser tab icons. |
 | `apple-touch-icon.png` | iOS home-screen icon. |

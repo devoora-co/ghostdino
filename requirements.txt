@@ -1,1 +1,2 @@
 Django==6.1.4
+django-unfold==0.113.0

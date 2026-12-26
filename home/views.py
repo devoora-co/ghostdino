@@ -1,6 +1,7 @@
 import secrets
 
 from django.conf import settings
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.utils.translation import get_language_from_request
 from django.views.decorators.http import require_GET
@@ -26,6 +27,11 @@ def home(request):
         "home/index.html",
         {"prompt": _pick_prompt(), "prompt_count": len(PROMPTS)},
     )
+
+
+@login_required
+def panel(request):
+    return render(request, "home/panel.html")
 
 
 @require_GET

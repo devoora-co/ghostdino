@@ -1,6 +1,8 @@
 import os
 from pathlib import Path
 
+from django.templatetags.static import static
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get(
@@ -14,14 +16,24 @@ ALLOWED_HOSTS = [
 ]
 
 INSTALLED_APPS = [
+    "unfold",
     "django.contrib.staticfiles",
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
     "home",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "django.middleware.common.CommonMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
 ]
 
 ROOT_URLCONF = "ghostdino.urls"
@@ -34,6 +46,8 @@ TEMPLATES = [
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
             ],
         },
     },
@@ -41,8 +55,16 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "ghostdino.wsgi.application"
 
-# No database yet: the home page and its warm-up prompt demo are stateless.
-# Add DATABASES plus contrib.auth / sessions / admin when accounts arrive.
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    }
+}
+
+LOGIN_URL = "home:login"
+LOGIN_REDIRECT_URL = "home:home"
+LOGOUT_REDIRECT_URL = "home:home"
 
 LANGUAGE_CODE = "en"
 LANGUAGES = [
@@ -58,3 +80,84 @@ STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+UNFOLD = {
+    "SITE_TITLE": "GhostDino admin",
+    "SITE_HEADER": "GhostDino",
+    "SITE_SUBHEADER": "The practice room, behind the curtain",
+    "SITE_URL": "/",
+    "SITE_ICON": lambda request: static("home/img/emblem-128.webp"),
+    "SITE_LOGO": lambda request: static("home/img/emblem-256.webp"),
+    "SITE_FAVICONS": [
+        {
+            "rel": "icon",
+            "sizes": "any",
+            "href": lambda request: static("home/img/favicon.ico"),
+        },
+    ],
+    "COLORS": {
+        "base": {
+            "50": "#f7f0df",
+            "100": "#f4eedf",
+            "200": "#ece3d0",
+            "300": "#d9cfb8",
+            "400": "#b4a98f",
+            "500": "#8a806b",
+            "600": "#5c5777",
+            "700": "#3c3759",
+            "800": "#1d1a3a",
+            "900": "#14112c",
+            "950": "#0f0d20",
+        },
+        "primary": {
+            "50": "#f6fadf",
+            "100": "#eef5c2",
+            "200": "#e0ec90",
+            "300": "#c7d93f",
+            "400": "#b3c632",
+            "500": "#93a827",
+            "600": "#6f821c",
+            "700": "#55651a",
+            "800": "#43511a",
+            "900": "#38451b",
+            "950": "#1c2509",
+        },
+    },
+    "SIDEBAR": {
+        "show_search": True,
+        "show_all_applications": True,
+        "navigation": [
+            {
+                "title": "Accounts",
+                "separator": True,
+                "items": [
+                    {
+                        "title": "Users",
+                        "icon": "person",
+                        "link": "/admin/auth/user/",
+                    },
+                    {
+                        "title": "Groups",
+                        "icon": "group",
+                        "link": "/admin/auth/group/",
+                    },
+                ],
+            },
+            {
+                "title": "Site",
+                "separator": True,
+                "items": [
+                    {
+                        "title": "Home",
+                        "icon": "home",
+                        "link": "/",
+                        "active": False,
+                    },
+                ],
+            },
+        ],
+    },
+    "LOGIN": {
+        "image": lambda request: static("home/img/login-dino-960.webp"),
+    },
+}
