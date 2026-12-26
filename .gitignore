@@ -8,3 +8,4 @@ dsh-image-gen/
 .DS_Store
 .env
 *.sqlite3
+_vps.py

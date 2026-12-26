@@ -103,8 +103,9 @@ blocks of that file.
   `ghostdino/settings.py`).
 - The prompt booth is the only live interaction on the page. The sample chat is illustrative, and
   the copy in the prompt panel says the full practice room is still hatching.
-- For deployment, set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, and `DJANGO_ALLOWED_HOSTS`, then run
-  `python manage.py collectstatic`.
+- For deployment, set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, `DJANGO_ALLOWED_HOSTS` and
+  `DJANGO_CSRF_TRUSTED_ORIGINS` (comma-separated origins when serving over HTTPS behind a reverse
+  proxy), then run `python manage.py collectstatic`.
 - Artwork was generated with the image model and saved in `home/static/home/img`.
 - The font families are self-hosted under the SIL Open Font License; their license texts live in
   `home/static/home/fonts/licenses/`.
