@@ -24,11 +24,12 @@ accounts and sessions; there is no app model, no JS framework, and no bundler fo
   `manage.py migrate` first). Login is `home/templates/home/login.html` + `home/forms.py::LoginForm`
   (username or email) wired through `LoginView`/`LogoutView` in `home/urls.py` under
   `/en/login/` and `/fa/login/`. The user panel is `/en/panel/` and `/fa/panel/`
-  (`views.panel`, `@login_required`, `home/templates/home/panel.html`): a storybook menu of
-  placeholder rooms (User information, Settings, Speaking) whose rows open a side drawer with a
-  generated picture (Alpine `panelRooms`, `.room-*` components), the signed-in username, the
-  placeholder practice-room illustration, and POST-only sign out. The home header's CTA links to the
-  login page ("Try a warm-up") when anonymous or to the panel ("My panel") when logged in (`user`
+  (`views.panel`, `@login_required`, `home/templates/home/panel.html`): a sidebar with the signed-in
+  account and three room tabs (User information, Settings, Speaking) that switch the main screen
+  (Alpine `panelTabs`, `.panel-*` components). User information shows account details and the
+  `room-info` picture; Settings and Speaking show their placeholder pictures. Sign out is POST-only.
+  The home header's CTA links to the login page ("Try a warm-up") when anonymous or to the panel
+  ("My panel") when logged in (`user`
   from the auth context processor). Sign out lives on the panel header. There is no signup or
   password reset yet; create accounts with `manage.py createsuperuser` or the shell.
 - Django admin (`/admin/`, staff/superuser only) is themed with `django-unfold`: `"unfold"` must
@@ -95,6 +96,6 @@ map. Key entry points:
 - `home/templates/home/index.html`, `home/templates/home/login.html`,
   `home/templates/home/panel.html`: the home page, sign-in page and user panel.
 - `home/static/home/css/input.css`: design tokens, components and keyframes (source of truth for styling).
-- `home/static/home/js/app.js`: Alpine `site` and `panelRooms` components, prompt HTMX feedback, reveals, parallax.
+- `home/static/home/js/app.js`: Alpine `site` and `panelTabs` components, prompt HTMX feedback, reveals, parallax.
 - `locale/fa/LC_MESSAGES/`: Persian translation catalog (`.po` + `.mo`); `locale/` has its own `why.md`.
 - `design.md`: measured design system spec (tokens, contrast pairs, type, motion) from `antislop-pixel`.

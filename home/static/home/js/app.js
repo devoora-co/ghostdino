@@ -43,48 +43,34 @@ document.addEventListener("alpine:init", () => {
     },
   }));
 
-  Alpine.data("panelRooms", () => ({
-    openKey: null,
-    label: "",
-    closeLabel: "",
-    lastTrigger: null,
+  Alpine.data("panelTabs", () => ({
+    active: "info",
+    keys: ["info", "settings", "speaking"],
 
-    init() {
-      this.closeLabel = this.$el.dataset.closeLabel || "";
+    select(key) {
+      this.active = key;
     },
 
-    background() {
-      return Array.from(document.body.children).filter(
-        (el) => el !== this.$el && !["SCRIPT", "STYLE", "LINK", "TEMPLATE"].includes(el.tagName)
-      );
-    },
+    onKey(event) {
+      const current = this.keys.indexOf(this.active);
+      let next = null;
 
-    open({ key, trigger }) {
-      this.openKey = key;
-      this.label = (trigger && trigger.dataset.roomLabel) || "";
-      this.lastTrigger = trigger || null;
-      document.documentElement.classList.add("overflow-hidden");
-      this.background().forEach((el) => {
-        el.inert = true;
-      });
-      this.$nextTick(() => this.$refs.close.focus());
-    },
+      if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+        next = (current + 1) % this.keys.length;
+      } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+        next = (current - 1 + this.keys.length) % this.keys.length;
+      } else if (event.key === "Home") {
+        next = 0;
+      } else if (event.key === "End") {
+        next = this.keys.length - 1;
+      }
 
-    close() {
-      if (!this.openKey) return;
-      this.openKey = null;
-      document.documentElement.classList.remove("overflow-hidden");
-      this.background().forEach((el) => {
-        el.inert = false;
-      });
-      if (this.lastTrigger) this.lastTrigger.focus();
-      this.lastTrigger = null;
-    },
-
-    destroy() {
-      document.documentElement.classList.remove("overflow-hidden");
-      this.background().forEach((el) => {
-        el.inert = false;
+      if (next === null) return;
+      event.preventDefault();
+      this.active = this.keys[next];
+      this.$nextTick(() => {
+        const tab = document.getElementById(`tab-${this.active}`);
+        if (tab) tab.focus();
       });
     },
   }));

@@ -504,48 +504,14 @@ msgstr "ایمیلی ثبت نشده"
 msgid "Member since"
 msgstr "عضو از"
 
-msgid "Still hatching."
-msgstr "هنوز آماده نشده."
-
-msgid "Placeholder for the practice room we're still building."
-msgstr "جای‌نگهدار اتاق تمرینی که هنوز در حال ساختش هستیم."
-
-msgid ""
-"Dino, a glowing ghost dinosaur, paints a half-built practice room at night "
-"beside a step ladder, paint cans and a warm work lamp."
-msgstr ""
-"دینو، دایناسوری شبح‌وار و درخشان، شب‌هنگام در کنار نردبان، قوطی‌های رنگ و "
-"چراغ کار گرم، اتاق تمرین نیمه‌ساخته را رنگ می‌کند."
-
 msgid "My panel"
 msgstr "پنل من"
-
-msgid ""
-"Your GhostDino corner: a menu of rooms to explore, each with a picture of "
-"what is coming."
-msgstr ""
-"گوشهٔ تو در GhostDino: منویی از اتاق‌ها برای گشتن، هر کدام با تصویری از آنچه"
-" در راه است."
 
 msgid "Pick a <em>room</em>."
 msgstr "یک <em>اتاق</em> انتخاب کن."
 
-msgid ""
-"This is your corner of GhostDino. The rooms below are placeholders for now, "
-"each with a picture of what is coming. Open one for a peek."
-msgstr ""
-"این گوشهٔ تو در GhostDino است. اتاق‌های زیر فعلاً جای‌نگهدار هستند و هر کدام"
-" تصویری از آنچه در راه است دارند. یکی را باز کن و نگاهی بینداز."
-
 msgid "Signed in as"
 msgstr "وارد شده‌ای با حساب"
-
-msgid "Choose a room"
-msgstr "یک اتاق انتخاب کن"
-
-msgid ""
-"Everything here is still a placeholder. Open a door to peek at the picture."
-msgstr "همه‌چیز اینجا هنوز جای‌نگهدار است. دری را باز کن و تصویرش را ببین."
 
 msgid "User information"
 msgstr "اطلاعات کاربر"
@@ -571,9 +537,6 @@ msgstr "پیش‌نمایش"
 msgid "More rooms are hatching: writing, and a few others."
 msgstr "اتاق‌های بیشتری در راه‌اند: نوشتن و چند تای دیگر."
 
-msgid "Close preview"
-msgstr "بستن پیش‌نمایش"
-
 msgid "Dino holds up a blank name card at a warm desk, a sleeping cat nearby."
 msgstr ""
 "دینو کارت اسمی خالی را جلوی میز کار گرمی بالا گرفته و گربه‌ای خوابیده کنارش "
@@ -588,3 +551,34 @@ msgid ""
 msgstr ""
 "دینو زیر نور گرم چراغ جلوی میکروفون قدیمی صحبت می‌کند و دو حباب خالی بالای "
 "سرش است."
+
+msgid ""
+"Your GhostDino corner: your account details and the rooms still hatching."
+msgstr ""
+"گوشهٔ تو در GhostDino: مشخصات حسابت و اتاق‌هایی که هنوز آماده نشده‌اند."
+
+msgid ""
+"This is your corner of GhostDino. Choose a room from the list; each room is "
+"a placeholder for now, with a picture of what is coming."
+msgstr ""
+"این گوشهٔ تو در GhostDino است. یک اتاق از فهرست انتخاب کن؛ هر اتاق فعلاً "
+"جای‌نگهدار است و تصویری از آنچه در راه است دارد."
+
+msgid "Your rooms"
+msgstr "اتاق‌های تو"
+
+msgid "Rooms"
+msgstr "اتاق‌ها"
+
+msgid "Room"
+msgstr "اتاق"
+
+msgid ""
+"Settings are still hatching. This picture is a placeholder for what is "
+"coming."
+msgstr "تنظیمات هنوز آماده نشده. این تصویر جای‌نگهدار آنچه در راه است."
+
+msgid ""
+"Speaking is still hatching. This picture is a placeholder for what is "
+"coming."
+msgstr "صحبت کردن هنوز آماده نشده. این تصویر جای‌نگهدار آنچه در راه است."

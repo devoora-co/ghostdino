@@ -187,7 +187,7 @@ class PanelTests(TestCase):
             response, "/en/login/?next=/en/panel/", fetch_redirect_response=False
         )
 
-    def test_panel_shows_room_menu_and_preview_pictures(self):
+    def test_panel_shows_sidebar_tabs_and_pictures(self):
         self.client.force_login(self.user)
         response = self.client.get("/en/panel/")
         self.assertEqual(response.status_code, 200)
@@ -198,9 +198,11 @@ class PanelTests(TestCase):
         for name in ("room-info", "room-settings", "room-speaking"):
             self.assertContains(response, f"home/img/{name}-640.webp")
             self.assertContains(response, f"home/img/{name}-960.webp")
-        self.assertContains(response, 'x-data="panelRooms"')
-        self.assertContains(response, 'role="dialog"')
-        self.assertContains(response, "panel-practice-960.webp")
+        self.assertContains(response, 'x-data="panelTabs"')
+        self.assertContains(response, 'role="tablist"')
+        self.assertContains(response, 'role="tab"', count=3)
+        self.assertContains(response, 'role="tabpanel"', count=3)
+        self.assertNotContains(response, "panel-practice")
         self.assertContains(response, f'action="{reverse("home:logout")}"')
         self.assertContains(response, "Sign out")
 
@@ -213,6 +215,7 @@ class PanelTests(TestCase):
         self.assertContains(response, "اطلاعات کاربر")
         self.assertContains(response, "تنظیمات")
         self.assertContains(response, "صحبت کردن")
+        self.assertContains(response, "تنظیمات هنوز آماده نشده.")
         self.assertNotContains(response, "Your account")
 
 
