@@ -36,10 +36,11 @@ machine, pick another one: `python manage.py runserver 8123`.
 - **Sign-in page** (`/en/login/`, `/fa/login/`): split storybook layout with a Dino illustration,
   username-or-email login, show/hide password, both themes, and Persian RTL. Logout is POST-only at
   `/<lang>/logout/`.
-- **User panel** (`/en/panel/`, `/fa/panel/`): login required; shows the signed-in account's
-  username, email and join date, a POST-only sign out button, and the generated placeholder
-  illustration of the practice room ("Still hatching."). The header CTA becomes "My panel" when
-  logged in.
+- **User panel** (`/en/panel/`, `/fa/panel/`): login required; a storybook menu of placeholder rooms
+  (User information, Settings, Speaking) where each row opens a side drawer with a generated picture
+  of what is coming, plus the signed-in username, the generated placeholder illustration of the
+  practice room ("Still hatching."), and a POST-only sign out button. The header CTA becomes "My
+  panel" when logged in.
 - **Admin** (`/admin/`): Django admin themed with django-unfold: GhostDino header, logo and
   favicon, warm cream/ink and lime palette, sidebar shortcuts to Users, Groups and the home page,
   and the login illustration. Staff/superuser accounts only.
@@ -66,11 +67,11 @@ home/
   static/home/
     css/input.css           Tailwind source + design tokens and components
     css/site.css            Compiled stylesheet (generated)
-    js/app.js               Theme state, mobile menu, scroll reveal, parallax, HTMX feedback
+    js/app.js               Theme state, mobile menu, scroll reveal, parallax, HTMX feedback, panel room drawer
     js/vendor/              Self-hosted htmx and Alpine.js
     fonts/                  Self-hosted Bricolage Grotesque, DM Sans, Instrument Serif,
                             Vazirmatn, Lalezar
-    img/                    Generated GhostDino artwork, emblem, tea/login/panel illustrations, WebP variants, favicons
+    img/                    Generated GhostDino artwork, emblem, tea/login/panel illustrations, room pictures, WebP variants, favicons
 ```
 
 ## Editing styles

@@ -187,23 +187,22 @@ class PanelTests(TestCase):
             response, "/en/login/?next=/en/panel/", fetch_redirect_response=False
         )
 
-    def test_panel_shows_account_details_and_placeholder(self):
+    def test_panel_shows_room_menu_and_preview_pictures(self):
         self.client.force_login(self.user)
         response = self.client.get("/en/panel/")
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, "home/panel.html")
         self.assertContains(response, "panel-dino")
-        self.assertContains(response, "panel@example.com")
+        for room in ("User information", "Settings", "Speaking"):
+            self.assertContains(response, room)
+        for name in ("room-info", "room-settings", "room-speaking"):
+            self.assertContains(response, f"home/img/{name}-640.webp")
+            self.assertContains(response, f"home/img/{name}-960.webp")
+        self.assertContains(response, 'x-data="panelRooms"')
+        self.assertContains(response, 'role="dialog"')
         self.assertContains(response, "panel-practice-960.webp")
         self.assertContains(response, f'action="{reverse("home:logout")}"')
         self.assertContains(response, "Sign out")
-
-    def test_panel_handles_missing_email(self):
-        self.user.email = ""
-        self.user.save(update_fields=["email"])
-        self.client.force_login(self.user)
-        response = self.client.get("/en/panel/")
-        self.assertContains(response, "No email on file")
 
     def test_panel_renders_persian_rtl(self):
         self.client.force_login(self.user)
@@ -211,7 +210,9 @@ class PanelTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, '<html lang="fa" dir="rtl">')
         self.assertContains(response, "پنل تو")
-        self.assertContains(response, "نام کاربری")
+        self.assertContains(response, "اطلاعات کاربر")
+        self.assertContains(response, "تنظیمات")
+        self.assertContains(response, "صحبت کردن")
         self.assertNotContains(response, "Your account")
 
 

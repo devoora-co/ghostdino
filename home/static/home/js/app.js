@@ -42,6 +42,52 @@ document.addEventListener("alpine:init", () => {
       if (meta) meta.setAttribute("content", this.dark ? "#0f0d20" : "#f4eedf");
     },
   }));
+
+  Alpine.data("panelRooms", () => ({
+    openKey: null,
+    label: "",
+    closeLabel: "",
+    lastTrigger: null,
+
+    init() {
+      this.closeLabel = this.$el.dataset.closeLabel || "";
+    },
+
+    background() {
+      return Array.from(document.body.children).filter(
+        (el) => el !== this.$el && !["SCRIPT", "STYLE", "LINK", "TEMPLATE"].includes(el.tagName)
+      );
+    },
+
+    open({ key, trigger }) {
+      this.openKey = key;
+      this.label = (trigger && trigger.dataset.roomLabel) || "";
+      this.lastTrigger = trigger || null;
+      document.documentElement.classList.add("overflow-hidden");
+      this.background().forEach((el) => {
+        el.inert = true;
+      });
+      this.$nextTick(() => this.$refs.close.focus());
+    },
+
+    close() {
+      if (!this.openKey) return;
+      this.openKey = null;
+      document.documentElement.classList.remove("overflow-hidden");
+      this.background().forEach((el) => {
+        el.inert = false;
+      });
+      if (this.lastTrigger) this.lastTrigger.focus();
+      this.lastTrigger = null;
+    },
+
+    destroy() {
+      document.documentElement.classList.remove("overflow-hidden");
+      this.background().forEach((el) => {
+        el.inert = false;
+      });
+    },
+  }));
 });
 
 (() => {

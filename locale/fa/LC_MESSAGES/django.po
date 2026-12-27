@@ -519,3 +519,72 @@ msgstr ""
 
 msgid "My panel"
 msgstr "پنل من"
+
+msgid ""
+"Your GhostDino corner: a menu of rooms to explore, each with a picture of "
+"what is coming."
+msgstr ""
+"گوشهٔ تو در GhostDino: منویی از اتاق‌ها برای گشتن، هر کدام با تصویری از آنچه"
+" در راه است."
+
+msgid "Pick a <em>room</em>."
+msgstr "یک <em>اتاق</em> انتخاب کن."
+
+msgid ""
+"This is your corner of GhostDino. The rooms below are placeholders for now, "
+"each with a picture of what is coming. Open one for a peek."
+msgstr ""
+"این گوشهٔ تو در GhostDino است. اتاق‌های زیر فعلاً جای‌نگهدار هستند و هر کدام"
+" تصویری از آنچه در راه است دارند. یکی را باز کن و نگاهی بینداز."
+
+msgid "Signed in as"
+msgstr "وارد شده‌ای با حساب"
+
+msgid "Choose a room"
+msgstr "یک اتاق انتخاب کن"
+
+msgid ""
+"Everything here is still a placeholder. Open a door to peek at the picture."
+msgstr "همه‌چیز اینجا هنوز جای‌نگهدار است. دری را باز کن و تصویرش را ببین."
+
+msgid "User information"
+msgstr "اطلاعات کاربر"
+
+msgid "The account details that live in this corner."
+msgstr "جزئیات حسابی که در این گوشه زندگی می‌کند."
+
+msgid "Settings"
+msgstr "تنظیمات"
+
+msgid "The switches and preferences we are still building."
+msgstr "کلیدها و ترجیحاتی که هنوز در حال ساختنشان هستیم."
+
+msgid "Speaking"
+msgstr "صحبت کردن"
+
+msgid "The practice room where Dino will listen and cheer you on."
+msgstr "اتاق تمرینی که دینو در آن به تو گوش می‌دهد و تشویقت می‌کند."
+
+msgid "Preview"
+msgstr "پیش‌نمایش"
+
+msgid "More rooms are hatching: writing, and a few others."
+msgstr "اتاق‌های بیشتری در راه‌اند: نوشتن و چند تای دیگر."
+
+msgid "Close preview"
+msgstr "بستن پیش‌نمایش"
+
+msgid "Dino holds up a blank name card at a warm desk, a sleeping cat nearby."
+msgstr ""
+"دینو کارت اسمی خالی را جلوی میز کار گرمی بالا گرفته و گربه‌ای خوابیده کنارش "
+"است."
+
+msgid "Dino turns a brass dial on a cozy workshop control panel."
+msgstr "دینو پیچ مسی یک تابلو کنترل کارگاهی دنج را می‌چرخاند."
+
+msgid ""
+"Dino speaks into a vintage microphone under a warm spotlight, two empty "
+"speech bubbles above."
+msgstr ""
+"دینو زیر نور گرم چراغ جلوی میکروفون قدیمی صحبت می‌کند و دو حباب خالی بالای "
+"سرش است."
