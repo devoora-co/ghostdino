@@ -582,3 +582,13 @@ msgid ""
 "Speaking is still hatching. This picture is a placeholder for what is "
 "coming."
 msgstr "صحبت کردن هنوز آماده نشده. این تصویر جای‌نگهدار آنچه در راه است."
+
+msgid "Hi! I’m Dino."
+msgstr "سلام! من دینو هستم."
+
+msgid ""
+"Dino, a cheerful ghost dinosaur explorer wearing a safari hat and backpack, "
+"holding a folded map and a compass."
+msgstr ""
+"دینو، دایناسور شبح‌وار شاد و ماجراجویی است که کلاه سافاری و کوله‌پشتی به تن "
+"دارد و نقشهٔ تاشده و قطب‌نما در دست گرفته است."

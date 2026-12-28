@@ -217,17 +217,15 @@
               <div class="hero-orbit pointer-events-none absolute start-1/2 top-1/2 aspect-square w-[132%] -translate-x-1/2 -translate-y-1/2 rounded-full rtl:translate-x-1/2" aria-hidden="true"></div>
 
               <div class="relative z-10" data-parallax="0.085">
-                <div class="hero-arch-frame relative rounded-t-[999px] rounded-b-[2.5rem] border-2 border-ink bg-lime p-2 shadow-[0_36px_70px_-34px_rgba(20,17,44,0.6)] sm:p-2.5">
-                  <div class="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-night">
-                    <img
-                      src="{% static 'home/img/hero-ghostdino-960.webp' %}"
-                      srcset="{% static 'home/img/hero-ghostdino-640.webp' %} 640w, {% static 'home/img/hero-ghostdino-960.webp' %} 960w"
-                      sizes="(min-width: 1024px) 420px, (min-width: 640px) 380px, 84vw"
-                      width="960" height="1440" fetchpriority="high" decoding="async"
-                      alt="{% translate "Dino, a glowing ghost dinosaur with chartreuse back spikes, waving hello beneath a full moon in a misty prehistoric valley." %}"
-                      class="h-full w-full object-cover object-center"
-                    >
-                  </div>
+                <div class="hero-character relative">
+                  <img
+                    src="{% static 'home/img/hero-explorer-960.webp' %}"
+                    srcset="{% static 'home/img/hero-explorer-640.webp' %} 640w, {% static 'home/img/hero-explorer-960.webp' %} 960w"
+                    sizes="(min-width: 1024px) 420px, (min-width: 640px) 380px, 84vw"
+                    width="960" height="1295" fetchpriority="high" decoding="async"
+                    alt="{% translate "Dino, a cheerful ghost dinosaur explorer wearing a safari hat and backpack, holding a folded map and a compass." %}"
+                    class="h-auto w-full drop-shadow-[0_24px_30px_rgba(20,17,44,0.22)]"
+                  >
                 </div>
               </div>
 
@@ -248,7 +246,7 @@
               </div>
 
               <div class="absolute -end-2 top-[17%] z-20 sm:-end-4 lg:-end-6" data-parallax="-0.07" aria-hidden="true">
-                <div class="bubble bubble-coral bubble-pop -rotate-3" style="--pop-delay: 0.8s">{% translate "Take your time." %}</div>
+                <div class="bubble bubble-coral bubble-pop -rotate-3" style="--pop-delay: 1.3s">{% translate "Hi! I’m Dino." %}</div>
               </div>
 
               <div class="absolute -start-2 bottom-[13%] z-20 sm:-start-5 lg:-start-7" data-parallax="-0.11" aria-hidden="true">

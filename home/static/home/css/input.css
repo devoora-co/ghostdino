@@ -213,6 +213,25 @@ body::before {
   }
 }
 
+@keyframes heroArrive {
+  0% {
+    translate: var(--hero-from-x, 112vw) var(--hero-from-y, 18vh);
+    rotate: var(--hero-from-rot, 10deg);
+  }
+  62% {
+    translate: -0.75rem 0;
+    rotate: -2deg;
+  }
+  80% {
+    translate: 0.35rem 0;
+    rotate: 1deg;
+  }
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
 @keyframes archIn {
   from {
     opacity: 0;
@@ -349,7 +368,17 @@ body::before {
     animation-delay: 0.58s;
   }
 
+  .hero-character {
+    animation: heroArrive 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+
+  [dir="rtl"] .hero-character {
+    --hero-from-x: -112vw;
+    --hero-from-rot: -10deg;
+  }
+
   .hero-arch-frame {
+    /* Login-page art keeps the arch; the home hero now flies the cutout Dino in. */
     animation: archIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
   }
 
@@ -1344,6 +1373,7 @@ h3:lang(fa) {
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
     transition-duration: 0.001ms !important;
   }
 
