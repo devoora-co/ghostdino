@@ -6,7 +6,6 @@ after visible artwork changes.
 
 | File(s) | What / why |
 | --- | --- |
-| `hero-explorer-640.webp`, `hero-explorer-960.webp` | Hero illustration of Dino as a safari explorer (hat, backpack, folded map and compass), transparent cutout at two widths; referenced with `srcset`/`sizes` in the hero so phones download 640 and larger screens 960. Flies in from outside the page on load (`.hero-character`). Original in ignored `dsh-image-gen/`. |
 | `ghostdino-tea-480.webp`, `ghostdino-tea-800.webp` | Dino holding tea, two widths; used in the story/why section with `srcset`. |
 | `login-dino-640.webp`, `login-dino-960.webp` | Login-page illustration: Dino waiting by a warm doorway at night beside a lantern, a mug of tea, and an open book. Two widths referenced with `srcset`/`sizes` in the login art column (eager, `fetchpriority="high"`). Generated with the image model from the hero artwork; original in the ignored `dsh-image-gen/`. |
 | `room-info-640.webp`, `room-info-960.webp` | Panel "User information" tab picture: Dino holding up a blank name card at a warm desk with a sleeping cat, moonlit window, books and lamp. 4:5 crop of a generated square; two widths referenced with `srcset`/`sizes` in the panel's User information tab. |
