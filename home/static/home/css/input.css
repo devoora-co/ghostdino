@@ -377,26 +377,6 @@ body::before {
     --hero-from-rot: -10deg;
   }
 
-  .dino-eye,
-  .dino-mouth {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform 0.22s ease;
-  }
-
-  .dino-mouth {
-    transform-origin: center top;
-  }
-
-  .is-blinking .dino-eye {
-    transform: scaleY(0.12);
-    transition-duration: 0.09s;
-  }
-
-  .is-smiling .dino-mouth {
-    transform: scale(1.16, 1.3);
-  }
-
   .hero-arch-frame {
     /* Login-page art keeps the arch; the home hero now flies the cutout Dino in. */
     animation: archIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
