@@ -23,8 +23,8 @@
   <link rel="preload" href="{% static 'home/fonts/vazirmatn-arabic-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'home/fonts/lalezar-arabic.woff2' %}" as="font" type="font/woff2" crossorigin>
   {% else %}
+  <link rel="preload" href="{% static 'home/fonts/vazirmatn-arabic-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'home/fonts/bricolage-grotesque-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{% static 'home/fonts/dm-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
   {% endif %}
 
   <script>
@@ -45,7 +45,6 @@
 <body
   x-data="site"
   @keydown.escape.window="menuOpen = false"
-  data-msg-dealing="{% translate 'Dealing a new prompt.' %}"
   class="bg-bg font-sans text-ink antialiased"
 >
   <svg class="absolute size-0 overflow-hidden" aria-hidden="true" focusable="false">
@@ -54,6 +53,13 @@
       <ellipse cx="12" cy="5.2" rx="2" ry="3.5"/>
       <ellipse cx="18.6" cy="8.2" rx="2" ry="3.2" transform="rotate(27 18.6 8.2)"/>
       <path d="M12 11.6c3.7 0 6.4 2.7 6.4 5.8 0 2.8-2.8 4.4-6.4 4.4s-6.4-1.6-6.4-4.4c0-3.1 2.7-5.8 6.4-5.8Z"/>
+    </symbol>
+    <symbol id="thought-cloud" viewBox="0 0 220 68">
+      <path d="M28 58C12 58 4 47 12 37 2 25 14 11 28 15 34 2 56 1 66 11 78 0 108 0 120 11 134 1 158 3 164 15 180 11 198 23 190 35 204 45 198 58 180 58 170 64 154 64 144 60 130 66 108 68 96 62 84 68 66 68 54 62 44 62 36 60 28 58Z"/>
+    </symbol>
+    <symbol id="thought-tail" viewBox="0 0 48 30">
+      <ellipse cx="28" cy="9" rx="9" ry="7"/>
+      <ellipse cx="10" cy="22" rx="5" ry="3.8"/>
     </symbol>
   </svg>
 
@@ -76,17 +82,11 @@
         <span lang="en" dir="ltr" class="brand-wordmark hidden font-display text-[1.2rem] font-extrabold tracking-[-0.045em] min-[360px]:inline sm:text-[1.5rem]">GhostDino</span>
       </a>
 
-      <nav class="hidden items-center gap-8 lg:flex" aria-label="{% translate 'Primary' %}">
-        <a href="#idea" class="nav-link">{% translate "The idea" %}</a>
-        <a href="#how" class="nav-link">{% translate "How it works" %}</a>
-        <a href="#practice" class="nav-link">{% translate "Try a prompt" %}</a>
-      </nav>
-
       <div class="flex items-center gap-1.5 sm:gap-2.5">
         {% if LANGUAGE_CODE == "fa" %}
-        <a href="{% language 'en' %}{% url 'home:home' %}{% endlanguage %}" lang="en" hreflang="en" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-display text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to English' %}">EN</a>
+        <a href="{% language 'en' %}{% url 'home:home' %}{% endlanguage %}" lang="en" hreflang="en" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-sans text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to English' %}">EN</a>
         {% else %}
-        <a href="{% language 'fa' %}{% url 'home:home' %}{% endlanguage %}" lang="fa" hreflang="fa" dir="rtl" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-display text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to Persian' %}">فا</a>
+        <a href="{% language 'fa' %}{% url 'home:home' %}{% endlanguage %}" lang="fa" hreflang="fa" dir="rtl" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-sans text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to Persian' %}">فا</a>
         {% endif %}
         {% include "home/partials/theme_toggle.html" with classes="size-11 rounded-full border border-line bg-card/70 text-ink hover:border-ink hover:bg-lime hover:text-night" %}
         {% if user.is_authenticated %}
@@ -96,7 +96,7 @@
         {% endif %}
         <button
           type="button"
-          class="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-card/70 px-3 font-display text-[0.8rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night lg:hidden"
+          class="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-card/70 px-3 font-sans text-[0.8rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night lg:hidden"
           @click="menuOpen = !menuOpen"
           :aria-expanded="menuOpen"
           aria-expanded="false"
@@ -116,27 +116,7 @@
       <svg class="absolute bottom-[41%] start-[28%] size-8 rotate-[2deg] text-coral/50" viewBox="0 0 24 24" fill="currentColor"><use href="#dino-track"/></svg>
       <svg class="absolute bottom-[48%] start-[43%] size-8 rotate-[30deg] text-coral/55" viewBox="0 0 24 24" fill="currentColor"><use href="#dino-track"/></svg>
     </div>
-    <div class="wrap relative z-10 flex h-[100svh] flex-col justify-between overflow-y-auto pb-8 pt-28">
-      <nav aria-label="{% translate 'Mobile' %}">
-        <p class="kicker text-ink-2">{% translate "Where to?" %}</p>
-        <ul class="mt-4 divide-y divide-line border-y border-line">
-          <li>
-            <a href="#idea" @click="menuOpen = false" class="menu-link">
-              <span class="menu-index">01</span>{% translate "The idea" %}
-            </a>
-          </li>
-          <li>
-            <a href="#how" @click="menuOpen = false" class="menu-link">
-              <span class="menu-index">02</span>{% translate "How it works" %}
-            </a>
-          </li>
-          <li>
-            <a href="#practice" @click="menuOpen = false" class="menu-link">
-              <span class="menu-index">03</span>{% translate "Try a prompt" %}
-            </a>
-          </li>
-        </ul>
-      </nav>
+    <div class="wrap relative z-10 flex h-[100svh] flex-col justify-end overflow-y-auto pb-8 pt-28">
       <div class="mt-10">
         {% if user.is_authenticated %}
         <a href="{% url 'home:panel' %}" class="btn btn-primary w-full">{% translate "My panel" %}</a>
@@ -149,337 +129,82 @@
   </div>
 
   <main id="main" x-effect="$el.inert = menuOpen">
-    <section id="top" class="relative overflow-hidden bg-bg" data-parallax-scope>
-      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div class="absolute start-[3.5%] top-[25%] hidden xl:block" data-parallax="0.2">
-          <span class="block size-2 rounded-full bg-coral"></span>
-        </div>
-        <div class="absolute start-[46%] top-[14%] hidden lg:block" data-parallax="0.3">
-          <span class="block size-2.5 rounded-full bg-lime ring-1 ring-ink/20"></span>
-        </div>
-        <div class="absolute end-[3.5%] top-[23%] hidden lg:block" data-parallax="0.18">
-          <span class="block size-1.5 rounded-full bg-coral-ink"></span>
-        </div>
-        <div class="absolute bottom-[17%] start-[42%] hidden xl:block" data-parallax="0.26">
-          <span class="block size-2 rounded-full bg-lime ring-1 ring-ink/20"></span>
-        </div>
-      </div>
-
-      <div class="wrap relative flex min-h-[100svh] flex-col justify-center pb-36 pt-32 lg:pb-40 lg:pt-36">
-        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-6">
-          <div class="relative z-10 lg:col-span-7">
-            <p class="hero-rise hero-rise-1 kicker text-[1.35rem] text-coral-ink">{% translate "Meet Dino, your AI English teacher." %}</p>
-
-            <h1 class="mt-5 font-display text-[clamp(2.25rem,11.2vw,3.4rem)] font-extrabold leading-[0.9] tracking-[-0.045em] lg:text-[clamp(3.55rem,6.2vw,5.35rem)]">
-              <span class="block overflow-hidden pb-[0.07em] -mb-[0.07em]">
-                <span class="hero-line block whitespace-nowrap">{% translate "Say it out loud." %}</span>
-              </span>
-              <span class="block overflow-hidden pb-[0.16em] -mb-[0.08em]">
-                <span class="hero-line hero-line-delay block whitespace-nowrap">
-                  {% translate "Dino’s" %}
-                  <span class="relative inline-block font-serif font-normal italic tracking-[-0.015em] text-coral-ink">
-                    <svg class="marker-swipe pointer-events-none absolute -bottom-[0.09em] start-[-2%] h-[0.24em] w-[104%] overflow-visible" viewBox="0 0 300 32" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                      <path d="M5 22C64 9 168 6 296 14" stroke="var(--brand-lime)" stroke-width="18" stroke-linecap="round"/>
-                    </svg>
-                    <span class="relative">{% translate "got you." %}</span>
-                  </span>
-                </span>
-              </span>
-            </h1>
-
-            <p class="hero-rise hero-rise-2 mt-7 max-w-[35rem] text-[1.05rem] leading-[1.72] text-ink-2 sm:text-[1.15rem]">
-              {% blocktranslate %}Dino is a ghost dinosaur with 66 million years of patience and one job: getting you talking. Rehearse an interview, chat about your day, or fumble a sentence. Dino listens like a friend and nudges your English until it sounds like you.{% endblocktranslate %}
-            </p>
-
-            <div class="hero-rise hero-rise-3 mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
-              <a href="#practice" class="btn btn-primary group">
-                {% translate "Start with a warm-up" %}
-                <svg class="arrow-slide size-[1.1rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <a href="#idea" class="text-link group">
-                {% translate "What is GhostDino?" %}
-                <svg class="size-[1.05rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-              </a>
-            </div>
-
-            <ul class="promise-list hero-rise hero-rise-4 mt-6 text-[0.84rem] font-medium text-ink-2">
-              <li>{% translate "No red pen" %}</li>
-              <li>{% translate "Zero awkward silences" %}</li>
-              <li>{% translate "Here whenever you are" %}</li>
-            </ul>
+    <section id="top" class="relative overflow-hidden bg-bg">
+      <div class="wrap relative flex min-h-[100svh] flex-col items-center justify-center pb-16 pt-28 lg:pb-20 lg:pt-32">
+        <div class="hero-stage hero-rise hero-rise-1">
+          <h1 class="hero-wordmark" lang="en" dir="ltr">
+            GhostDino<span class="sr-only" lang="{{ LANGUAGE_CODE }}">: {% translate "Say it out loud." %} {% translate "Dino’s" %} {% translate "got you." %}</span>
+          </h1>
+          <div class="hero-character">
+            <img
+              src="{% static 'home/img/hero-explorer-960.webp' %}"
+              srcset="{% static 'home/img/hero-explorer-640.webp' %} 640w, {% static 'home/img/hero-explorer-960.webp' %} 960w"
+              sizes="(min-width: 1188px) 293px, 24.6vw"
+              width="960" height="1295" fetchpriority="high" decoding="async"
+              alt="{% translate "Dino, a cheerful ghost dinosaur explorer wearing a safari hat and backpack, holding a folded map and a compass." %}"
+              class="h-auto w-full drop-shadow-[0_24px_30px_rgba(20,17,44,0.22)]"
+            >
           </div>
-
-          <div class="relative lg:col-span-5">
-            <div class="hero-art relative mx-auto w-[min(86vw,20.5rem)] sm:w-[23.5rem] lg:w-full lg:max-w-[26.5rem]">
-              <div class="pointer-events-none absolute start-1/2 top-1/2 -translate-x-1/2 rtl:translate-x-1/2" data-parallax="0.16" aria-hidden="true">
-                <div class="hero-disc aspect-square w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full sm:w-[28rem] lg:w-[32rem]"></div>
-              </div>
-              <div class="hero-orbit pointer-events-none absolute start-1/2 top-1/2 aspect-square w-[132%] -translate-x-1/2 -translate-y-1/2 rounded-full rtl:translate-x-1/2" aria-hidden="true"></div>
-
-              <div class="relative z-10" data-parallax="0.085">
-                <div class="hero-character relative">
-                  <img
-                    src="{% static 'home/img/hero-explorer-960.webp' %}"
-                    srcset="{% static 'home/img/hero-explorer-640.webp' %} 640w, {% static 'home/img/hero-explorer-960.webp' %} 960w"
-                    sizes="(min-width: 1024px) 420px, (min-width: 640px) 380px, 84vw"
-                    width="960" height="1295" fetchpriority="high" decoding="async"
-                    alt="{% translate "Dino, a cheerful ghost dinosaur explorer wearing a safari hat and backpack, holding a folded map and a compass." %}"
-                    class="h-auto w-full drop-shadow-[0_24px_30px_rgba(20,17,44,0.22)]"
-                  >
-                </div>
-              </div>
-
-              <div class="absolute -start-3 top-[6%] z-20 sm:-start-7 lg:-start-9" data-parallax="-0.035" aria-hidden="true">
-                <div class="bubble-pop size-[5.8rem] sm:size-[6.6rem]" style="--pop-delay: 0.45s">
-                  <svg viewBox="0 0 120 120" class="h-full w-full drop-shadow-[3px_4px_0_rgba(20,17,44,0.9)]">
-                    <defs>
-                      <path id="stamp-arc" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/>
-                    </defs>
-                    <circle cx="60" cy="60" r="57" fill="#c7d93f" stroke="#14112c" stroke-width="2.5"/>
-                    <circle cx="60" cy="60" r="33" fill="none" stroke="#14112c" stroke-width="1" stroke-dasharray="2 4" opacity="0.4"/>
-                    <text fill="#14112c" font-family="Bricolage Grotesque, DM Sans, sans-serif" font-size="8.4" font-weight="700" letter-spacing="1.1">
-                      <textPath href="#stamp-arc" startOffset="0" lang="en" direction="ltr">66 MILLION YEARS OF PATIENCE • GHOSTDINO • </textPath>
-                    </text>
-                    <use href="#dino-track" x="43" y="42" width="34" height="34" fill="#14112c"/>
-                  </svg>
-                </div>
-              </div>
-
-              <div class="absolute -end-2 top-[17%] z-20 sm:-end-4 lg:-end-6" data-parallax="-0.07" aria-hidden="true">
-                <div class="bubble bubble-coral bubble-pop -rotate-3" style="--pop-delay: 1.3s">{% translate "Hi! I’m Dino." %}</div>
-              </div>
-
-              <div class="absolute -start-2 bottom-[13%] z-20 sm:-start-5 lg:-start-7" data-parallax="-0.11" aria-hidden="true">
-                <div class="bubble bubble-cream bubble-pop rotate-2" style="--pop-delay: 1s">
-                  {% translate "Nice one!" %}
-                  <svg class="size-3.5 text-coral-ink" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
-                </div>
-              </div>
-
-              <div class="absolute -end-2 bottom-[9%] z-20 hidden sm:block" data-parallax="0.05" aria-hidden="true">
-                <span class="block size-2.5 rounded-full bg-lime ring-1 ring-ink/20"></span>
-              </div>
-            </div>
-          </div>
+          <p class="hero-thought hero-thought--left" lang="en" dir="ltr">
+            <svg class="hero-thought-cloud" viewBox="0 0 220 68" aria-hidden="true" focusable="false"><use href="#thought-cloud"/></svg>
+            <svg class="hero-thought-tail" viewBox="0 0 48 30" aria-hidden="true" focusable="false"><use href="#thought-tail"/></svg>
+            <span class="hero-thought-text">Look who’s there.</span>
+          </p>
+          <p class="hero-thought hero-thought--right" lang="en" dir="ltr">
+            <svg class="hero-thought-cloud" viewBox="0 0 220 68" aria-hidden="true" focusable="false"><use href="#thought-cloud"/></svg>
+            <svg class="hero-thought-tail" viewBox="0 0 48 30" aria-hidden="true" focusable="false"><use href="#thought-tail"/></svg>
+            <span class="hero-thought-text">What a great day to start.</span>
+          </p>
+          <p class="hero-thought hero-thought--center" lang="en" dir="ltr">
+            <svg class="hero-thought-cloud" viewBox="0 0 220 68" aria-hidden="true" focusable="false"><use href="#thought-cloud"/></svg>
+            <svg class="hero-thought-tail" viewBox="0 0 48 30" aria-hidden="true" focusable="false"><use href="#thought-tail"/></svg>
+            <span class="hero-thought-text">Hooray! We’re gonna start a journey together.</span>
+          </p>
         </div>
-      </div>
 
-      <div class="pointer-events-none absolute inset-x-0 bottom-11 hidden justify-center md:flex" aria-hidden="true">
-        <div class="flex items-center gap-3 font-serif text-[1.1rem] italic text-ink-2">
-          {% translate "Psst, scroll for the story" %}
-          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        <p class="hero-rise hero-rise-2 mt-[clamp(3.4rem,11vw,10.8rem)] max-w-[42rem] text-balance text-center text-[1.05rem] leading-[1.72] text-ink-2 sm:text-[1.15rem]" lang="fa" dir="rtl">
+          <span class="block">انگلیسی، این بار با طعم ماجراجویی!</span>
+          <span class="mt-2 block">با گوست‌دینو درباره علایقت حرف بزن، داستان بساز و تجربه های تازه کشف کن. اینجا هر گفتگو، شروع یک ماجراجوییه!</span>
+        </p>
+
+        <div class="hero-rise hero-rise-3 mt-[clamp(1.75rem,3vw,2.5rem)] flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          {% if user.is_authenticated %}
+          <a href="{% url 'home:panel' %}" class="btn btn-primary group">
+            {% translate "My panel" %}
+            <svg class="arrow-slide size-[1.1rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          {% else %}
+          <a href="{% url 'home:login' %}" class="btn btn-primary group">
+            {% translate "Start with a warm-up" %}
+            <svg class="arrow-slide size-[1.1rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          {% endif %}
         </div>
       </div>
     </section>
 
-    <section id="idea" class="relative bg-surface">
-      <div class="relative z-30 -mt-7 overflow-x-clip">
-        <div class="-ms-[2%] w-[104%] -rotate-[1.2deg] border-y-2 border-ink bg-lime py-3 text-night">
-          <ul class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-5 font-display text-[0.82rem] font-bold tracking-[-0.01em] sm:gap-x-6 sm:px-8 sm:text-[0.98rem]">
-            <li class="inline-flex items-center gap-3 sm:gap-5">
-              {% translate "Say it out loud" %}
-              <svg class="size-3.5 shrink-0 text-night" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
-            </li>
-            <li class="inline-flex items-center gap-3 sm:gap-5">
-              {% translate "Stumble gracefully" %}
-              <svg class="size-3.5 shrink-0 text-night" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
-            </li>
-            <li class="inline-flex items-center gap-3 sm:gap-5">
-              {% translate "Laugh it off" %}
-              <svg class="size-3.5 shrink-0 text-night" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
-            </li>
-            <li class="inline-flex items-center gap-3 sm:gap-5">
-              {% translate "Say it again" %}
-              <svg class="size-3.5 shrink-0 text-night" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
-            </li>
-          </ul>
-        </div>
+    <div class="relative z-30 -mt-7 overflow-x-clip" aria-label="{% translate 'GhostDino promises' %}">
+      <div class="-ml-[2%] w-[104%] -rotate-[1.2deg] border-y-2 border-ink bg-lime py-3 text-night">
+        <ul class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-5 font-display text-[0.82rem] font-bold tracking-[-0.01em] sm:gap-x-6 sm:px-8 sm:text-[0.98rem]">
+          <li class="inline-flex items-center gap-3 sm:gap-5">
+            {% translate "Say it out loud" %}
+            <svg class="size-3.5 shrink-0 text-night" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
+          </li>
+          <li class="inline-flex items-center gap-3 sm:gap-5">
+            {% translate "Stumble gracefully" %}
+            <svg class="size-3.5 shrink-0 text-night" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
+          </li>
+          <li class="inline-flex items-center gap-3 sm:gap-5">
+            {% translate "Laugh it off" %}
+            <svg class="size-3.5 shrink-0 text-night" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
+          </li>
+          <li class="inline-flex items-center gap-3 sm:gap-5">
+            {% translate "Say it again" %}
+            <svg class="size-3.5 shrink-0 text-night" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
+          </li>
+        </ul>
       </div>
-
-      <div class="wrap relative pb-24 pt-24 sm:pb-28 sm:pt-28 lg:pb-32 lg:pt-32">
-        <div class="relative grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-8">
-          <div class="lg:col-span-7" data-reveal>
-            <p class="kicker">{% translate "What is GhostDino?" %}</p>
-            <h2 class="mt-4 font-display text-[clamp(2.5rem,5vw,4.65rem)] font-bold leading-[0.95] tracking-[-0.04em]">
-              {% blocktranslate %}You already know more English than you <em class="font-serif font-normal italic tracking-[-0.01em]">dare to say.</em>{% endblocktranslate %}
-            </h2>
-          </div>
-          <div class="lg:col-span-5 lg:pt-2" data-reveal style="--reveal-delay: 140ms">
-            <p class="text-[1.05rem] leading-[1.75] text-ink-2">
-              {% blocktranslate trimmed %}Meet Dino, the ghost dinosaur behind GhostDino: 66 million years old, and a very patient English teacher. Dino talks with you, not at you, about whatever is on your mind, and slips in the gentle nudges that help you sound more like yourself.{% endblocktranslate %}
-            </p>
-            <p class="mt-4 text-[1.05rem] leading-[1.75] text-ink-2">
-              {% translate "There’s no lesson plan, no red pen, and no waiting for class to start. Just you, talking, and getting a little braver every time." %}
-            </p>
-            <p class="mt-6 font-serif text-[1.35rem] italic leading-snug text-ink">{% translate "“Say it wrong. Say it again. Dino will wait.”" %}</p>
-          </div>
-        </div>
-
-        <div id="how" class="relative mt-20 sm:mt-24 lg:mt-28">
-          <div class="flex flex-col gap-4 border-b-2 border-ink pb-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
-            <div>
-              <p class="kicker">{% translate "How it works" %}</p>
-              <h3 class="mt-4 font-display text-[clamp(1.9rem,3.2vw,2.8rem)] font-bold leading-[1] tracking-[-0.03em]">
-                {% blocktranslate %}You bring the topic. <span class="font-serif font-normal italic">Dino brings the patience.</span>{% endblocktranslate %}
-              </h3>
-            </div>
-            <p class="max-w-xs text-[0.95rem] leading-relaxed text-ink-2 sm:text-end">{% translate "One practice session, more or less. No lesson plan, no timer, and no red pen." %}</p>
-          </div>
-
-          <div class="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-12 lg:items-start lg:gap-10 xl:gap-14">
-            <aside class="chat-card relative lg:col-span-7" data-reveal>
-              <span class="absolute -end-3 -top-4 z-10 hidden rotate-[7deg] rounded-full border-2 border-ink bg-coral px-3.5 py-1.5 font-display text-[0.72rem] font-bold text-night shadow-[3px_3px_0_var(--ink)] sm:inline-flex" aria-hidden="true">{% translate "No red pen" %}</span>
-              <div class="overflow-hidden rounded-[1.75rem] border-2 border-ink bg-card shadow-[8px_8px_0_var(--brand-lime)]">
-                <div class="flex items-center gap-3 border-b border-line px-5 py-4 sm:px-6">
-                  <span class="block size-10 shrink-0 overflow-hidden rounded-full border-2 border-ink">
-                    <img src="{% static 'home/img/emblem-128.webp' %}" width="128" height="128" alt="" loading="lazy" class="h-full w-full scale-[1.06] object-cover">
-                  </span>
-                  <div class="min-w-0">
-                    <p class="font-display text-[0.98rem] font-bold leading-none">Dino</p>
-                    <p class="mt-1.5 whitespace-nowrap text-xs text-ink-2">{% translate "practicing with you" %}</p>
-                  </div>
-                  <span class="ms-auto hidden whitespace-nowrap font-serif text-[0.98rem] italic text-ink-2 min-[380px]:inline">{% translate "a sample session" %}</span>
-                </div>
-
-                <div class="space-y-4 px-5 py-6 sm:px-6">
-                  <div class="flex items-end gap-2.5" data-bubble style="--bubble-delay: 80ms">
-                    <span class="mb-1 hidden size-7 shrink-0 overflow-hidden rounded-full border border-ink sm:block">
-                      <img src="{% static 'home/img/emblem-128.webp' %}" width="128" height="128" alt="" loading="lazy" class="h-full w-full scale-[1.06] object-cover">
-                    </span>
-                    <p lang="en" dir="ltr" class="max-w-[86%] rounded-[1.25rem] rounded-ee-md border border-line bg-surface px-4 py-3 font-sans text-[0.95rem] leading-relaxed text-ink">Rough day? Tell me one thing that happened. Big or small.</p>
-                  </div>
-
-                  <div class="flex justify-end" data-bubble style="--bubble-delay: 380ms">
-                    <p lang="en" dir="ltr" class="max-w-[86%] rounded-[1.25rem] rounded-es-md border-2 border-ink bg-lime px-4 py-3 font-sans text-[0.95rem] font-medium leading-relaxed text-night">I goed to a new café and I order a very strange drink.</p>
-                  </div>
-
-                  <div class="flex items-end gap-2.5" data-bubble style="--bubble-delay: 700ms">
-                    <span class="mb-1 hidden size-7 shrink-0 overflow-hidden rounded-full border border-ink sm:block">
-                      <img src="{% static 'home/img/emblem-128.webp' %}" width="128" height="128" alt="" loading="lazy" class="h-full w-full scale-[1.06] object-cover">
-                    </span>
-                    <p lang="en" dir="ltr" class="max-w-[86%] rounded-[1.25rem] rounded-ee-md border border-line bg-surface px-4 py-3 font-sans text-[0.95rem] leading-relaxed text-ink">You <span class="font-semibold text-ink underline decoration-coral decoration-[2.5px] underline-offset-[3px]">went</span> to a new café, and you <span class="font-semibold text-ink underline decoration-coral decoration-[2.5px] underline-offset-[3px]">ordered</span> something strange? Now I need details. What was in it?</p>
-                  </div>
-                </div>
-
-                <div class="border-t border-line bg-surface/70 px-5 py-4 text-[0.86rem] leading-relaxed text-ink-2 sm:px-6">
-                  <p>{% blocktranslate %}One conversation. Two gentle recasts. Zero red pen. <span class="text-ink">That’s the whole method.</span>{% endblocktranslate %}</p>
-                </div>
-              </div>
-            </aside>
-
-            <div class="lg:col-span-5 lg:pt-1" data-reveal style="--reveal-delay: 140ms">
-              <div class="border-b border-line pb-7">
-                <h4 class="font-display text-[1.35rem] font-bold tracking-[-0.02em] sm:text-[1.45rem]">{% translate "You steer. Dino follows." %}</h4>
-                <p class="mt-2.5 max-w-md text-[1.02rem] leading-[1.7] text-ink-2">{% translate "Your day, a film, a bad date, a big pitch. Pick a scene or go freestyle, and Dino follows wherever the conversation goes." %}</p>
-                <ul class="mt-5 flex flex-wrap gap-2" aria-label="{% translate 'Example topics' %}">
-                  <li class="micro-tag">{% translate "Small talk" %}</li>
-                  <li class="micro-tag">{% translate "Big pitch" %}</li>
-                  <li class="micro-tag">{% translate "Bad date" %}</li>
-                  <li class="micro-tag">{% translate "Tuesday" %}</li>
-                </ul>
-              </div>
-              <div class="border-b border-line py-7">
-                <h4 class="font-display text-[1.35rem] font-bold tracking-[-0.02em] sm:text-[1.45rem]">{% translate "Dino recasts. Never corrects." %}</h4>
-                <p class="mt-2.5 max-w-md text-[1.02rem] leading-[1.7] text-ink-2">{% translate "When a sentence trips, Dino slips the better phrase into its reply, the way a friend would, then asks a question that keeps you talking." %}</p>
-                <ul class="mt-5 flex flex-wrap items-center gap-2" aria-label="{% translate 'Example gentle correction' %}">
-                  <li class="micro-tag border-coral/70 text-ink" dir="ltr">
-                    <span lang="en" dir="ltr">“I goed to Lisbon.”</span>
-                    <span class="text-coral-ink" aria-hidden="true">→</span>
-                    <span lang="en" dir="ltr">“You went to Lisbon!”</span>
-                  </li>
-                  <li class="micro-tag">{% translate "and the chat keeps going" %}</li>
-                </ul>
-              </div>
-              <div class="pt-7">
-                <p class="max-w-md font-serif text-[1.5rem] italic leading-[1.25] text-ink">{% translate "“No scores to chase, no streak to protect. Just a little more ease each time you press talk.”" %}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="relative mt-20 grid gap-6 sm:mt-24 lg:mt-28 lg:grid-cols-12 lg:items-stretch lg:gap-7">
-          <article class="why-card flex flex-col lg:col-span-5" data-reveal>
-            <div class="relative">
-              <div class="relative overflow-hidden rounded-[1.75rem] border-2 border-ink bg-cream shadow-[8px_8px_0_var(--ink)]">
-                <div class="aspect-[5/4] overflow-hidden">
-                  <img
-                    src="{% static 'home/img/ghostdino-tea-800.webp' %}"
-                    srcset="{% static 'home/img/ghostdino-tea-480.webp' %} 480w, {% static 'home/img/ghostdino-tea-800.webp' %} 800w"
-                    sizes="(min-width: 1024px) 440px, 92vw"
-                    width="800" height="800" loading="lazy" decoding="async"
-                    alt="Dino the ghost dinosaur floating with a warm mug of tea in a cozy room full of plants and books."
-                    class="h-full w-full scale-[1.03] object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.07]"
-                  >
-                </div>
-              </div>
-              <span class="tape" aria-hidden="true"></span>
-            </div>
-            <div class="px-1 pt-7">
-              <p class="kicker">{% translate "Why a ghost dinosaur?" %}</p>
-              <h3 class="mt-3 font-display text-[clamp(1.6rem,2.4vw,2.05rem)] font-bold leading-[1.08] tracking-[-0.03em]">
-                {% blocktranslate %}Old enough to have seen every mistake. <em class="font-serif font-normal italic tracking-[-0.01em]">And every comeback.</em>{% endblocktranslate %}
-              </h3>
-              <p class="mt-4 text-[1rem] leading-[1.75] text-ink-2">
-                {% blocktranslate %}Dinosaurs have been around long enough to know that everyone sounds silly at first. And ghosts? Ghosts never sigh, never check the clock, never make you feel like you’re wasting their time. Dino is 66 million years old, give or take, and still thinks your pronunciation is coming along nicely.{% endblocktranslate %}
-              </p>
-            </div>
-          </article>
-
-          <div id="practice" class="prompt-panel on-night relative flex flex-col overflow-hidden rounded-[2rem] border-2 border-ink bg-night p-6 text-ink shadow-[8px_8px_0_var(--brand-coral)] sm:p-9 lg:col-span-7 lg:p-10 xl:p-12" data-reveal style="--reveal-delay: 140ms">
-            <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-              <div class="absolute -end-20 -top-20 size-64 rounded-full border border-lime/25"></div>
-              <div class="absolute -end-5 -top-5 size-40 rounded-full border border-dashed border-cream/20"></div>
-            </div>
-
-            <div class="relative flex flex-1 flex-col">
-              <div class="flex items-center gap-3">
-                <span class="block size-11 shrink-0 overflow-hidden rounded-full border-2 border-cream/80 bg-lime shadow-[3px_3px_0_var(--brand-coral)]">
-                  <img src="{% static 'home/img/emblem-128.webp' %}" width="128" height="128" alt="" loading="lazy" class="h-full w-full scale-[1.06] object-cover">
-                </span>
-                <p class="kicker text-lime">{% translate "A tiny warm-up" %}</p>
-              </div>
-
-              <h3 class="mt-5 max-w-[30rem] font-display text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[0.98] tracking-[-0.035em] text-cream">
-                {% blocktranslate %}Give yourself <em class="font-serif font-normal italic text-lime">something to say.</em>{% endblocktranslate %}
-              </h3>
-              <p class="mt-4 max-w-[32rem] text-[1.02rem] leading-[1.7] text-ink-2">
-                {% blocktranslate %}Press the button and Dino will deal you a prompt. Read it out loud to your mirror, your cat, or the void. No microphone, no sign-up, nobody grading. The full practice room is still hatching; this prompt booth is open in the meantime.{% endblocktranslate %}
-              </p>
-
-              <div class="mt-8 flex flex-1 flex-col">
-                <div id="prompt-card" aria-live="polite" class="rounded-[1.4rem] bg-cream p-6 text-night shadow-[6px_6px_0_var(--brand-lime)] sm:p-8">
-                  {% include "home/partials/prompt_card.html" %}
-                </div>
-
-                <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <button
-                    type="button"
-                    id="prompt-deal"
-                    class="btn btn-primary group"
-                    hx-get="{% url 'home:prompt' %}"
-                    hx-target="#prompt-card"
-                    hx-swap="innerHTML swap:180ms"
-                    hx-indicator="#prompt-card"
-                    hx-disabled-elt="this"
-                    hx-vals='js:{not: document.querySelector("#prompt-card [data-prompt-id]")?.dataset.promptId || ""}'
-                  >
-                    <span id="prompt-spinner" class="prompt-spinner" aria-hidden="true"></span>
-                    {% translate "Deal me another" %}
-                    <svg class="prompt-refresh size-[1.05rem] transition-transform duration-500 group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M20 11a8 8 0 0 0-14.8-2.8M4 4v4.2h4.2"/>
-                      <path d="M4 13a8 8 0 0 0 14.8 2.8M20 20v-4.2h-4.2"/>
-                    </svg>
-                  </button>
-                  <p class="text-sm leading-snug text-ink-2">{% translate "Say it out loud. Then once more," %}<br class="hidden sm:block"> {% translate "a little louder." %}</p>
-                </div>
-                <p id="prompt-error" role="alert" hidden class="mt-4 text-sm font-medium text-coral">{% translate "Dino tripped over a fern. The prompt did not load, so give the button another go." %}</p>
-                <span id="prompt-status" class="sr-only" role="status" aria-live="polite"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
   <footer class="on-night relative overflow-hidden bg-night text-ink" x-effect="$el.inert = menuOpen">
@@ -500,7 +225,11 @@
           </h2>
         </div>
         <div class="lg:col-span-4 lg:flex lg:flex-col lg:items-end lg:pb-1" data-reveal style="--reveal-delay: 140ms">
-          <a href="#practice" class="btn btn-primary">{% translate "Try a warm-up" %}</a>
+          {% if user.is_authenticated %}
+          <a href="{% url 'home:panel' %}" class="btn btn-primary">{% translate "My panel" %}</a>
+          {% else %}
+          <a href="{% url 'home:login' %}" class="btn btn-primary">{% translate "Try a warm-up" %}</a>
+          {% endif %}
           <p class="mt-4 text-sm leading-relaxed text-ink-2 lg:text-end">{% translate "No microphone needed to look around." %}<br>{% translate "Dino is just happy you came by." %}</p>
         </div>
       </div>
@@ -525,10 +254,7 @@
 
         <div class="lg:col-span-3">
           <h3 class="kicker text-lime">{% translate "Explore" %}</h3>
-          <ul class="mt-3 font-display text-[0.98rem] font-semibold text-cream/90">
-            <li><a href="#idea" class="footer-link">{% translate "The idea" %}</a></li>
-            <li><a href="#how" class="footer-link">{% translate "How it works" %}</a></li>
-            <li><a href="#practice" class="footer-link">{% translate "Try a prompt" %}</a></li>
+          <ul class="mt-3 font-sans text-[0.98rem] font-semibold text-cream/90">
             <li><a href="#top" class="footer-link">{% translate "Back to the top" %}</a></li>
           </ul>
         </div>
@@ -568,7 +294,6 @@
   </footer>
 
   <script src="{% static 'home/js/app.js' %}" defer></script>
-  <script src="{% static 'home/js/vendor/htmx.min.js' %}" defer></script>
   <script src="{% static 'home/js/vendor/alpine.min.js' %}" defer></script>
 </body>
 </html>

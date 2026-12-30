@@ -18,8 +18,8 @@
   <link rel="preload" href="{% static 'home/fonts/vazirmatn-arabic-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'home/fonts/lalezar-arabic.woff2' %}" as="font" type="font/woff2" crossorigin>
   {% else %}
+  <link rel="preload" href="{% static 'home/fonts/vazirmatn-arabic-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'home/fonts/bricolage-grotesque-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{% static 'home/fonts/dm-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
   {% endif %}
 
   <script>
@@ -65,9 +65,9 @@
 
       <div class="flex items-center gap-1.5 sm:gap-2.5">
         {% if LANGUAGE_CODE == "fa" %}
-        <a href="{% language 'en' %}{% url 'home:login' %}{% endlanguage %}" lang="en" hreflang="en" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-display text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to English' %}">EN</a>
+        <a href="{% language 'en' %}{% url 'home:login' %}{% endlanguage %}" lang="en" hreflang="en" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-sans text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to English' %}">EN</a>
         {% else %}
-        <a href="{% language 'fa' %}{% url 'home:login' %}{% endlanguage %}" lang="fa" hreflang="fa" dir="rtl" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-display text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to Persian' %}">فا</a>
+        <a href="{% language 'fa' %}{% url 'home:login' %}{% endlanguage %}" lang="fa" hreflang="fa" dir="rtl" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-sans text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to Persian' %}">فا</a>
         {% endif %}
         {% include "home/partials/theme_toggle.html" with classes="size-11 rounded-full border border-line bg-card/70 text-ink hover:border-ink hover:bg-lime hover:text-night" %}
       </div>
@@ -178,7 +178,7 @@
                 <p class="text-[0.92rem] leading-relaxed text-ink-2">
                   {% translate "No account yet? Accounts are created by hand while the practice room is still hatching." %}
                 </p>
-                <a href="{% url 'home:home' %}#practice" class="text-link mt-3 text-[0.95rem]">
+                <a href="{% url 'home:home' %}" class="text-link mt-3 text-[0.95rem]">
                   {% translate "Take a warm-up instead" %}
                   <svg class="size-[1.05rem] rtl:-scale-x-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </a>
@@ -213,7 +213,7 @@
   <footer class="on-night bg-night text-ink">
     <div class="wrap flex flex-col gap-2 border-t border-ink/15 py-5 text-[0.84rem] text-ink-2 sm:flex-row sm:items-center sm:justify-between">
       <p>{% blocktranslate with year=current_year %}© {{ year }} GhostDino. Made for people with something to say.{% endblocktranslate %}</p>
-      <a href="{% url 'home:home' %}" class="footer-link gap-1.5 font-display text-[0.85rem] font-semibold text-ink">
+      <a href="{% url 'home:home' %}" class="footer-link gap-1.5 font-sans text-[0.85rem] font-semibold text-ink">
         {% translate "Back to the home page" %}
         <svg class="arrow-slide size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>

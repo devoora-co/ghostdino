@@ -44,8 +44,8 @@ document.addEventListener("alpine:init", () => {
   }));
 
   Alpine.data("panelTabs", () => ({
-    active: "info",
-    keys: ["info", "settings", "speaking"],
+    active: "speaking",
+    keys: ["speaking"],
 
     select(key) {
       this.active = key;
@@ -144,59 +144,6 @@ document.addEventListener("alpine:init", () => {
     }
   }
 
-  // [data-parallax] scrolls with the page; [data-parallax-rel] drifts relative to
-  // the nearest [data-parallax-scope] midpoint.
-  const pageEls = Array.from(document.querySelectorAll("[data-parallax]"));
-  const relEls = Array.from(document.querySelectorAll("[data-parallax-rel]"));
-
-  if (!pageEls.length && !relEls.length) return;
-
-  let ticking = false;
-
-  const updateParallax = () => {
-    ticking = false;
-    if (reduceMotion.matches) return;
-
-    const vh = window.innerHeight;
-    const scrollY = window.scrollY;
-
-    pageEls.forEach((el) => {
-      const scope = el.closest("[data-parallax-scope]") || document.body;
-      const rect = scope.getBoundingClientRect();
-      if (rect.bottom < -160 || rect.top > vh + 160) return;
-      const speed = parseFloat(el.dataset.parallax) || 0;
-      el.style.transform = `translate3d(0, ${(scrollY * speed).toFixed(2)}px, 0)`;
-    });
-
-    relEls.forEach((el) => {
-      const scope = el.closest("[data-parallax-scope]") || el.parentElement;
-      const rect = scope.getBoundingClientRect();
-      if (rect.bottom < -160 || rect.top > vh + 160) return;
-      const speed = parseFloat(el.dataset.parallaxRel) || 0;
-      const distance = rect.top + rect.height / 2 - vh / 2;
-      el.style.transform = `translate3d(0, ${(-distance * speed).toFixed(2)}px, 0)`;
-    });
-  };
-
-  const requestParallax = () => {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(updateParallax);
-  };
-
-  window.addEventListener("scroll", requestParallax, { passive: true });
-  window.addEventListener("resize", requestParallax);
-  updateParallax();
-
-  reduceMotion.addEventListener("change", (event) => {
-    if (event.matches) {
-      pageEls.concat(relEls).forEach((el) => {
-        el.style.transform = "";
-      });
-    } else {
-      requestParallax();
-    }
-  });
 })();
 
 // Password visibility toggle

@@ -16,14 +16,18 @@ class PromptDataTests(SimpleTestCase):
 
 
 class HomePageTests(SimpleTestCase):
-    def test_home_renders_page_with_initial_prompt(self):
+    def test_home_renders_header_hero_and_footer_only(self):
         response = self.client.get(reverse("home:home"))
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, "home/index.html")
-        self.assertTemplateUsed(response, "home/partials/prompt_card.html")
-        self.assertContains(response, 'id="prompt-card"')
+        self.assertTemplateNotUsed(response, "home/partials/prompt_card.html")
+        self.assertContains(response, 'class="hero-wordmark"')
+        self.assertContains(response, 'id="thought-cloud"')
         self.assertContains(response, "Say it out loud.")
-        self.assertContains(response, 'hx-get="/en/prompt/"')
+        self.assertContains(response, "انگلیسی، این بار با طعم ماجراجویی!")
+        self.assertContains(response, "<footer")
+        for removed in ('id="idea"', 'id="how"', 'id="practice"', 'id="prompt-card"'):
+            self.assertNotContains(response, removed)
 
     def test_home_header_cta_links_to_login(self):
         response = self.client.get(reverse("home:home"))
@@ -40,8 +44,8 @@ class HomePageTests(SimpleTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, '<html lang="fa" dir="rtl">')
         self.assertContains(response, "بلند بگو.")
-        self.assertContains(response, 'hx-get="/fa/prompt/"')
-        self.assertContains(response, "دارم یک تمرین تازه برات پیدا می‌کنم.")
+        self.assertContains(response, "انگلیسی، این بار با طعم ماجراجویی!")
+        self.assertNotContains(response, 'id="prompt-card"')
 
     def test_persian_prompt_fragment_excludes_current_prompt(self):
         response = self.client.get("/fa/prompt/", {"not": 1})
@@ -200,7 +204,7 @@ class PanelTests(TestCase):
             self.assertContains(response, f"home/img/{name}-960.webp")
         self.assertContains(response, 'x-data="panelTabs"')
         self.assertContains(response, 'role="tablist"')
-        self.assertContains(response, 'role="tab"', count=3)
+        self.assertContains(response, 'role="tab"', count=1)
         self.assertContains(response, 'role="tabpanel"', count=3)
         self.assertNotContains(response, "panel-practice")
         self.assertContains(response, f'action="{reverse("home:logout")}"')

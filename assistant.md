@@ -24,10 +24,11 @@ accounts and sessions; there is no app model, no JS framework, and no bundler fo
   `manage.py migrate` first). Login is `home/templates/home/login.html` + `home/forms.py::LoginForm`
   (username or email) wired through `LoginView`/`LogoutView` in `home/urls.py` under
   `/en/login/` and `/fa/login/`. The user panel is `/en/panel/` and `/fa/panel/`
-  (`views.panel`, `@login_required`, `home/templates/home/panel.html`): a sidebar with the signed-in
-  account and three room tabs (User information, Settings, Speaking) that switch the main screen
-  (Alpine `panelTabs`, `.panel-*` components). User information shows account details and the
-  `room-info` picture; Settings and Speaking show their placeholder pictures. Sign out is POST-only.
+  (`views.panel`, `@login_required`, `home/templates/home/panel.html`): a docked sidebar with one
+  room tab (Speaking) and an account chip at the bottom that opens a small popup (User information,
+  Settings) switching the main screen (Alpine `panelTabs`, `.panel-*` components). User information
+  shows account details and the `room-info` picture; Settings and Speaking show their placeholder
+  pictures. Sign out is POST-only.
   The home header's CTA links to the login page ("Try a warm-up") when anonymous or to the panel
   ("My panel") when logged in (`user`
   from the auth context processor). Sign out lives on the panel header. There is no signup or
@@ -44,6 +45,9 @@ accounts and sessions; there is no app model, no JS framework, and no bundler fo
   accents, serif italic kickers, footprint symbol `#dino-track`, hard offset shadows, grain overlay,
   light/dark themes plus permanent night islands (`.on-night`). Do not uppercase-track eyebrows,
   do not add endless CSS animations, and do not replace the design tokens with raw hex values.
+- Type roles: Vazirmatn is the body/UI font for every non-display text in both languages.
+  `font-display` is reserved for big headings and wordmarks only (Lalezar in Persian, Bricolage
+  Grotesque in English); Instrument Serif stays for English editorial italic/kickers.
 
 ## Commands
 
@@ -96,6 +100,6 @@ map. Key entry points:
 - `home/templates/home/index.html`, `home/templates/home/login.html`,
   `home/templates/home/panel.html`: the home page, sign-in page and user panel.
 - `home/static/home/css/input.css`: design tokens, components and keyframes (source of truth for styling).
-- `home/static/home/js/app.js`: Alpine `site` and `panelTabs` components, prompt HTMX feedback, reveals, parallax.
+- `home/static/home/js/app.js`: Alpine `site` and `panelTabs` components, prompt HTMX feedback, reveals, password toggle.
 - `locale/fa/LC_MESSAGES/`: Persian translation catalog (`.po` + `.mo`); `locale/` has its own `why.md`.
 - `design.md`: measured design system spec (tokens, contrast pairs, type, motion) from `antislop-pixel`.

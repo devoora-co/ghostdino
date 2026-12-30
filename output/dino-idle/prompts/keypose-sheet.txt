@@ -1,0 +1,30 @@
+You are redrawing ONE existing character in four different idle-animation poses. Use the provided baseline image as the exact visual identity source, not loose inspiration. Only change pose and animation timing. Preserve silhouette language, body-part count, face/eyes, markings, prop size, color palette, outline weight, and style. Do not redesign, simplify, beautify, add details, remove details, change proportions, or reinterpret the character.
+
+CHARACTER IDENTITY LOCK (must be identical in every cell):
+- GhostDino, a chubby cute ghost-dinosaur mascot floating in mid-air with no feet or legs, front three-quarter view facing slightly toward screen-right, soft storybook watercolor/gouache children's-book illustration with hand-painted paper texture and thin warm-brown outlines.
+- Body: cream-white plush textured body; large round head blending into a pear-shaped body; the lower body flows into a wispy curled ghost tail toward screen-left and bottom with soft spiral curls.
+- Head: two small rounded tan horns on top of the head; a row of green pod/leaf-shaped dorsal spikes running down the screen-left edge of the head and back to the tail; large round purple eyes with white highlights; small round red eyeglasses resting on the nose; rosy pink cheek blush; open happy smiling mouth with dark-red interior and pink tongue.
+- Neck: coral-red bow tie.
+- Arms: two short stubby cream-white arms with rounded mitten hands.
+- Props: the screen-left hand holds a small wooden-framed black chalkboard in front of the belly (dark charcoal slate, small white chalk stick); the screen-right hand holds a slim brown wooden pointer stick angled up toward the upper-right with a round knob tip.
+- SIGNATURE FACE LOCK (critical, copy the baseline exactly): the red eyeglasses are LARGE thin round red wire rims — two big circular rims that each completely surround one whole purple eye, with a small red bridge over the nose and clear lenses. Do NOT shrink the glasses into tiny rings sitting only on the nose; do NOT remove or move them off the eyes. Keep the exact big-eyed face layout, tan horn positions, pink cheek ovals, small brown nose dot, open smiling mouth and tongue from the baseline.
+- Keep exactly 2 horns, 2 eyes, 1 pair of large round red glasses, 2 arms, 1 bow tie, 1 chalkboard, 1 chalk stick, 1 pointer, the same row of about 11 green dorsal pods running from the top of the head down to the tail, and the same multi-curl ghost tail. No extra props, no missing props.
+- Accessory proportions follow the baseline: the bow tie sits centered under the chin; the chalkboard is a vertical wooden-framed slate covering the belly; the pointer is a thin straight wooden stick about as tall as the head with a round knob at the tip.
+
+PROP AND TOPOLOGY LOCKS (screen-space, every cell):
+- coordinateSpace: screen-space.
+- The chalkboard is ALWAYS held by the screen-left hand. The pointer is ALWAYS held by the screen-right hand. The hands never swap, and each arm stays attached to its original shoulder.
+- The green dorsal spikes stay on the screen-left edge behind the body. The ghost tail stays bottom-left and stays attached to the body.
+
+SHEET LAYOUT:
+- A square image containing exactly four separate full-body sprites arranged in a 2x2 grid, one pose per cell, read left-to-right then top-to-bottom: top-left cell = pose 02, top-right cell = pose 05, bottom-left cell = pose 08, bottom-right cell = pose 11.
+- Background is flat solid pure cyan #00FFFF everywhere: around every sprite and in wide gutters between cells. NO shadows, NO floor, NO glow, NO effects, NO text, NO labels, NO borders, NO grid lines, NO frame lines, NO watermarks. Every sprite has complete clean edges: horns, pointer knob, chalkboard, and tail curl fully inside its own cell with a wide cyan gutter around it. No sprite touches or overlaps another cell.
+- Every cell shows the COMPLETE character, identical apparent character size, same vertical position and bottom baseline, same horizontal center. Do not scale the character differently between cells.
+
+IDLE TIMING (subtle breathing loop, about 5% height variation, eyes open, happy open mouth unchanged):
+- Cell 1 top-left, key pose 02 — settle/down beat: whole body gently compresses about 5% vertically and lowers slightly, head dips a touch, shoulders relax, arms and both props sink with the body, ghost tail curl tightens and droops slightly. Legal idle settle pose.
+- Cell 2 top-right, key pose 05 — rise/inhale beat: body gently stretches about 5% taller and lifts slightly, head lifts, shoulders rise, the screen-right hand raises the pointer a touch, ghost tail extends and lifts slightly.
+- Cell 3 bottom-left, key pose 08 — settle/sway beat: body sinks softly again with a very slight sway toward screen-right, head tilts a touch, pointer dips gently, chalkboard stays in front of the belly, ghost tail curl shifts slightly with the sway.
+- Cell 4 bottom-right, key pose 11 — neutral return: almost the original baseline pose with a tiny upward rebound toward neutral before the loop returns to the start; all props near baseline positions, gentle settle of dorsal pods and tail.
+
+These are four gentle idle breathing poses of the SAME character in the SAME art style. Do not turn it into walking, gesturing, winking, or a new character.

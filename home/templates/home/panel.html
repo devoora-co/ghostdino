@@ -19,8 +19,8 @@
   <link rel="preload" href="{% static 'home/fonts/vazirmatn-arabic-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'home/fonts/lalezar-arabic.woff2' %}" as="font" type="font/woff2" crossorigin>
   {% else %}
+  <link rel="preload" href="{% static 'home/fonts/vazirmatn-arabic-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'home/fonts/bricolage-grotesque-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{% static 'home/fonts/dm-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
   {% endif %}
 
   <script>
@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="{% static 'home/css/site.css' %}">
 </head>
 
-<body class="bg-bg font-sans text-ink antialiased" x-data="site">
+<body class="panel-page bg-bg font-sans text-ink antialiased" x-data="site">
   <svg class="absolute size-0 overflow-hidden" aria-hidden="true" focusable="false">
     <symbol id="dino-track" viewBox="0 0 24 24">
       <ellipse cx="5.4" cy="8.2" rx="2" ry="3.2" transform="rotate(-27 5.4 8.2)"/>
@@ -66,9 +66,9 @@
 
       <div class="flex items-center gap-1.5 sm:gap-2.5">
         {% if LANGUAGE_CODE == "fa" %}
-        <a href="{% language 'en' %}{% url 'home:panel' %}{% endlanguage %}" lang="en" hreflang="en" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-display text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to English' %}">EN</a>
+        <a href="{% language 'en' %}{% url 'home:panel' %}{% endlanguage %}" lang="en" hreflang="en" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-sans text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to English' %}">EN</a>
         {% else %}
-        <a href="{% language 'fa' %}{% url 'home:panel' %}{% endlanguage %}" lang="fa" hreflang="fa" dir="rtl" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-display text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to Persian' %}">فا</a>
+        <a href="{% language 'fa' %}{% url 'home:panel' %}{% endlanguage %}" lang="fa" hreflang="fa" dir="rtl" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-sans text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to Persian' %}">فا</a>
         {% endif %}
         {% include "home/partials/theme_toggle.html" with classes="size-11 rounded-full border border-line bg-card/70 text-ink hover:border-ink hover:bg-lime hover:text-night" %}
         <form method="post" action="{% url 'home:logout' %}">
@@ -89,55 +89,12 @@
     </div>
 
     <div class="wrap relative py-10 sm:py-14 lg:py-16">
-      <p class="kicker">{% translate "Your corner" %}</p>
-      <h1 class="login-title mt-4 font-display text-[clamp(2.3rem,9vw,3.2rem)] font-extrabold tracking-[-0.04em] lg:text-[clamp(2.9rem,4.6vw,4.2rem)]">
-        {% blocktranslate %}Pick a <em>room</em>.{% endblocktranslate %}
-      </h1>
-      <p class="mt-5 max-w-[34rem] text-[1.02rem] leading-[1.72] text-ink-2 sm:text-[1.08rem]">
-        {% blocktranslate %}This is your corner of GhostDino. Choose a room from the list; each room is a placeholder for now, with a picture of what is coming.{% endblocktranslate %}
-      </p>
-
       <div class="panel-shell mt-8 sm:mt-10" x-data="panelTabs">
         <aside class="panel-side" aria-label="{% translate 'Your rooms' %}">
-          <div class="panel-who">
-            <span class="panel-avatar" aria-hidden="true">{{ user.username|first|upper }}</span>
-            <div class="min-w-0">
-              <p class="panel-who-label">{% translate "Signed in as" %}</p>
-              <p class="panel-who-name">{{ user.username }}</p>
-              <p class="panel-who-mail">{{ user.email|default:no_email }}</p>
-            </div>
-          </div>
-
           <div class="panel-tabs" role="tablist" aria-orientation="vertical" aria-label="{% translate 'Rooms' %}">
             <button
-              type="button" role="tab" id="tab-info" class="panel-tab"
-              aria-selected="true" tabindex="0" aria-controls="panel-info"
-              :class="active === 'info' ? 'is-active' : ''"
-              :aria-selected="active === 'info' ? 'true' : 'false'"
-              :tabindex="active === 'info' ? 0 : -1"
-              @click="select('info')" @keydown="onKey($event)"
-            >
-              <span class="room-icon room-icon-lime" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.6-3.5 3.6-5.5 7.5-5.5s6.9 2 7.5 5.5"/></svg>
-              </span>
-              <span class="panel-tab-title">{% translate "User information" %}</span>
-            </button>
-            <button
-              type="button" role="tab" id="tab-settings" class="panel-tab"
-              aria-selected="false" tabindex="-1" aria-controls="panel-settings"
-              :class="active === 'settings' ? 'is-active' : ''"
-              :aria-selected="active === 'settings' ? 'true' : 'false'"
-              :tabindex="active === 'settings' ? 0 : -1"
-              @click="select('settings')" @keydown="onKey($event)"
-            >
-              <span class="room-icon room-icon-coral" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
-              </span>
-              <span class="panel-tab-title">{% translate "Settings" %}</span>
-            </button>
-            <button
               type="button" role="tab" id="tab-speaking" class="panel-tab"
-              aria-selected="false" tabindex="-1" aria-controls="panel-speaking"
+              aria-selected="true" tabindex="0" aria-controls="panel-speaking"
               :class="active === 'speaking' ? 'is-active' : ''"
               :aria-selected="active === 'speaking' ? 'true' : 'false'"
               :tabindex="active === 'speaking' ? 0 : -1"
@@ -150,13 +107,43 @@
             </button>
           </div>
 
-          <p class="panel-note">{% translate "More rooms are hatching: writing, and a few others." %}</p>
+          <div class="panel-account" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="open = false; $refs.trigger.focus()">
+            <button
+              type="button" class="panel-who" x-ref="trigger"
+              aria-haspopup="menu" aria-controls="panel-account-menu" aria-expanded="false"
+              :aria-expanded="open ? 'true' : 'false'"
+              @click="open = !open"
+            >
+              <span class="panel-avatar" aria-hidden="true">{{ user.username|first|upper }}</span>
+              <span class="block min-w-0 flex-1 text-start">
+                <span class="panel-who-label block">{% translate "Signed in as" %}</span>
+                <span class="panel-who-name block">{{ user.username }}</span>
+                <span class="panel-who-mail block">{{ user.email|default:no_email }}</span>
+              </span>
+              <svg class="panel-who-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <div class="panel-menu" id="panel-account-menu" role="menu" aria-orientation="vertical" aria-label="{% translate 'Rooms' %}" x-show="open" x-cloak>
+              <button type="button" role="menuitem" class="panel-menu-item" @click="select('info'); open = false; $refs.trigger.focus()">
+                <span class="room-icon room-icon-lime" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.6-3.5 3.6-5.5 7.5-5.5s6.9 2 7.5 5.5"/></svg>
+                </span>
+                <span>{% translate "User information" %}</span>
+              </button>
+              <button type="button" role="menuitem" class="panel-menu-item" @click="select('settings'); open = false; $refs.trigger.focus()">
+                <span class="room-icon room-icon-coral" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+                </span>
+                <span>{% translate "Settings" %}</span>
+              </button>
+            </div>
+          </div>
         </aside>
 
         <section class="panel-main" aria-label="{% translate 'Room' %}">
           <span class="tape" aria-hidden="true"></span>
 
-          <div class="panel-room" id="panel-info" role="tabpanel" aria-labelledby="tab-info" tabindex="0" :hidden="active !== 'info'">
+          <div class="panel-room" id="panel-info" role="tabpanel" tabindex="0" hidden :hidden="active !== 'info'">
             <header class="panel-room-head">
               <span class="micro-tag">{% translate "Your account" %}</span>
               <h2 class="panel-room-title">{% translate "User information" %}</h2>
@@ -191,7 +178,7 @@
             </div>
           </div>
 
-          <div class="panel-room" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" tabindex="0" hidden :hidden="active !== 'settings'">
+          <div class="panel-room" id="panel-settings" role="tabpanel" tabindex="0" hidden :hidden="active !== 'settings'">
             <header class="panel-room-head">
               <span class="micro-tag">{% translate "Preview" %}</span>
               <h2 class="panel-room-title">{% translate "Settings" %}</h2>
@@ -210,7 +197,7 @@
             </figure>
           </div>
 
-          <div class="panel-room" id="panel-speaking" role="tabpanel" aria-labelledby="tab-speaking" tabindex="0" hidden :hidden="active !== 'speaking'">
+          <div class="panel-room" id="panel-speaking" role="tabpanel" aria-labelledby="tab-speaking" tabindex="0" :hidden="active !== 'speaking'">
             <header class="panel-room-head">
               <span class="micro-tag">{% translate "Preview" %}</span>
               <h2 class="panel-room-title">{% translate "Speaking" %}</h2>
@@ -236,7 +223,7 @@
   <footer class="on-night bg-night text-ink">
     <div class="wrap flex flex-col gap-2 border-t border-ink/15 py-5 text-[0.84rem] text-ink-2 sm:flex-row sm:items-center sm:justify-between">
       <p>{% blocktranslate with year=current_year %}© {{ year }} GhostDino. Made for people with something to say.{% endblocktranslate %}</p>
-      <a href="{% url 'home:home' %}" class="footer-link gap-1.5 font-display text-[0.85rem] font-semibold text-ink">
+      <a href="{% url 'home:home' %}" class="footer-link gap-1.5 font-sans text-[0.85rem] font-semibold text-ink">
         {% translate "Back to the home page" %}
         <svg class="arrow-slide size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>

@@ -22,25 +22,25 @@ machine, pick another one: `python manage.py runserver 8123`.
 
 ## What is on the page
 
-- **Header** with anchors to the three real sections, a light/dark switch, and a mobile menu.
-- **Bilingual English / Persian** with full RTL layout and self-hosted Persian fonts (Vazirmatn and
-  Lalezar).
-- **Hero** with the GhostDino artwork, layered parallax, and entrance choreography.
-- **What is GhostDino?** (`#idea`), including a sample practice session (`#how`) and a warm-up
-  prompt booth (`#practice`).
+- **Header** with the language switcher, a light/dark switch, the sign-in/panel CTA, and a mobile menu.
+- **Bilingual English / Persian** with full RTL layout and self-hosted fonts: Vazirmatn for all
+  body/UI text, with Lalezar (Persian) and Bricolage Grotesque (English) for big headings only.
+- **Hero** with a giant GhostDino wordmark, the Dino explorer cutout peeking in from the left and then the right (mirrored) before gliding smoothly into place in front and gently breathing, with an inverted-colour SVG thinking cloud above his head (“Look who’s there.” → “What a great day to start.” → “Hooray! We’re gonna start a journey together.”), the Persian subtitle “انگلیسی، این بار با طعم ماجراجویی!”, and one call to action.
+- **Only the header, hero, and footer** are rendered on the homepage; the old body sections are gone.
 - **Footer** with the final call to action and the oversized wordmark.
 - **Light and dark themes** that follow the operating system on first visit, then remember the
   visitor's choice in `localStorage`.
-- **Warm-up prompt booth**: pressing *Deal me another* fetches a fresh prompt through HTMX from
-  `GET /<lang>/prompt/?not=<current id>`, with loading, error, and no-immediate-repeat handling.
+- **Warm-up prompt endpoint**: `GET /<lang>/prompt/?not=<current id>` still returns a prompt fragment
+  with no-immediate-repeat handling; the homepage no longer renders the booth.
 - **Sign-in page** (`/en/login/`, `/fa/login/`): split storybook layout with a Dino illustration,
   username-or-email login, show/hide password, both themes, and Persian RTL. Logout is POST-only at
   `/<lang>/logout/`.
-- **User panel** (`/en/panel/`, `/fa/panel/`): login required; a sidebar with the signed-in account
-  and three room tabs (User information, Settings, Speaking). The main screen switches to the
-  selected tab: account details plus a generated picture for User information, and a generated
-  placeholder picture for Settings and Speaking. The header has a POST-only sign out button, and the
-  header CTA becomes "My panel" when logged in.
+- **User panel** (`/en/panel/`, `/fa/panel/`): login required; a docked sidebar (right in Persian,
+  left in English) with one room tab (Speaking) and an account chip at the bottom. Clicking the chip
+  opens a small popup with User information and Settings, which switch the main screen: account
+  details plus a generated picture for User information, and a generated placeholder picture for
+  Settings and Speaking. The header has a POST-only sign out button, and the header CTA becomes
+  "My panel" when logged in.
 - **Admin** (`/admin/`): Django admin themed with django-unfold: GhostDino header, logo and
   favicon, warm cream/ink and lime palette, sidebar shortcuts to Users, Groups and the home page,
   and the login illustration. Staff/superuser accounts only.
@@ -67,7 +67,7 @@ home/
   static/home/
     css/input.css           Tailwind source + design tokens and components
     css/site.css            Compiled stylesheet (generated)
-    js/app.js               Theme state, mobile menu, scroll reveal, parallax, HTMX feedback, panel tabs
+    js/app.js               Theme state, mobile menu, scroll reveal, password toggle, HTMX feedback, panel tabs
     js/vendor/              Self-hosted htmx and Alpine.js
     fonts/                  Self-hosted Bricolage Grotesque, DM Sans, Instrument Serif,
                             Vazirmatn, Lalezar
@@ -102,8 +102,8 @@ blocks of that file.
   (or `python manage.py shell`). Django admin is at `/admin/`; signup and password reset are not
   wired up yet. The admin is themed with `django-unfold` (configured in the `UNFOLD` block of
   `ghostdino/settings.py`).
-- The prompt booth is the only live interaction on the page. The sample chat is illustrative, and
-  the copy in the prompt panel says the full practice room is still hatching.
+- The homepage is now a landing shell (header, hero, footer). The prompt endpoint and its partial
+  remain in the codebase for when the body sections return.
 - For deployment, set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, `DJANGO_ALLOWED_HOSTS` and
   `DJANGO_CSRF_TRUSTED_ORIGINS` (comma-separated origins when serving over HTTPS behind a reverse
   proxy), then run `python manage.py collectstatic`.

@@ -9,3 +9,5 @@ dsh-image-gen/
 .env
 *.sqlite3
 _vps.py
+
+.tmp_img2mo/

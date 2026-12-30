@@ -1,11 +1,11 @@
 {% load i18n %}
 <div class="prompt-enter" data-prompt-id="{{ prompt.id }}">
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <span class="inline-flex items-center gap-2 rounded-full border-2 border-night bg-lime px-3.5 py-1.5 font-display text-[0.72rem] font-bold text-night">
+    <span class="inline-flex items-center gap-2 rounded-full border-2 border-night bg-lime px-3.5 py-1.5 font-sans text-[0.72rem] font-bold text-night">
       <svg class="size-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
       {{ prompt.kind }}
     </span>
-    <span class="font-display text-xs font-semibold text-night/65">
+    <span class="font-sans text-xs font-semibold text-night/65">
       {% blocktranslate with id=prompt.id total=prompt_count %}Prompt {{ id }} of {{ total }}{% endblocktranslate %}
     </span>
   </div>
@@ -16,7 +16,7 @@
 
   <div class="mt-6 flex flex-1 flex-col">
     <div class="mt-auto flex flex-col gap-2.5 border-t-2 border-dashed border-night/20 pt-5 sm:flex-row sm:items-start sm:gap-4">
-      <span class="inline-flex w-fit shrink-0 items-center rounded-full bg-coral px-3 py-1 font-display text-[0.72rem] font-bold text-night">
+      <span class="inline-flex w-fit shrink-0 items-center rounded-full bg-coral px-3 py-1 font-sans text-[0.72rem] font-bold text-night">
         {% translate "Dino’s nudge" %}
       </span>
       <p lang="en" dir="ltr" class="font-sans text-[0.95rem] leading-relaxed text-night/80">{{ prompt.tip }}</p>
