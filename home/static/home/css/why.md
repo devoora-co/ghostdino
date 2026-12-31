@@ -37,3 +37,7 @@ grid with column layout and compact icons (plus a `max-width: 359px` tweak shrin
 columns from 640px), `.account-list`/`.account-row`/`dt`/`dd`, `.panel-picture` (margins, radius
 1.5rem, 2px ink border, coral hard shadow), `.panel-picture-info` (lime hard shadow, 17rem cap) and
 `.panel-caption` (serif italic, `ink-2`).
+
+Contact page extras: `.form-success` (flex row with 2px ink border, 1rem radius, 24% lime tint over the
+card fill, ink text, and a 1.15rem check icon) is the success banner shown after a saved contact
+message; the form reuses `.field-input`, `.btn`, `.tape`, `.bubble` and the login footer/theme styles.

@@ -1081,6 +1081,27 @@ body::before {
     margin-top: 0.15rem;
   }
 
+  .form-success {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--ink);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--brand-lime) 24%, var(--card));
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .form-success svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: none;
+    margin-top: 0.15rem;
+  }
+
   .room-icon {
     display: inline-flex;
     width: 3rem;
