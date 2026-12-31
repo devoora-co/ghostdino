@@ -29,6 +29,11 @@ def home(request):
     )
 
 
+@require_GET
+def about(request):
+    return render(request, "home/about.html")
+
+
 @login_required
 def panel(request):
     return render(request, "home/panel.html")

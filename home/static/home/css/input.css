@@ -250,6 +250,15 @@ body::before {
   }
 }
 
+@keyframes dinoBreathFrames {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
 @keyframes heroThoughtLeft {
   0% {
     opacity: 0;
@@ -513,6 +522,68 @@ body::before {
 
   .hero-arch-frame {
     animation: archIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+
+  .dino-breath-frames {
+    aspect-ratio: 219 / 256;
+    background-image: url("../img/dino-idle-sheet.webp");
+    background-position: 0% 0;
+    background-repeat: no-repeat;
+    background-size: 1300% 100%;
+    animation: dinoBreathFrames 1.625s steps(13, jump-none) infinite;
+  }
+
+  .dino-breath-controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.9rem;
+  }
+
+  .dino-breath-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink-2);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+
+  .dino-breath-toggle:hover {
+    border-color: var(--ink);
+    background: var(--brand-lime);
+    color: var(--brand-night);
+  }
+
+  .dino-breath-toggle svg {
+    width: 0.85rem;
+    height: 0.85rem;
+    flex: none;
+  }
+
+  .dino-breath-toggle .dino-breath-play,
+  .dino-breath-is-paused .dino-breath-toggle .dino-breath-pause {
+    display: none;
+  }
+
+  .dino-breath-is-paused .dino-breath-toggle .dino-breath-play {
+    display: block;
+  }
+
+  .dino-breath-is-paused .dino-breath-frames {
+    animation-play-state: paused;
   }
 
   .hero-disc {
@@ -1603,6 +1674,17 @@ h3:lang(fa) {
     opacity: 1 !important;
     transform: none !important;
     translate: none !important;
+  }
+
+  .dino-breath-frames {
+    animation: none !important;
+    background-position: 0% 0 !important;
+  }
+
+  .dino-breath-force:not(.dino-breath-is-paused) .dino-breath-frames {
+    animation: dinoBreathFrames 1.625s steps(13, jump-none) infinite !important;
+    animation-duration: 1.625s !important;
+    animation-iteration-count: infinite !important;
   }
 
 }

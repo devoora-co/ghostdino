@@ -146,6 +146,50 @@ document.addEventListener("alpine:init", () => {
 
 })();
 
+// Breathing Dino: remembers the visitor's pause choice and follows reduced-motion.
+(() => {
+  const figure = document.querySelector("[data-breath]");
+  if (!figure) return;
+  const button = figure.querySelector("[data-breath-toggle]");
+  if (!button) return;
+  const label = button.querySelector("[data-breath-label]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const KEY = "ghostdino-breath-paused";
+
+  const setPaused = (paused) => {
+    figure.classList.toggle("dino-breath-is-paused", paused);
+    figure.classList.toggle("dino-breath-force", !paused);
+    button.setAttribute("aria-pressed", String(paused));
+    const text = paused ? button.dataset.playLabel : button.dataset.pauseLabel;
+    if (label) label.textContent = text;
+    button.setAttribute("aria-label", text);
+    button.title = text;
+  };
+
+  let stored = null;
+  try {
+    stored = localStorage.getItem(KEY);
+  } catch (error) {}
+
+  setPaused(reduceMotion.matches || stored === "1");
+
+  button.addEventListener("click", () => {
+    const paused = !figure.classList.contains("dino-breath-is-paused");
+    setPaused(paused);
+    try {
+      localStorage.setItem(KEY, paused ? "1" : "0");
+    } catch (error) {}
+  });
+
+  reduceMotion.addEventListener("change", (event) => {
+    if (!event.matches) return;
+    setPaused(true);
+    try {
+      localStorage.setItem(KEY, "1");
+    } catch (error) {}
+  });
+})();
+
 // Password visibility toggle
 (() => {
   document.querySelectorAll("[data-password-toggle]").forEach((button) => {

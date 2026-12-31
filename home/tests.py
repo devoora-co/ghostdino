@@ -223,6 +223,50 @@ class PanelTests(TestCase):
         self.assertNotContains(response, "Your account")
 
 
+class AboutPageTests(SimpleTestCase):
+    def setUp(self):
+        translation.activate("en")
+        self.addCleanup(translation.deactivate_all)
+
+    def test_about_page_renders_story_breathing_dino_and_controls(self):
+        response = self.client.get("/en/about/")
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "home/about.html")
+        self.assertContains(response, "You already know more English than you")
+        self.assertContains(response, "How it works")
+        self.assertContains(response, "Why a ghost dinosaur?")
+        self.assertContains(response, "House rules")
+        self.assertContains(response, "Hi! I’m Dino.")
+        self.assertContains(response, 'class="dino-breath-frames relative z-10')
+        self.assertContains(response, "data-breath-toggle")
+        self.assertContains(response, 'aria-pressed="false"')
+        self.assertContains(response, "Pause the breathing")
+        self.assertContains(response, 'href="/fa/about/"')
+        self.assertContains(response, '<html lang="en" dir="ltr">')
+
+    def test_about_page_uses_dino_idle_asset_with_alt_text(self):
+        response = self.client.get("/en/about/")
+        self.assertContains(response, 'role="img"')
+        self.assertContains(response, "Dino, a cheerful ghost dinosaur with red glasses")
+        self.assertContains(response, "data-pause-label")
+        self.assertContains(response, "data-play-label")
+
+    def test_persian_about_renders_rtl_translated_page(self):
+        response = self.client.get("/fa/about/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '<html lang="fa" dir="rtl">')
+        self.assertContains(response, "سلام! من دینو هستم.")
+        self.assertContains(response, "چطور کار می‌کند")
+        self.assertContains(response, "قرارهای ما")
+        self.assertContains(response, "توقف نفس‌کشیدن")
+        self.assertNotContains(response, "Pause the breathing")
+        self.assertContains(response, 'href="/en/about/"')
+
+    def test_about_page_only_accepts_get(self):
+        response = self.client.put(reverse("home:about"))
+        self.assertEqual(response.status_code, 405)
+
+
 class AdminAccessTests(TestCase):
     def test_admin_login_page_renders(self):
         response = self.client.get("/admin/login/")
