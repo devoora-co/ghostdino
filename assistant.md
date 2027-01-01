@@ -4,11 +4,12 @@ Read this file, then the `why.md` in the folder you are touching, before changin
 
 ## Project in one breath
 
-GhostDino is the landing page, sign-in page and user panel for an AI English speaking teacher named
-**Dino** (formerly Boo). Django 6.1 renders the home page, the login page, the user panel, the themed
-admin, and an HTMX prompt fragment. Alpine.js handles theme, mobile menu and scroll state. Tailwind CSS v4 compiles
+GhostDino is the landing page, sign-in page, user panel and contact page for an AI English speaking teacher named
+**Dino** (formerly Boo). Django 6.1 renders the home page, the login page, the user panel, the contact
+page, the themed admin, and an HTMX prompt fragment. Alpine.js handles theme, mobile menu and scroll state. Tailwind CSS v4 compiles
 `home/static/home/css/input.css` to the committed `site.css`. A small SQLite database stores Django
-accounts and sessions; there is no app model, no JS framework, and no bundler for JS.
+accounts, sessions and contact messages (`home.models.ContactMessage`); there is no JS framework and no
+bundler for JS.
 
 ## Stack and hard constraints
 
@@ -33,6 +34,11 @@ accounts and sessions; there is no app model, no JS framework, and no bundler fo
   ("My panel") when logged in (`user`
   from the auth context processor). Sign out lives on the panel header. There is no signup or
   password reset yet; create accounts with `manage.py createsuperuser` or the shell.
+- The contact page is `/en/contact/` and `/fa/contact/` (`views.contact`,
+  `home/templates/home/contact.html`, `home/forms.py::ContactForm`): name, email, optional phone and
+  message are validated and saved as `ContactMessage`; a translated success message is shown after
+  the redirect, and rows are searchable in the admin (`home/admin.py::ContactMessageAdmin`). Run
+  `manage.py migrate` after pulling (migration `home/migrations/0001_initial.py`).
 - Django admin (`/admin/`, staff/superuser only) is themed with `django-unfold`: `"unfold"` must
   stay first in `INSTALLED_APPS`; branding, colors, sidebar and login image live in the `UNFOLD`
   dict at the bottom of `ghostdino/settings.py` (sidebar links are plain paths, Home has
@@ -98,7 +104,8 @@ map. Key entry points:
 - `home/urls.py`, `home/views.py`, `home/prompts.py`, `home/forms.py`: routes, page + HTMX fragment,
   prompt data, login form.
 - `home/templates/home/index.html`, `home/templates/home/login.html`,
-  `home/templates/home/panel.html`: the home page, sign-in page and user panel.
+  `home/templates/home/panel.html`, `home/templates/home/contact.html`: the home page, sign-in page,
+  user panel and contact page.
 - `home/static/home/css/input.css`: design tokens, components and keyframes (source of truth for styling).
 - `home/static/home/js/app.js`: Alpine `site` and `panelTabs` components, prompt HTMX feedback, reveals, password toggle.
 - `locale/fa/LC_MESSAGES/`: Persian translation catalog (`.po` + `.mo`); `locale/` has its own `why.md`.
