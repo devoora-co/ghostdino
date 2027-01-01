@@ -592,3 +592,32 @@ msgid ""
 msgstr ""
 "دینو، دایناسور شبح‌وار شاد و ماجراجویی است که کلاه سافاری و کوله‌پشتی به تن "
 "دارد و نقشهٔ تاشده و قطب‌نما در دست گرفته است."
+
+msgid "About"
+msgstr "درباره ما"
+
+msgid ""
+"Meet GhostDino: a patient ghost dinosaur who helps you speak English out "
+"loud, with gentle nudges and no red pen."
+msgstr ""
+"با GhostDino آشنا شو: دایناسور شبح‌واری صبور که کمکت می‌کند انگلیسی را بلند "
+"و با آرامش حرف بزنی؛ بی‌خودکار قرمز."
+
+msgid "Pause the breathing"
+msgstr "توقف نفس‌کشیدن"
+
+msgid "Let Dino breathe"
+msgstr "بگذار دینو نفس بکشد"
+
+msgid ""
+"Dino, a cheerful ghost dinosaur with red glasses and a red bow tie, pointing"
+" at a chalkboard with a pointer."
+msgstr ""
+"دینو، دایناسور شبح‌وار شادی که عینک و پاپیون قرمز دارد و با چوب اشاره به یک "
+"تخته‌سیاه اشاره می‌کند."
+
+msgid "“I goed to Lisbon.”"
+msgstr "«من به لیسبون رفتم.»"
+
+msgid "“You went to Lisbon!”"
+msgstr "«تو به لیسبون رفتی!»"
