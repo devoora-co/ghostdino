@@ -1,11 +1,13 @@
 import secrets
 
 from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
-from django.utils.translation import get_language_from_request
-from django.views.decorators.http import require_GET
+from django.utils.translation import get_language_from_request, gettext
+from django.views.decorators.http import require_GET, require_http_methods
 
+from .forms import ContactForm
 from .prompts import PROMPTS
 
 
@@ -37,6 +39,22 @@ def about(request):
 @login_required
 def panel(request):
     return render(request, "home/panel.html")
+
+
+@require_http_methods(["GET", "POST"])
+def contact(request):
+    if request.method == "POST":
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                gettext("Thanks! Your message is with us. We’ll reply by email."),
+            )
+            return redirect("home:contact")
+    else:
+        form = ContactForm()
+    return render(request, "home/contact.html", {"form": form})
 
 
 @require_GET

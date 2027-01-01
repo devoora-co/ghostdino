@@ -3,6 +3,7 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 from django.utils import translation
 
+from .models import ContactMessage
 from .prompts import PROMPTS
 
 
@@ -280,3 +281,90 @@ class AdminAccessTests(TestCase):
         response = self.client.get("/admin/")
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "GhostDino")
+
+
+class ContactPageTests(TestCase):
+    def setUp(self):
+        translation.activate("en")
+        self.addCleanup(translation.deactivate_all)
+
+    def test_contact_page_renders_form_with_csrf(self):
+        response = self.client.get("/en/contact/")
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "home/contact.html")
+        self.assertContains(response, 'action="/en/contact/"')
+        self.assertContains(response, "csrfmiddlewaretoken")
+        self.assertContains(response, 'name="name"')
+        self.assertContains(response, 'name="email"')
+        self.assertContains(response, 'name="phone"')
+        self.assertContains(response, 'name="message"')
+        self.assertContains(response, "Send message")
+        self.assertContains(response, "Ask me anything.")
+
+    def test_contact_page_renders_persian_rtl(self):
+        response = self.client.get("/fa/contact/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '<html lang="fa" dir="rtl">')
+        self.assertContains(response, "سلام کن")
+        self.assertContains(response, "پیام بفرست")
+        self.assertContains(response, "ارسال پیام")
+        self.assertContains(response, "هر سؤالی داری بپرس!")
+        self.assertNotContains(response, "Send a message")
+
+    def test_valid_contact_message_is_saved_and_confirms(self):
+        response = self.client.post(
+            "/en/contact/",
+            {
+                "name": "Dino Fan",
+                "email": "dino.fan@example.com",
+                "phone": "+98 912 000 0000",
+                "message": "I would love to try the speaking room.",
+            },
+        )
+        self.assertRedirects(
+            response, "/en/contact/", fetch_redirect_response=False
+        )
+        self.assertEqual(ContactMessage.objects.count(), 1)
+        message = ContactMessage.objects.get()
+        self.assertEqual(message.name, "Dino Fan")
+        self.assertEqual(message.email, "dino.fan@example.com")
+        self.assertEqual(message.phone, "+98 912 000 0000")
+        self.assertEqual(message.message, "I would love to try the speaking room.")
+
+    def test_phone_is_optional(self):
+        response = self.client.post(
+            "/en/contact/",
+            {
+                "name": "Shy Visitor",
+                "email": "shy@example.com",
+                "phone": "",
+                "message": "Just saying hi.",
+            },
+        )
+        self.assertRedirects(
+            response, "/en/contact/", fetch_redirect_response=False
+        )
+        self.assertEqual(ContactMessage.objects.count(), 1)
+        self.assertEqual(ContactMessage.objects.get().phone, "")
+
+    def test_invalid_email_and_phone_show_errors(self):
+        response = self.client.post(
+            "/en/contact/",
+            {
+                "name": "Dino Fan",
+                "email": "not-an-email",
+                "phone": "abc",
+                "message": "Hello!",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'aria-invalid="true"', count=2)
+        self.assertContains(
+            response,
+            "Enter a valid phone number (digits, spaces, +, - and parentheses).",
+        )
+        self.assertEqual(ContactMessage.objects.count(), 0)
+
+    def test_contact_page_only_accepts_get_or_post(self):
+        response = self.client.put(reverse("home:contact"))
+        self.assertEqual(response.status_code, 405)
