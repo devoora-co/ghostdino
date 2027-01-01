@@ -1,0 +1,255 @@
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+{% now "Y" as current_year %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'fa' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% translate "Contact" %} · GhostDino</title>
+  <meta name="description" content="{% translate "Questions about GhostDino, a bug to report or an idea to share? Send a note and we’ll reply by email." %}">
+  <meta name="theme-color" content="#f4eedf">
+
+  <link rel="icon" href="{% static 'home/img/favicon.ico' %}" sizes="any">
+  <link rel="icon" type="image/png" href="{% static 'home/img/favicon-64.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'home/img/apple-touch-icon.png' %}">
+
+  {% if LANGUAGE_CODE == "fa" %}
+  <link rel="preload" href="{% static 'home/fonts/vazirmatn-arabic-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'home/fonts/lalezar-arabic.woff2' %}" as="font" type="font/woff2" crossorigin>
+  {% else %}
+  <link rel="preload" href="{% static 'home/fonts/vazirmatn-arabic-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'home/fonts/bricolage-grotesque-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  {% endif %}
+
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var stored = localStorage.getItem("ghostdino-theme");
+        if (stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (error) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="{% static 'home/css/site.css' %}">
+</head>
+
+<body class="bg-bg font-sans text-ink antialiased" x-data="site">
+  <svg class="absolute size-0 overflow-hidden" aria-hidden="true" focusable="false">
+    <symbol id="dino-track" viewBox="0 0 24 24">
+      <ellipse cx="5.4" cy="8.2" rx="2" ry="3.2" transform="rotate(-27 5.4 8.2)"/>
+      <ellipse cx="12" cy="5.2" rx="2" ry="3.5"/>
+      <ellipse cx="18.6" cy="8.2" rx="2" ry="3.2" transform="rotate(27 18.6 8.2)"/>
+      <path d="M12 11.6c3.7 0 6.4 2.7 6.4 5.8 0 2.8-2.8 4.4-6.4 4.4s-6.4-1.6-6.4-4.4c0-3.1 2.7-5.8 6.4-5.8Z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
+
+  <header class="relative z-40 border-b border-line">
+    <div class="wrap flex min-h-[4.75rem] flex-wrap items-center justify-between gap-2 py-2 sm:gap-3 lg:min-h-[5.25rem]">
+      <a href="{% url 'home:home' %}" class="group flex min-h-11 items-center gap-2 sm:gap-2.5" aria-label="{% translate 'GhostDino, back to the home page' %}">
+        <span class="block size-10 shrink-0 overflow-hidden rounded-full border-2 border-ink shadow-[2px_2px_0_var(--ink)] transition-transform duration-300 group-hover:-rotate-6 sm:size-11">
+          <img
+            src="{% static 'home/img/emblem-128.webp' %}"
+            srcset="{% static 'home/img/emblem-128.webp' %} 128w, {% static 'home/img/emblem-256.webp' %} 256w"
+            sizes="44px" width="128" height="128" alt=""
+            class="h-full w-full scale-[1.06] object-cover"
+          >
+        </span>
+        <span lang="en" dir="ltr" class="brand-wordmark hidden font-display text-[1.2rem] font-extrabold tracking-[-0.045em] min-[360px]:inline sm:text-[1.5rem]">GhostDino</span>
+      </a>
+
+      {% include "home/partials/site_nav.html" with nav_classes="order-3 flex w-full items-center justify-center gap-5 pb-1 md:order-none md:w-auto md:pb-0" active_nav="contact" %}
+
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        {% if LANGUAGE_CODE == "fa" %}
+        <a href="{% language 'en' %}{% url 'home:contact' %}{% endlanguage %}" lang="en" hreflang="en" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-sans text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to English' %}">EN</a>
+        {% else %}
+        <a href="{% language 'fa' %}{% url 'home:contact' %}{% endlanguage %}" lang="fa" hreflang="fa" dir="rtl" class="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card/70 font-sans text-[0.78rem] font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-lime hover:text-night" aria-label="{% translate 'Switch to Persian' %}">فا</a>
+        {% endif %}
+        {% include "home/partials/theme_toggle.html" with classes="size-11 rounded-full border border-line bg-card/70 text-ink hover:border-ink hover:bg-lime hover:text-night" %}
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="hero-disc absolute -end-40 -top-24 size-[28rem] rounded-full opacity-60 sm:size-[36rem]"></div>
+      <svg class="absolute start-[6%] top-[9%] hidden size-7 -rotate-[24deg] text-coral/45 lg:block" viewBox="0 0 24 24" fill="currentColor"><use href="#dino-track"/></svg>
+      <svg class="absolute start-[15%] top-[6%] hidden size-6 rotate-[6deg] text-coral/40 lg:block" viewBox="0 0 24 24" fill="currentColor"><use href="#dino-track"/></svg>
+      <span class="absolute end-[8%] top-[14%] hidden size-2 rounded-full bg-coral md:block"></span>
+      <span class="absolute bottom-[7%] start-[48%] hidden size-2.5 rounded-full bg-lime ring-1 ring-ink/20 xl:block"></span>
+    </div>
+
+    <div class="wrap relative py-10 sm:py-14 lg:py-16">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-x-12 lg:gap-y-10">
+        <div class="lg:col-span-7">
+          <p class="kicker">{% translate "Say hello" %}</p>
+          <h1 class="login-title mt-4 font-display text-[clamp(2.3rem,9vw,3.2rem)] font-extrabold tracking-[-0.04em] lg:text-[clamp(2.9rem,4.6vw,4.2rem)]">
+            {% blocktranslate %}Tell us what’s on your <em>mind.</em>{% endblocktranslate %}
+          </h1>
+          <p class="mt-5 max-w-[31rem] text-[1.02rem] leading-[1.72] text-ink-2 sm:text-[1.08rem]">
+            {% translate "Questions, ideas, or a bug you spotted? Send a note and we’ll reply by email." %}
+          </p>
+
+          <div class="relative mt-8 max-w-[34rem]">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="rounded-[1.75rem] border-2 border-ink bg-card p-6 shadow-[8px_8px_0_var(--brand-lime)] sm:p-8">
+              <h2 class="font-display text-[1.8rem] font-bold leading-none tracking-[-0.03em]">{% translate "Send a message" %}</h2>
+              <p class="mt-2 text-[0.95rem] leading-relaxed text-ink-2">{% translate "A quick note is plenty. We read every one." %}</p>
+
+              {% if messages %}
+              <div class="form-success mt-5" role="status">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="m8.5 12.2 2.4 2.4 4.6-5.2"/>
+                </svg>
+                <div>
+                  {% for message in messages %}
+                  <p>{{ message }}</p>
+                  {% endfor %}
+                </div>
+              </div>
+              {% endif %}
+
+              {% if form.non_field_errors %}
+              <div class="login-alert mt-5" id="contact-error" role="alert">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7.5v5.5M12 16.4v.1"/>
+                </svg>
+                <div>
+                  {% for error in form.non_field_errors %}
+                  <p>{{ error }}</p>
+                  {% endfor %}
+                </div>
+              </div>
+              {% endif %}
+
+              <form method="post" action="{% url 'home:contact' %}" class="mt-6 space-y-5">
+                {% csrf_token %}
+
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="{{ form.name.id_for_label }}" class="mb-2 block text-[0.92rem] font-semibold text-ink">{{ form.name.label }}</label>
+                    <input
+                      type="text"
+                      name="name"
+                      id="{{ form.name.id_for_label }}"
+                      value="{{ form.name.value|default_if_none:'' }}"
+                      class="field-input"
+                      maxlength="120"
+                      required
+                      autocomplete="name"
+                      {% if form.name.errors %}aria-invalid="true" aria-describedby="{{ form.name.id_for_label }}-error"{% endif %}
+                    >
+                    {% for error in form.name.errors %}
+                    <p id="{{ form.name.id_for_label }}-error" class="mt-2 text-sm font-medium text-coral-ink">{{ error }}</p>
+                    {% endfor %}
+                  </div>
+
+                  <div>
+                    <label for="{{ form.email.id_for_label }}" class="mb-2 block text-[0.92rem] font-semibold text-ink">{{ form.email.label }}</label>
+                    <input
+                      type="email"
+                      name="email"
+                      id="{{ form.email.id_for_label }}"
+                      value="{{ form.email.value|default_if_none:'' }}"
+                      class="field-input"
+                      maxlength="254"
+                      required
+                      autocomplete="email"
+                      inputmode="email"
+                      {% if form.email.errors %}aria-invalid="true" aria-describedby="{{ form.email.id_for_label }}-error"{% endif %}
+                    >
+                    {% for error in form.email.errors %}
+                    <p id="{{ form.email.id_for_label }}-error" class="mt-2 text-sm font-medium text-coral-ink">{{ error }}</p>
+                    {% endfor %}
+                  </div>
+                </div>
+
+                <div>
+                  <label for="{{ form.phone.id_for_label }}" class="mb-2 block text-[0.92rem] font-semibold text-ink">{{ form.phone.label }}</label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    id="{{ form.phone.id_for_label }}"
+                    value="{{ form.phone.value|default_if_none:'' }}"
+                    class="field-input"
+                    maxlength="32"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    {% if form.phone.errors %}aria-invalid="true" aria-describedby="{{ form.phone.id_for_label }}-error"{% endif %}
+                  >
+                  {% for error in form.phone.errors %}
+                  <p id="{{ form.phone.id_for_label }}-error" class="mt-2 text-sm font-medium text-coral-ink">{{ error }}</p>
+                  {% endfor %}
+                </div>
+
+                <div>
+                  <label for="{{ form.message.id_for_label }}" class="mb-2 block text-[0.92rem] font-semibold text-ink">{{ form.message.label }}</label>
+                  <textarea
+                    name="message"
+                    id="{{ form.message.id_for_label }}"
+                    class="field-input min-h-[9rem] resize-y"
+                    rows="5"
+                    maxlength="2000"
+                    required
+                    {% if form.message.errors %}aria-invalid="true" aria-describedby="{{ form.message.id_for_label }}-error"{% endif %}
+                  >{{ form.message.value|default_if_none:'' }}</textarea>
+                  {% for error in form.message.errors %}
+                  <p id="{{ form.message.id_for_label }}-error" class="mt-2 text-sm font-medium text-coral-ink">{{ error }}</p>
+                  {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-2 w-full">
+                  {% translate "Send message" %}
+                  <svg class="size-[1.05rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-8.5L2 8.5 21 3Z"/></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto w-[min(72vw,15.5rem)] sm:w-[18.5rem] lg:mt-6 lg:w-full lg:max-w-[21rem]">
+            <div class="bubble bubble-cream bubble-pop relative z-20 mx-auto mb-[-0.9rem] w-fit max-w-full -rotate-2 whitespace-normal text-center">
+              {% translate "Ask me anything." %}
+            </div>
+            <div class="relative">
+              <div class="hero-disc absolute inset-x-0 top-[12%] mx-auto aspect-square w-[86%] rounded-full opacity-75" aria-hidden="true"></div>
+              <svg class="absolute -start-3 top-[24%] size-7 rotate-[24deg] text-coral/50" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
+              <svg class="absolute -end-2 top-[44%] size-5 -rotate-[18deg] text-lime/90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dino-track"/></svg>
+              <img
+                src="{% static 'home/img/contact-dino-960.webp' %}"
+                srcset="{% static 'home/img/contact-dino-640.webp' %} 640w, {% static 'home/img/contact-dino-960.webp' %} 960w"
+                sizes="(min-width: 1024px) 336px, (min-width: 640px) 296px, 72vw"
+                width="960" height="1536" fetchpriority="high" decoding="async"
+                alt="{% translate "Dino, a glowing ghost dinosaur with lime-green spines, holds an open green book and smiles." %}"
+                class="relative z-10 h-auto w-full drop-shadow-[0_20px_24px_rgba(20,17,44,0.18)]"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="on-night bg-night text-ink">
+    <div class="wrap flex flex-col gap-2 border-t border-ink/15 py-5 text-[0.84rem] text-ink-2 sm:flex-row sm:items-center sm:justify-between">
+      <p>{% blocktranslate with year=current_year %}© {{ year }} GhostDino. Made for people with something to say.{% endblocktranslate %}</p>
+      <a href="{% url 'home:home' %}" class="footer-link gap-1.5 font-sans text-[0.85rem] font-semibold text-ink">
+        {% translate "Back to the home page" %}
+        <svg class="arrow-slide size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="{% static 'home/js/app.js' %}" defer></script>
+  <script src="{% static 'home/js/vendor/alpine.min.js' %}" defer></script>
+</body>
+</html>

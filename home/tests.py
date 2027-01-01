@@ -3,6 +3,7 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 from django.utils import translation
 
+from .models import ContactMessage
 from .prompts import PROMPTS
 
 
@@ -33,6 +34,27 @@ class HomePageTests(SimpleTestCase):
         response = self.client.get(reverse("home:home"))
         self.assertContains(response, f'href="{reverse("home:login")}"')
         self.assertContains(response, "Try a warm-up")
+
+    def test_header_navigation_links_home_about_and_contact(self):
+        for route in ("home:home", "home:about", "home:contact", "home:login"):
+            with self.subTest(route=route):
+                response = self.client.get(reverse(route))
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, 'aria-label="Primary navigation"')
+                self.assertContains(response, f'href="{reverse("home:home")}"')
+                self.assertContains(response, f'href="{reverse("home:about")}"')
+                self.assertContains(response, f'href="{reverse("home:contact")}"')
+                self.assertContains(response, ">Home<")
+                self.assertContains(response, ">About us<")
+                self.assertContains(response, ">Call us<")
+
+    def test_persian_header_navigation_is_translated(self):
+        response = self.client.get("/fa/about/")
+        self.assertContains(response, 'aria-label="ناوبری اصلی"')
+        self.assertContains(response, ">خانه<")
+        self.assertContains(response, ">درباره ما<")
+        self.assertContains(response, ">تماس با ما<")
+        self.assertContains(response, 'aria-current="page"')
 
     def test_root_redirects_by_language(self):
         response = self.client.get("/")
@@ -223,6 +245,50 @@ class PanelTests(TestCase):
         self.assertNotContains(response, "Your account")
 
 
+class AboutPageTests(SimpleTestCase):
+    def setUp(self):
+        translation.activate("en")
+        self.addCleanup(translation.deactivate_all)
+
+    def test_about_page_renders_story_breathing_dino_and_controls(self):
+        response = self.client.get("/en/about/")
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "home/about.html")
+        self.assertContains(response, "You already know more English than you")
+        self.assertContains(response, "How it works")
+        self.assertContains(response, "Why a ghost dinosaur?")
+        self.assertContains(response, "House rules")
+        self.assertContains(response, "Hi! I’m Dino.")
+        self.assertContains(response, 'class="dino-breath-frames relative z-10')
+        self.assertContains(response, "data-breath-toggle")
+        self.assertContains(response, 'aria-pressed="false"')
+        self.assertContains(response, "Pause the breathing")
+        self.assertContains(response, 'href="/fa/about/"')
+        self.assertContains(response, '<html lang="en" dir="ltr">')
+
+    def test_about_page_uses_dino_idle_asset_with_alt_text(self):
+        response = self.client.get("/en/about/")
+        self.assertContains(response, 'role="img"')
+        self.assertContains(response, "Dino, a cheerful ghost dinosaur with red glasses")
+        self.assertContains(response, "data-pause-label")
+        self.assertContains(response, "data-play-label")
+
+    def test_persian_about_renders_rtl_translated_page(self):
+        response = self.client.get("/fa/about/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '<html lang="fa" dir="rtl">')
+        self.assertContains(response, "سلام! من دینو هستم.")
+        self.assertContains(response, "چطور کار می‌کند")
+        self.assertContains(response, "قرارهای ما")
+        self.assertContains(response, "توقف نفس‌کشیدن")
+        self.assertNotContains(response, "Pause the breathing")
+        self.assertContains(response, 'href="/en/about/"')
+
+    def test_about_page_only_accepts_get(self):
+        response = self.client.put(reverse("home:about"))
+        self.assertEqual(response.status_code, 405)
+
+
 class AdminAccessTests(TestCase):
     def test_admin_login_page_renders(self):
         response = self.client.get("/admin/login/")
@@ -236,3 +302,90 @@ class AdminAccessTests(TestCase):
         response = self.client.get("/admin/")
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "GhostDino")
+
+
+class ContactPageTests(TestCase):
+    def setUp(self):
+        translation.activate("en")
+        self.addCleanup(translation.deactivate_all)
+
+    def test_contact_page_renders_form_with_csrf(self):
+        response = self.client.get("/en/contact/")
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "home/contact.html")
+        self.assertContains(response, 'action="/en/contact/"')
+        self.assertContains(response, "csrfmiddlewaretoken")
+        self.assertContains(response, 'name="name"')
+        self.assertContains(response, 'name="email"')
+        self.assertContains(response, 'name="phone"')
+        self.assertContains(response, 'name="message"')
+        self.assertContains(response, "Send message")
+        self.assertContains(response, "Ask me anything.")
+
+    def test_contact_page_renders_persian_rtl(self):
+        response = self.client.get("/fa/contact/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '<html lang="fa" dir="rtl">')
+        self.assertContains(response, "سلام کن")
+        self.assertContains(response, "پیام بفرست")
+        self.assertContains(response, "ارسال پیام")
+        self.assertContains(response, "هر سؤالی داری بپرس!")
+        self.assertNotContains(response, "Send a message")
+
+    def test_valid_contact_message_is_saved_and_confirms(self):
+        response = self.client.post(
+            "/en/contact/",
+            {
+                "name": "Dino Fan",
+                "email": "dino.fan@example.com",
+                "phone": "+98 912 000 0000",
+                "message": "I would love to try the speaking room.",
+            },
+        )
+        self.assertRedirects(
+            response, "/en/contact/", fetch_redirect_response=False
+        )
+        self.assertEqual(ContactMessage.objects.count(), 1)
+        message = ContactMessage.objects.get()
+        self.assertEqual(message.name, "Dino Fan")
+        self.assertEqual(message.email, "dino.fan@example.com")
+        self.assertEqual(message.phone, "+98 912 000 0000")
+        self.assertEqual(message.message, "I would love to try the speaking room.")
+
+    def test_phone_is_optional(self):
+        response = self.client.post(
+            "/en/contact/",
+            {
+                "name": "Shy Visitor",
+                "email": "shy@example.com",
+                "phone": "",
+                "message": "Just saying hi.",
+            },
+        )
+        self.assertRedirects(
+            response, "/en/contact/", fetch_redirect_response=False
+        )
+        self.assertEqual(ContactMessage.objects.count(), 1)
+        self.assertEqual(ContactMessage.objects.get().phone, "")
+
+    def test_invalid_email_and_phone_show_errors(self):
+        response = self.client.post(
+            "/en/contact/",
+            {
+                "name": "Dino Fan",
+                "email": "not-an-email",
+                "phone": "abc",
+                "message": "Hello!",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'aria-invalid="true"', count=2)
+        self.assertContains(
+            response,
+            "Enter a valid phone number (digits, spaces, +, - and parentheses).",
+        )
+        self.assertEqual(ContactMessage.objects.count(), 0)
+
+    def test_contact_page_only_accepts_get_or_post(self):
+        response = self.client.put(reverse("home:contact"))
+        self.assertEqual(response.status_code, 405)

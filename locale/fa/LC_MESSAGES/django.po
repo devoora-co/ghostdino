@@ -592,3 +592,99 @@ msgid ""
 msgstr ""
 "دینو، دایناسور شبح‌وار شاد و ماجراجویی است که کلاه سافاری و کوله‌پشتی به تن "
 "دارد و نقشهٔ تاشده و قطب‌نما در دست گرفته است."
+
+msgid "About"
+msgstr "درباره ما"
+
+msgid ""
+"Meet GhostDino: a patient ghost dinosaur who helps you speak English out "
+"loud, with gentle nudges and no red pen."
+msgstr ""
+"با GhostDino آشنا شو: دایناسور شبح‌واری صبور که کمکت می‌کند انگلیسی را بلند "
+"و با آرامش حرف بزنی؛ بی‌خودکار قرمز."
+
+msgid "Pause the breathing"
+msgstr "توقف نفس‌کشیدن"
+
+msgid "Let Dino breathe"
+msgstr "بگذار دینو نفس بکشد"
+
+msgid ""
+"Dino, a cheerful ghost dinosaur with red glasses and a red bow tie, pointing"
+" at a chalkboard with a pointer."
+msgstr ""
+"دینو، دایناسور شبح‌وار شادی که عینک و پاپیون قرمز دارد و با چوب اشاره به یک "
+"تخته‌سیاه اشاره می‌کند."
+
+msgid "“I goed to Lisbon.”"
+msgstr "«من به لیسبون رفتم.»"
+
+msgid "“You went to Lisbon!”"
+msgstr "«تو به لیسبون رفتی!»"
+
+msgid "Contact"
+msgstr "تماس"
+
+msgid ""
+"Questions about GhostDino, a bug to report or an idea to share? Send a note "
+"and we’ll reply by email."
+msgstr ""
+"درباره GhostDino سؤالی داری، باگی دیدی یا ایده‌ای برای گفتن داری؟ یک پیام "
+"بفرست تا با ایمیل جوابت را بدهیم."
+
+msgid "Say hello"
+msgstr "سلام کن"
+
+msgid "Tell us what’s on your <em>mind.</em>"
+msgstr "هرچه در <em>ذهن</em> داری با ما بگو."
+
+msgid ""
+"Questions, ideas, or a bug you spotted? Send a note and we’ll reply by "
+"email."
+msgstr "سؤال، ایده یا باگی که دیدی؟ یک پیام بفرست تا با ایمیل جوابت را بدهیم."
+
+msgid "Send a message"
+msgstr "پیام بفرست"
+
+msgid "A quick note is plenty. We read every one."
+msgstr "یک یادداشت کوتاه هم کافی است. همه‌شان را می‌خوانیم."
+
+msgid "Phone number (optional)"
+msgstr "شماره تلفن (اختیاری)"
+
+msgid "Enter a valid phone number (digits, spaces, +, - and parentheses)."
+msgstr "یک شماره تلفن معتبر وارد کن (فقط رقم، فاصله، +، - و پرانتز)."
+
+msgid "Name"
+msgstr "نام"
+
+msgid "Message"
+msgstr "پیام"
+
+msgid "Thanks! Your message is with us. We’ll reply by email."
+msgstr "ممنون! پیامت به ما رسید. با ایمیل جوابت را می‌دهیم."
+
+msgid "Send message"
+msgstr "ارسال پیام"
+
+msgid "Ask me anything."
+msgstr "هر سؤالی داری بپرس!"
+
+msgid ""
+"Dino, a glowing ghost dinosaur with lime-green spines, holds an open green "
+"book and smiles."
+msgstr ""
+"دینو، دایناسور شبح‌وار درخشانی با خارهای سبز لیمویی، کتاب سبز باز شده‌ای را "
+"در دست دارد و لبخند می‌زند."
+
+msgid "Primary navigation"
+msgstr "ناوبری اصلی"
+
+msgid "Home"
+msgstr "خانه"
+
+msgid "About us"
+msgstr "درباره ما"
+
+msgid "Call us"
+msgstr "تماس با ما"

@@ -11,3 +11,5 @@ dsh-image-gen/
 _vps.py
 
 .tmp_img2mo/
+
+pnpm-lock.yaml

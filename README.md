@@ -1,6 +1,6 @@
 # GhostDino
 
-Home page, sign-in page and user panel for **GhostDino**, an AI English speaking teacher with 66
+Home page, sign-in page, user panel and contact page for **GhostDino**, an AI English speaking teacher with 66
 million years of patience. Built with Django, HTMX, Alpine.js, and Tailwind CSS, with the admin area
 themed by django-unfold. No build step is required to run it: the compiled stylesheet, fonts, and
 vendor scripts are all committed.
@@ -41,6 +41,9 @@ machine, pick another one: `python manage.py runserver 8123`.
   details plus a generated picture for User information, and a generated placeholder picture for
   Settings and Speaking. The header has a POST-only sign out button, and the header CTA becomes
   "My panel" when logged in.
+- **Contact page** (`/en/contact/`, `/fa/contact/`): a "Say hello" form (name, email, optional phone,
+  message) with a Dino-with-book illustration, success confirmation banner and Persian RTL; messages
+  are saved as `ContactMessage` rows and listed in the admin.
 - **Admin** (`/admin/`): Django admin themed with django-unfold: GhostDino header, logo and
   favicon, warm cream/ink and lime palette, sidebar shortcuts to Users, Groups and the home page,
   and the login illustration. Staff/superuser accounts only.
@@ -52,15 +55,18 @@ ghostdino/                  Django project settings and root URLs
 locale/
   fa/LC_MESSAGES/           Persian translation catalogs (django.po source, django.mo compiled)
 home/
+  models.py                 ContactMessage stored from the contact page
+  admin.py                  ContactMessage admin list/search
   views.py                  Home page, user panel, language-root redirect, and the /<lang>/prompt/ HTMX fragment
   prompts.py                Speaking prompts and "Dino's nudges"
-  forms.py                  LoginForm (username or email) for the sign-in page
+  forms.py                  LoginForm (username or email) and ContactForm for the contact page
   urls.py                   App routes (mounted under /en/ and /fa/)
-  tests.py                  View, prompt data, redirect, Persian, and login checks
+  tests.py                  View, prompt data, redirect, Persian, login and contact checks
   templates/home/
     index.html              The whole page
     login.html              Sign-in page
     panel.html              User panel (login required)
+    contact.html            Contact page
     partials/
       prompt_card.html      HTMX-swapped prompt ticket
       theme_toggle.html     Shared sun/moon button
@@ -71,7 +77,7 @@ home/
     js/vendor/              Self-hosted htmx and Alpine.js
     fonts/                  Self-hosted Bricolage Grotesque, DM Sans, Instrument Serif,
                             Vazirmatn, Lalezar
-    img/                    Generated GhostDino artwork, emblem, tea/login/panel illustrations, room pictures, WebP variants, favicons
+    img/                    Generated GhostDino artwork, emblem, tea/login/panel/contact illustrations, room pictures, WebP variants, favicons
 ```
 
 ## Editing styles
