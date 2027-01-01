@@ -676,3 +676,15 @@ msgid ""
 msgstr ""
 "دینو، دایناسور شبح‌وار درخشانی با خارهای سبز لیمویی، کتاب سبز باز شده‌ای را "
 "در دست دارد و لبخند می‌زند."
+
+msgid "Primary navigation"
+msgstr "ناوبری اصلی"
+
+msgid "Home"
+msgstr "خانه"
+
+msgid "About us"
+msgstr "درباره ما"
+
+msgid "Call us"
+msgstr "تماس با ما"

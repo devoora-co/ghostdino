@@ -1,0 +1,6 @@
+{% load i18n %}
+<nav aria-label="{% translate 'Primary navigation' %}" class="{{ nav_classes }}">
+  <a href="{% url 'home:home' %}" class="nav-link"{% if active_nav == "home" %} aria-current="page"{% endif %}>{% translate "Home" %}</a>
+  <a href="{% url 'home:about' %}" class="nav-link"{% if active_nav == "about" %} aria-current="page"{% endif %}>{% translate "About us" %}</a>
+  <a href="{% url 'home:contact' %}" class="nav-link"{% if active_nav == "contact" %} aria-current="page"{% endif %}>{% translate "Call us" %}</a>
+</nav>

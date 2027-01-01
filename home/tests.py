@@ -35,6 +35,27 @@ class HomePageTests(SimpleTestCase):
         self.assertContains(response, f'href="{reverse("home:login")}"')
         self.assertContains(response, "Try a warm-up")
 
+    def test_header_navigation_links_home_about_and_contact(self):
+        for route in ("home:home", "home:about", "home:contact", "home:login"):
+            with self.subTest(route=route):
+                response = self.client.get(reverse(route))
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, 'aria-label="Primary navigation"')
+                self.assertContains(response, f'href="{reverse("home:home")}"')
+                self.assertContains(response, f'href="{reverse("home:about")}"')
+                self.assertContains(response, f'href="{reverse("home:contact")}"')
+                self.assertContains(response, ">Home<")
+                self.assertContains(response, ">About us<")
+                self.assertContains(response, ">Call us<")
+
+    def test_persian_header_navigation_is_translated(self):
+        response = self.client.get("/fa/about/")
+        self.assertContains(response, 'aria-label="ناوبری اصلی"')
+        self.assertContains(response, ">خانه<")
+        self.assertContains(response, ">درباره ما<")
+        self.assertContains(response, ">تماس با ما<")
+        self.assertContains(response, 'aria-current="page"')
+
     def test_root_redirects_by_language(self):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 302)
